@@ -1,0 +1,7 @@
+.container {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: clamp(20px, 5vw, 80px);
+  box-sizing: border-box;
+}

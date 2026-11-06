@@ -1,0 +1,266 @@
+.section {
+  padding-block: clamp(5rem, 10vw, 8.5rem);
+  background: var(--pink-soft);
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.introHeading {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--ink);
+}
+
+.introHeading em {
+  color: var(--burgundy);
+  font-weight: 500;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.line {
+  display: block;
+}
+
+.supporting {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  color: var(--burgundy);
+}
+
+.description {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  max-width: 56ch;
+}
+
+/* ---------- Diptych ---------- */
+
+.diptych {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4rem);
+  width: 100%;
+  max-width: 1680px;
+  margin: clamp(3.5rem, 7vw, 5.5rem) auto 0;
+}
+
+.riverline {
+  position: absolute;
+  z-index: 0;
+  inset: 8% 0 auto 0;
+  width: 100%;
+  height: 56%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.riverlinePath {
+  fill: none;
+  stroke: var(--burgundy);
+  stroke-opacity: 0.3;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.panelRight {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* ---------- Image frame ---------- */
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--pink-mist);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.45s var(--ease-premium), box-shadow 0.45s var(--ease-premium);
+}
+
+.frame:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px -24px rgba(168, 39, 72, 0.45);
+}
+
+.frameDay {
+  aspect-ratio: 4 / 3;
+}
+
+.frameOvernight {
+  aspect-ratio: 5 / 4;
+}
+
+.parallaxLayer {
+  position: absolute;
+  inset: -8% 0;
+}
+
+.revealLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-premium);
+}
+
+.imageDay {
+  object-position: 38% 48%;
+}
+
+.imageOvernight {
+  object-position: 55% 45%;
+}
+
+.frame:hover .image {
+  transform: scale(1.05);
+}
+
+/* ---------- Body ---------- */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.panelRight .body {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.label {
+  position: relative;
+  padding-bottom: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--burgundy);
+  transition: width 0.4s var(--ease-premium);
+}
+
+.panelRight .label::after {
+  left: auto;
+  right: 0;
+}
+
+.panel:hover .label::after {
+  width: 56px;
+}
+
+.panelHeading {
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  color: var(--ink);
+}
+
+.panelDescription {
+  max-width: 42ch;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.ctaWrap {
+  margin-top: 0.3rem;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1024px) {
+  .diptych {
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .panelRight {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 680px) {
+  .diptych {
+    grid-template-columns: 1fr;
+    gap: clamp(2.75rem, 10vw, 3.5rem);
+  }
+
+  .riverline {
+    display: none;
+  }
+
+  .panelRight {
+    margin-top: 0;
+  }
+
+  .panelRight .body {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .panelRight .label::after {
+    left: 0;
+    right: auto;
+  }
+
+  .frameDay,
+  .frameOvernight {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro {
+    gap: 0.85rem;
+  }
+
+  .panelDescription {
+    max-width: none;
+  }
+}

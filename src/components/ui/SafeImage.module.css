@@ -1,0 +1,16 @@
+.fallback {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--burgundy);
+  background: var(--pink-mist);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
