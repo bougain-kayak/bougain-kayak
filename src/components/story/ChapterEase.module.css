@@ -1,0 +1,268 @@
+/* Its wavy top edge is drawn by the pinned scene above, as that scene leaves. */
+.section {
+  padding-block: clamp(4rem, 8vw, 7rem) clamp(10rem, 19vw, 17rem);
+  background: var(--pink-mist);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  text-align: center;
+}
+
+.lead {
+  max-width: 50ch;
+}
+
+/* ---------- Steps ---------- */
+
+.steps {
+  --lift: clamp(0.5rem, 2.4vw, 2.25rem);
+  --badge: clamp(48px, 4.6vw, 64px);
+  --badge-gap: clamp(1.25rem, 2.6vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(7rem, 17vw, 16rem);
+  margin-top: clamp(5rem, 10vw, 9rem);
+  list-style: none;
+}
+
+/* One step per row (the row is set inline), alternating sides, each tucked
+   up a little under the last. */
+.step {
+  position: relative;
+  grid-column: 1;
+}
+
+.step + .step {
+  margin-top: calc(-1 * var(--lift));
+}
+
+.stepRight {
+  grid-column: 2;
+}
+
+/* The distorted white shape behind the card, showing round its edges.
+   Deliberately not in the content layer: the route line crosses over it. */
+.haloWrap {
+  position: absolute;
+  inset: -22% -9% -22% -11%;
+}
+
+.stepRight .haloWrap {
+  inset: -22% -11% -22% -9%;
+}
+
+.halo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--white);
+  opacity: 0.6;
+}
+
+/* The numbered badge on the inner edge: the line runs badge to badge. */
+.badgeAnchor {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--badge-gap) + var(--badge) / 2);
+  z-index: 2;
+  width: var(--badge);
+  height: var(--badge);
+  /* Centred with margins, not a transform: the route line measures layout. */
+  margin: calc(var(--badge) / -2) 0 0 calc(var(--badge) / -2);
+}
+
+.stepRight .badgeAnchor {
+  left: calc(-1 * (var(--badge-gap) + var(--badge) / 2));
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--burgundy);
+  background: var(--white);
+  box-shadow: 0 0 0 7px var(--pink-mist);
+}
+
+/* The card itself is a plain rounded rectangle, so the words never run up
+   against an uneven edge. */
+.card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: clamp(104px, 10.5vw, 152px) minmax(0, 1fr);
+  grid-template-areas:
+    "art head"
+    "art detail";
+  align-content: center;
+  column-gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  row-gap: 0.7rem;
+  padding: clamp(1.5rem, 2.6vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: 0 30px 60px -34px rgba(168, 39, 72, 0.35);
+}
+
+/* The illustration, on a distorted pink shape of its own. */
+.art {
+  position: relative;
+  grid-area: art;
+  align-self: center;
+  aspect-ratio: 1;
+}
+
+.artPad {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--pink-mist);
+}
+
+.artPlayer {
+  position: absolute;
+  inset: 3%;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  grid-area: head;
+  align-self: end;
+  gap: 0.45rem;
+}
+
+.kicker {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.stepTitle {
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  line-height: 1.1;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.stepDetail {
+  grid-area: detail;
+  align-self: start;
+  font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* ---------- Close ---------- */
+
+.close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  margin-top: clamp(7rem, 13vw, 11rem);
+  text-align: center;
+}
+
+.assurances {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.assurance {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--burgundy-dark);
+  background: var(--white);
+}
+
+@media (max-width: 860px) {
+  .section {
+    padding-block: 3.5rem 8rem;
+  }
+
+  .header {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .steps {
+    --badge: 34px;
+    grid-template-columns: 1fr;
+    row-gap: 2.75rem;
+    margin-top: 3.5rem;
+  }
+
+  .step,
+  .stepRight {
+    grid-column: 1;
+  }
+
+  .step + .step {
+    margin-top: 0;
+  }
+
+  .haloWrap,
+  .stepRight .haloWrap {
+    inset: -12% -5% -12% -3%;
+  }
+
+  /* On the rail: 16px from the page edge, whatever the gutter is. */
+  .badgeAnchor,
+  .stepRight .badgeAnchor {
+    top: 3.4rem;
+    left: calc(16px - var(--rail-pad));
+  }
+
+  .badge {
+    font-size: 0.95rem;
+    box-shadow: 0 0 0 5px var(--pink-mist);
+  }
+
+  /* Illustration beside the title, with the detail running full width. */
+  .card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-areas:
+      "art head"
+      "detail detail";
+    column-gap: 1rem;
+    row-gap: 0.9rem;
+    padding: 1.25rem 1.25rem 1.4rem;
+  }
+
+  .head {
+    align-self: center;
+  }
+
+  .close {
+    align-items: flex-start;
+    margin-top: 4.5rem;
+    text-align: left;
+  }
+
+  .assurances {
+    justify-content: flex-start;
+  }
+}

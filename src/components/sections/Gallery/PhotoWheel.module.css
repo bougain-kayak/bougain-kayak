@@ -1,0 +1,246 @@
+/*
+ * Everything inside the wheel is sized as a share of --size, so the whole
+ * thing scales as one piece: the orbit is 40% out from the centre, a frame is
+ * 20% across, and the centre photograph is 50% across.
+ */
+.root {
+  --size: min(68svh, 44vw, 660px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 2.6vw, 2rem);
+}
+
+.wheel {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  /* Vertical swipes still scroll the page; sideways ones turn the wheel. */
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.wheelDragging {
+  cursor: grabbing;
+}
+
+/* ---------- Rim ---------- */
+
+.rim,
+.spokes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.orbit,
+.progress {
+  fill: none;
+  stroke: var(--burgundy);
+  stroke-linecap: round;
+}
+
+.orbit {
+  stroke-width: 0.26;
+  stroke-dasharray: 0.01 1.5;
+  opacity: 0.5;
+}
+
+.progress {
+  stroke-width: 0.36;
+  stroke-dasharray: 1 1;
+  transition: stroke-dashoffset 0.9s var(--ease-premium);
+}
+
+/* ---------- Rotor ---------- */
+
+.rotor {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.spokes line {
+  stroke: var(--pink);
+  stroke-width: 0.3;
+  stroke-linecap: round;
+}
+
+/* A frame's place on the orbit: out along its own angle, then set level. */
+.seat {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20%;
+  height: 20%;
+  margin: -10% 0 0 -10%;
+  transform: rotate(var(--at)) translateY(-200%) rotate(calc(var(--at) * -1));
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  cursor: inherit;
+  will-change: transform;
+}
+
+.frameFace {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: clamp(2px, 0.5vw, 4px) solid var(--white);
+  border-radius: 50%;
+  background: var(--pink-mist);
+  box-shadow: 0 14px 30px -16px rgba(77, 15, 33, 0.5);
+  opacity: 0.86;
+  transition:
+    transform 0.6s var(--ease-premium),
+    opacity 0.6s var(--ease-premium),
+    box-shadow 0.6s var(--ease-premium);
+}
+
+.frame:hover .frameFace {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.frameActive .frameFace,
+.frameActive:hover .frameFace {
+  opacity: 1;
+  transform: scale(1.2);
+  box-shadow:
+    0 0 0 2px var(--burgundy),
+    0 20px 40px -18px rgba(77, 15, 33, 0.6);
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* ---------- Centre ---------- */
+
+.hub {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 50%;
+  height: 50%;
+  overflow: hidden;
+  border: clamp(4px, 0.9vw, 8px) solid var(--white);
+  border-radius: 50%;
+  background: var(--pink-mist);
+  box-shadow: 0 34px 70px -34px rgba(77, 15, 33, 0.6);
+  cursor: zoom-in;
+}
+
+.wheelDragging .hub {
+  cursor: grabbing;
+}
+
+.hubPhoto {
+  position: absolute;
+  inset: 0;
+  transition: scale 1.2s var(--ease-premium);
+}
+
+.hub:hover .hubPhoto {
+  scale: 1.06;
+}
+
+.hubIcon {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  border-radius: 50%;
+  color: var(--burgundy);
+  background: rgba(255, 255, 255, 0.92);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.4s var(--ease-premium),
+    transform 0.4s var(--ease-premium);
+}
+
+.hub:hover .hubIcon,
+.hub:focus-visible .hubIcon {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Controls ---------- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid rgba(168, 39, 72, 0.3);
+  border-radius: 50%;
+  color: var(--burgundy);
+  background: var(--white);
+  transition:
+    background-color 0.35s var(--ease-premium),
+    border-color 0.35s var(--ease-premium),
+    color 0.35s var(--ease-premium),
+    transform 0.35s var(--ease-premium);
+}
+
+.arrow:hover {
+  border-color: var(--burgundy);
+  color: var(--white);
+  background: var(--burgundy);
+  transform: translateY(-2px);
+}
+
+.counter {
+  min-width: 5.5ch;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.counterNow {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--burgundy);
+}
+
+/* No hover on touch screens, so the open hint is simply always there. */
+@media (hover: none) {
+  .hubIcon {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .root {
+    --size: min(86vw, 58svh, 430px);
+  }
+
+  .hubIcon {
+    width: 32px;
+    height: 32px;
+    margin-left: -16px;
+  }
+}

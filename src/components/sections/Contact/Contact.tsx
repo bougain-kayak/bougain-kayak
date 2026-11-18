@@ -44,6 +44,11 @@ interface ContactProps {
    * where the visitor has already chosen before reaching the form.
    */
   preselectExperience?: string;
+  /**
+   * `rose` drops the section's own background and lightens the type, for
+   * when the form sits on the logo-pink finale of the landing page.
+   */
+  tone?: "default" | "rose";
 }
 
 const initialValues: EnquiryValues = {
@@ -99,7 +104,12 @@ function validate(values: EnquiryValues): Errors {
   return errors;
 }
 
-export default function Contact({ onSubmitEnquiry, preselectExperience }: ContactProps) {
+export default function Contact({
+  onSubmitEnquiry,
+  preselectExperience,
+  tone = "default",
+}: ContactProps) {
+  const rose = tone === "rose";
   // Also the state the form returns to after a successful send.
   const baseValues: EnquiryValues = preselectExperience
     ? { ...initialValues, experience: preselectExperience }
@@ -186,7 +196,10 @@ export default function Contact({ onSubmitEnquiry, preselectExperience }: Contac
     ) : null;
 
   return (
-    <section id={sectionIds.contact} className={styles.section}>
+    <section
+      id={sectionIds.contact}
+      className={`${styles.section} ${rose ? styles.rose : ""}`}
+    >
       <Container>
         <div className={styles.layout}>
           <motion.div
@@ -202,6 +215,7 @@ export default function Contact({ onSubmitEnquiry, preselectExperience }: Contac
               accent={contactContent.accent}
               description={contactContent.description}
               align="left"
+              light={rose}
             />
             <motion.ul className={styles.details} variants={container}>
               {contactDetails.map((item) => {

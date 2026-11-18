@@ -20,7 +20,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           it. Without JavaScript it would never open, so it is hidden there.
         */}
         <noscript>
-          <style>{".boot-overlay{display:none!important}"}</style>
+          <style>
+            {".boot-overlay{display:none!important}.scrub-word{opacity:1!important}"}
+          </style>
         </noscript>
         {/* Inside SmoothScroll so both overlays inherit its MotionConfig,
             and honour prefers-reduced-motion like the rest of the site. */}

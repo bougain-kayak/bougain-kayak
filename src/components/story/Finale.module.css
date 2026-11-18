@@ -1,0 +1,103 @@
+.section {
+  --edge: clamp(44px, 9vw, 140px);
+  padding-block: clamp(4rem, 8vw, 7rem) var(--edge);
+  background: var(--burgundy);
+}
+
+/* ---------- Loose white shapes on the pink ---------- */
+
+.shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shapeA,
+.shapeB,
+.shapeC {
+  position: absolute;
+  color: var(--white);
+}
+
+/* The large one sits behind the form. */
+.shapeA {
+  right: -12%;
+  bottom: 6%;
+  width: min(76vw, 1100px);
+  height: min(70vw, 1000px);
+  opacity: 0.1;
+}
+
+.shapeB {
+  top: 9%;
+  right: 9%;
+  width: clamp(48px, 6vw, 96px);
+  height: clamp(48px, 6vw, 96px);
+}
+
+.shapeC {
+  top: 30%;
+  left: -9%;
+  width: min(34vw, 460px);
+  height: min(34vw, 460px);
+  opacity: 0.09;
+}
+
+/* ---------- Closing line ---------- */
+
+.lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  text-align: center;
+}
+
+.leadText {
+  max-width: 34ch;
+}
+
+/* Empty on purpose: the route line needs room for its last turn. */
+.dock {
+  position: relative;
+  height: clamp(13rem, 23vw, 19rem);
+}
+
+/* The footer's colour, rising into the pink. Shares the page's last curve. */
+.footerEdge {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: var(--edge);
+  color: var(--burgundy-deep);
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .section {
+    padding-top: 3.5rem;
+  }
+
+  .lead {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .dock {
+    height: 9rem;
+  }
+
+  .shapeA {
+    right: -40%;
+    width: 130vw;
+    height: 120vw;
+  }
+
+  /* Up out of the way of the closing line. */
+  .shapeB {
+    top: 1.5%;
+    right: 8%;
+  }
+}

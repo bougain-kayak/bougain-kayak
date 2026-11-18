@@ -3,6 +3,25 @@
   background: linear-gradient(180deg, var(--pink-soft) 0%, var(--pink-mist) 100%);
 }
 
+/* On the logo-pink finale: no background of its own, light type. */
+.rose {
+  /* Enough to clear the floating header when a link lands here. */
+  padding-top: calc(var(--header-height) + 1.75rem);
+  background: none;
+}
+
+.rose .detailLabel {
+  color: var(--pink);
+}
+
+.rose .detailValue {
+  color: var(--white);
+}
+
+.rose .form {
+  box-shadow: 0 40px 90px -40px rgba(45, 9, 19, 0.7);
+}
+
 .layout {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;

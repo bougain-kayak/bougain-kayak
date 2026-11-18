@@ -1,0 +1,361 @@
+/*
+ * Small screens first: an ordinary section with a swipeable row. The pinned,
+ * sideways-drifting version is switched on at the bottom of this file.
+ */
+
+.track {
+  --gutter: clamp(20px, 5vw, 80px);
+  --card-gap: clamp(1rem, 3.4vw, 3.25rem);
+  position: relative;
+  /* Above the route line, which this chapter covers while it holds the screen. */
+  z-index: 3;
+  color: var(--white);
+  background: var(--burgundy);
+}
+
+.stage {
+  position: relative;
+  padding-block: clamp(4.5rem, 12vw, 7rem) clamp(7rem, 22vw, 11rem);
+  overflow: clip;
+}
+
+/* ---------- Loose white shapes behind the cards ---------- */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backdropA,
+.backdropB,
+.backdropC {
+  position: absolute;
+  color: var(--white);
+}
+
+.backdropA {
+  top: -18%;
+  left: 22%;
+  width: min(54vw, 760px);
+  height: min(54vw, 760px);
+  opacity: 0.07;
+}
+
+.backdropB {
+  right: -6%;
+  bottom: -20%;
+  width: min(46vw, 640px);
+  height: min(46vw, 640px);
+  opacity: 0.09;
+}
+
+.backdropC {
+  top: 12%;
+  left: 108%;
+  width: min(40vw, 560px);
+  height: min(40vw, 560px);
+  opacity: 0.07;
+}
+
+/* ---------- Strip ---------- */
+
+.strip {
+  position: relative;
+}
+
+.thread {
+  display: none;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  padding-inline: var(--gutter);
+}
+
+.title {
+  font-size: clamp(2.5rem, 6vw, 5.4rem);
+  color: var(--white);
+}
+
+.title em {
+  color: var(--pink);
+}
+
+.lead {
+  max-width: 34ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hint {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+.cards {
+  display: flex;
+  gap: var(--card-gap);
+  margin-top: 2.5rem;
+  padding: 0.5rem var(--gutter) 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.cards::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(78vw, 360px);
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: start;
+}
+
+.cardLink {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  color: var(--white);
+  background: var(--burgundy-deep);
+  box-shadow: 0 30px 60px -30px rgba(45, 9, 19, 0.75);
+  transition: transform 0.6s var(--ease-premium);
+}
+
+.cardLink:hover {
+  transform: translateY(-10px);
+}
+
+.cardImage {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-premium);
+}
+
+.cardLink:hover .cardImage {
+  transform: scale(1.08);
+}
+
+.cardShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(45, 9, 19, 0.3) 0%,
+    rgba(45, 9, 19, 0) 30%,
+    rgba(45, 9, 19, 0.4) 62%,
+    rgba(30, 6, 14, 0.94) 100%
+  );
+}
+
+.cardTop,
+.cardBody {
+  position: relative;
+  z-index: 1;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.2rem 0;
+}
+
+.category {
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.count {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 1.5rem 1.4rem 1.6rem;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.1vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.cardDescription {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.cardCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1.5px solid rgba(252, 178, 197, 0.55);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--pink);
+  transition:
+    gap 0.35s var(--ease-premium),
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.cardLink:hover .cardCta {
+  gap: 0.75rem;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.outro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-inline: var(--gutter);
+}
+
+.outroTitle {
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  color: var(--white);
+}
+
+.outroDetail {
+  max-width: 32ch;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* The next chapter's white, rising over the bottom of this one. */
+.exitEdge {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: clamp(44px, 9vw, 140px);
+  color: var(--white);
+  pointer-events: none;
+}
+
+/* ---------- Wide screens: pinned, drifting sideways ---------- */
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .track {
+    /* One screen to hold, plus the distance the strip has to travel. */
+    height: calc(100svh + var(--distance, 240vw));
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 100svh;
+    padding-block: 0;
+    overflow: hidden;
+  }
+
+  .strip {
+    display: flex;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 6rem);
+    width: max-content;
+    height: 100%;
+    /* Clear of the floating header above and the wavy edge below. */
+    padding: clamp(4.5rem, 9svh, 6rem) var(--gutter) clamp(2rem, 6svh, 4rem);
+    will-change: transform;
+  }
+
+  .thread {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .threadTrail,
+  .threadLine {
+    fill: none;
+    stroke: var(--white);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .threadTrail {
+    stroke-width: 1.5;
+    stroke-dasharray: 1 10;
+    opacity: 0.5;
+  }
+
+  .threadLine {
+    stroke-width: 2.25;
+  }
+
+  .intro {
+    flex: 0 0 auto;
+    width: min(34vw, 30rem);
+    padding-inline: 0;
+  }
+
+  .hint {
+    display: inline-flex;
+    margin-top: 0.75rem;
+  }
+
+  .cards {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .card {
+    width: clamp(300px, 26vw, 400px);
+    height: min(60svh, 540px);
+    aspect-ratio: auto;
+  }
+
+  .outro {
+    flex: 0 0 auto;
+    width: min(30vw, 26rem);
+    margin-top: 0;
+    padding-inline: 0 clamp(2rem, 6vw, 6rem);
+  }
+}

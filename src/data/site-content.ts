@@ -153,11 +153,15 @@ export const experienceVideo = {
   replayLabel: "Watch again",
 } as const;
 
+/**
+ * In the order the sections appear on the landing page: the header works out
+ * which link is current by walking this list from top to bottom.
+ */
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "Experiences", href: "#experiences" },
   { label: "Our Story", href: "#our-story" },
-  { label: "Destinations", href: "#destinations" },
+  { label: "Waterways", href: "#destinations" },
+  { label: "Experiences", href: "#experiences" },
   { label: "Gallery", href: "#gallery" },
   { label: "Contact", href: "#contact" },
 ];
@@ -500,6 +504,8 @@ export const galleryContent = {
   eyebrow: "Gallery",
   title: "Alappuzha, Frame by",
   accent: "Frame",
+  description:
+    "Scroll to turn the wheel, drag it round, or tap a frame to bring it to the top. Open the photograph in the middle to see it in full.",
 };
 
 const galleryAlt = (n: number) => `Kerala backwaters moment – gallery photograph ${n} of 8`;
