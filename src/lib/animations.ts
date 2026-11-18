@@ -38,6 +38,35 @@ export function useReducedMotionSafe(): boolean {
   );
 }
 
+const desktopHeroQuery = "(min-width: 1024px)";
+
+function subscribeDesktopViewport(callback: () => void) {
+  const query = window.matchMedia(desktopHeroQuery);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+function getDesktopViewportSnapshot() {
+  return window.matchMedia(desktopHeroQuery).matches;
+}
+
+function getDesktopViewportServerSnapshot() {
+  return false;
+}
+
+/**
+ * SSR-safe `(min-width: 1024px)` check, same pattern as `useReducedMotionSafe`.
+ * Used to pick between a desktop-only composition and a lighter fallback
+ * without risking a hydration mismatch.
+ */
+export function useIsDesktopViewport(): boolean {
+  return useSyncExternalStore(
+    subscribeDesktopViewport,
+    getDesktopViewportSnapshot,
+    getDesktopViewportServerSnapshot,
+  );
+}
+
 /** Default viewport config for scroll-triggered reveals (plays once). */
 export const viewportOnce = { once: true, amount: 0.2 } as const;
 

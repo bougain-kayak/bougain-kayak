@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(5rem, 10vw, 8.5rem);
+  padding-block: var(--section-pad);
   background: var(--pink-soft);
 }
 
@@ -24,7 +24,7 @@
 }
 
 .introHeading {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(1.95rem, 7vw, 4.5rem);
   color: var(--ink);
 }
 

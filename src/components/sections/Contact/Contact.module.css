@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(5rem, 10vw, 8.5rem);
+  padding-block: var(--section-pad);
   background: linear-gradient(180deg, var(--pink-soft) 0%, var(--pink-mist) 100%);
 }
 
@@ -180,3 +180,12 @@ textarea.control {
   }
 }
 
+@media (max-width: 420px) {
+  .form {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .control {
+    padding: 0.78rem 0.85rem;
+  }
+}

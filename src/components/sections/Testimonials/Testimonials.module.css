@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(5rem, 10vw, 8.5rem);
+  padding-block: var(--section-pad);
   background: linear-gradient(180deg, var(--pink-mist) 0%, var(--pink-soft) 100%);
 }
 
@@ -103,3 +103,16 @@
   }
 }
 
+@media (max-width: 560px) {
+  .card {
+    padding: 1.5rem 1.35rem;
+  }
+
+  .quote {
+    font-size: 1.22rem;
+  }
+
+  .text {
+    font-size: 0.92rem;
+  }
+}

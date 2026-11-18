@@ -1,0 +1,321 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--pink-soft);
+
+  /* Re-pointed per session by the [data-session] rules below. */
+  --session-accent: var(--burgundy);
+  --session-wash: radial-gradient(
+    85% 60% at 80% 0%,
+    rgba(252, 178, 197, 0.55) 0%,
+    rgba(252, 178, 197, 0) 70%
+  );
+  --session-tint: linear-gradient(
+    180deg,
+    rgba(77, 15, 33, 0) 45%,
+    rgba(77, 15, 33, 0.55) 100%
+  );
+}
+
+.section[data-session="sunrise"] {
+  --session-accent: var(--burgundy);
+  --session-wash: radial-gradient(
+    80% 55% at 18% 0%,
+    rgba(252, 178, 197, 0.5) 0%,
+    rgba(252, 178, 197, 0) 72%
+  );
+  --session-tint: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(77, 15, 33, 0) 40%,
+    rgba(77, 15, 33, 0.42) 100%
+  );
+}
+
+.section[data-session="sunset"] {
+  --session-accent: var(--burgundy-dark);
+  --session-wash: radial-gradient(
+    85% 60% at 82% 10%,
+    rgba(168, 39, 72, 0.22) 0%,
+    rgba(168, 39, 72, 0) 70%
+  );
+  --session-tint: linear-gradient(
+    180deg,
+    rgba(77, 15, 33, 0.06) 0%,
+    rgba(77, 15, 33, 0.12) 40%,
+    rgba(45, 9, 19, 0.62) 100%
+  );
+}
+
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--session-wash);
+  transition: background 0.9s var(--ease-premium);
+}
+
+/* --- tabs --------------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  width: fit-content;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding: 0.4rem;
+  border: 1px solid rgba(168, 39, 72, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px -28px rgba(77, 15, 33, 0.5);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem clamp(1rem, 2vw, 1.6rem);
+  border-radius: 999px;
+  /* Keeps the layout-animated pill behind the label but above the rail. */
+  isolation: isolate;
+  color: var(--ink-soft);
+  transition: color 0.4s var(--ease-premium);
+}
+
+.tab:hover {
+  color: var(--burgundy);
+}
+
+.tabActive {
+  color: var(--white);
+}
+
+.tabActive:hover {
+  color: var(--white);
+}
+
+.tabPill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--session-accent);
+  box-shadow: 0 12px 26px -14px rgba(168, 39, 72, 0.65);
+}
+
+.tabIcon {
+  flex-shrink: 0;
+}
+
+.tabLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tabTime {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+
+/* --- panel -------------------------------------------------------------- */
+
+.panel {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  max-width: 1480px;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--pink-mist);
+  box-shadow: var(--shadow-soft);
+}
+
+.frameLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.frameTint {
+  position: absolute;
+  inset: 0;
+  background: var(--session-tint);
+  transition: background 0.9s var(--ease-premium);
+}
+
+.frameBadge {
+  position: absolute;
+  left: clamp(1rem, 2vw, 1.75rem);
+  bottom: clamp(1rem, 2vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(45, 9, 19, 0.42);
+  backdrop-filter: blur(10px);
+  color: var(--white);
+}
+
+.frameBadgeLabel {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.frameBadgeTime {
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--pink);
+}
+
+/* --- copy and timeline -------------------------------------------------- */
+
+.copy {
+  padding-top: clamp(0.5rem, 1.5vw, 1.5rem);
+}
+
+.copyHeading {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--burgundy-deep);
+}
+
+.copyText {
+  margin-top: clamp(0.9rem, 1.6vw, 1.25rem);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-left: 1.6rem;
+}
+
+.timelineRail {
+  position: absolute;
+  left: 4px;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  width: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--session-accent), rgba(252, 178, 197, 0.3));
+  transform-origin: top;
+}
+
+.moment {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.momentDot {
+  position: absolute;
+  left: -1.6rem;
+  top: 0.45rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  background: var(--session-accent);
+  box-shadow: 0 0 0 3px rgba(252, 178, 197, 0.45);
+}
+
+.momentMarker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--session-accent);
+}
+
+.momentBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.momentTitle {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: var(--burgundy-deep);
+}
+
+.momentText {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1024px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+@media (max-width: 620px) {
+  .tabs {
+    width: 100%;
+    flex-direction: column;
+    border-radius: var(--radius-md);
+  }
+
+  .tab {
+    justify-content: flex-start;
+    border-radius: calc(var(--radius-md) - 6px);
+  }
+
+  .tabPill {
+    border-radius: calc(var(--radius-md) - 6px);
+  }
+
+  .moment {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .frame {
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .frameBadgeLabel {
+    font-size: 1.1rem;
+  }
+
+  .momentTitle {
+    font-size: 1.08rem;
+  }
+
+  .momentText {
+    font-size: 0.9rem;
+  }
+}

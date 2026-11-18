@@ -25,6 +25,7 @@ export interface Experience {
   title: string;
   description: string;
   image: ImageAsset;
+  /** Where the card links when the offering has no page of its own. */
   href: string;
 }
 
@@ -107,23 +108,53 @@ export const siteConfig = {
     "Houseboat cruises, quiet kayaking and traditional boat journeys through the backwaters of Alappuzha, Kerala.",
 };
 
-export const heroContent = {
-  eyebrow: "Discover the beauty of Kerala",
-  headingLines: ["Experience Kerala's"],
-  headingAccent: "Hidden Paradise",
-  description:
-    "Discover the enchanting backwaters of Kerala through unforgettable houseboat cruises, peaceful kayaking adventures, and beautiful journeys through the waterways.",
-  primaryCta: { label: "Book Your Experience", href: "#contact" },
-  secondaryCta: { label: "Explore Experiences", href: "#experiences" },
-  image: {
-    src: `/images/hero/kerala-backwaters-hero.${ext}`,
-    alt: "Sunlit Kerala backwaters lined with palm trees",
+/**
+ * Shared opening photograph: the hero scene, the video poster and the boot
+ * loader all show the same plate, so the site opens on one image.
+ */
+export const heroPlate = "/images/hero/layers/desktop/master/sunset-kayak-master.webp";
+
+/**
+ * Cinematic hero ("The Wake Signature"), shown at every width. The plates are
+ * registered against one another, so their paths live together here.
+ */
+export const heroScene = {
+  layers: {
+    background: "/images/hero/layers/desktop/background/background.png",
+    foregroundKayak: "/images/hero/layers/desktop/subjects/foreground-kayak.png",
   },
-  video: "/videos/kerala-backwaters-hero.mp4",
-};
+  location: "Alappuzha · Kerala",
+  primaryCta: { label: "Book Your Kayak", href: "#contact" },
+  secondaryCta: { label: "Watch Experience" },
+  /** Preselects this offering in the enquiry form when the hero CTA is used. */
+  preselectExperience: "Sunrise & Sunset Kayaking",
+  scrollLabel: "Scroll to explore",
+  /** Bottom-left editorial strip. `icon` maps to a Lucide component in the Hero. */
+  indicators: [
+    { id: "kayaking", icon: "waves", label: "Backwater Kayaking" },
+    { id: "sunset", icon: "lotus", label: "Sunset Experiences" },
+    { id: "nature", icon: "palm", label: "Nature Escapes" },
+  ],
+} as const;
+
+/**
+ * Cinematic "Watch Experience" modal.
+ *
+ * NOTE: `src` is currently the existing 10s, 1280x720 background clip — it is
+ * placeholder content. Swapping in the future 30–45s promo only requires
+ * changing `src` (and `poster`), not the modal component.
+ */
+export const experienceVideo = {
+  src: "/videos/kerala-backwaters-hero.mp4",
+  poster: heroPlate,
+  title: "Bougain Kayak — the experience",
+  endTitle: "Ready to experience it?",
+  endCta: { label: "Book Your Kayak", href: "#contact" },
+  replayLabel: "Watch again",
+} as const;
 
 export const navLinks: NavLink[] = [
-  { label: "Home", href: "#home" },
+  { label: "Home", href: "/" },
   { label: "Experiences", href: "#experiences" },
   { label: "Our Story", href: "#our-story" },
   { label: "Destinations", href: "#destinations" },
@@ -521,4 +552,3 @@ export const sectionIds = {
   gallery: "gallery",
   contact: "contact",
 } as const;
-

@@ -6,6 +6,7 @@ import AnchorLink from "@/components/ui/AnchorLink";
 import Container from "@/components/ui/Container";
 import SafeImage from "@/components/ui/SafeImage";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { experienceHref, hasExperiencePage } from "@/data/experiences";
 import {
   experienceCategories,
   experiences,
@@ -77,8 +78,8 @@ export default function Experiences() {
                 <div className={styles.body}>
                   <h3 className={styles.title}>{experience.title}</h3>
                   <p className={styles.description}>{experience.description}</p>
-                  <AnchorLink href={experience.href} className={styles.link}>
-                    Enquire
+                  <AnchorLink href={experienceHref(experience)} className={styles.link}>
+                    {hasExperiencePage(experience) ? "Explore" : "Enquire"}
                     <ArrowUpRight size={18} aria-hidden />
                   </AnchorLink>
                 </div>

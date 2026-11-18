@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import AnchorLink from "@/components/ui/AnchorLink";
-import Button from "@/components/ui/Button";
 import { bookNowLink, navLinks, siteConfig } from "@/data/site-content";
 import { easePremium } from "@/lib/animations";
 import styles from "./Header.module.css";
@@ -22,7 +21,19 @@ export default function Header() {
 
     const update = () => {
       ticking = false;
-      setScrolled(window.scrollY > 40);
+
+      // Stay on the dark glass surface for as long as the hero is behind the
+      // bar, then switch to the light one. Falls back to a simple offset if
+      // the hero isn't on the page. Sub-pages mark their own opening plate
+      // with [data-hero] rather than reusing the home section id.
+      const hero = document.querySelector("[data-hero]") ?? document.getElementById("home");
+      const headerLine =
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue("--header-height"),
+        ) || 76;
+      setScrolled(
+        hero ? hero.getBoundingClientRect().bottom <= headerLine : window.scrollY > 40,
+      );
 
       // The active section is the last one whose top has passed 40% of the viewport.
       const line = window.innerHeight * 0.4;
@@ -78,7 +89,7 @@ export default function Header() {
     <header className={`${styles.header} ${solid ? styles.solid : ""}`}>
       <div className={styles.inner}>
         <AnchorLink
-          href="#home"
+          href="/"
           className={styles.logo}
           aria-label={`${siteConfig.name} – back to top`}
           onClick={closeMenu}
@@ -107,21 +118,25 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Button href={bookNowLink.href} variant={solid ? "primary" : "light"}>
-            {bookNowLink.label}
-          </Button>
         </nav>
 
-        <button
-          type="button"
-          className={styles.toggle}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
-        </button>
+        <div className={styles.navEnd}>
+          <AnchorLink href={bookNowLink.href} className={styles.cta}>
+            {bookNowLink.label}
+            <ArrowRight className={styles.ctaArrow} size={17} aria-hidden />
+          </AnchorLink>
+
+          <button
+            type="button"
+            className={styles.toggle}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>

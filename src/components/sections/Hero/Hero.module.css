@@ -1,163 +1,504 @@
-.hero {
+/* ---------- Cinematic hero scene ---------- */
+
+.track {
   position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 100svh;
-  padding: calc(var(--header-height) + 3rem) clamp(20px, 5vw, 80px) 6rem;
-  box-sizing: border-box;
+  height: 180svh;
+  background: var(--burgundy-deep);
+}
+
+.trackStatic {
+  height: 100svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
   overflow: hidden;
   color: var(--white);
   background: var(--burgundy-deep);
 }
 
-.media {
+.layers {
   position: absolute;
   inset: 0;
-  will-change: transform;
+  isolation: isolate;
 }
 
-.image,
-.video {
+.layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.layerInner {
+  position: absolute;
+  inset: 0;
+}
+
+.layerImage {
   object-fit: cover;
 }
 
-.video {
+/* Stacking order through the water: sunset, light, wake, hull. */
+.layerBackground {
+  z-index: 1;
+}
+
+.sunGlow {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  transition: opacity 1.2s ease;
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
-.videoReady {
-  opacity: 1;
-}
-
-.overlay {
+.wake {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(77, 15, 33, 0.55) 0%, rgba(77, 15, 33, 0.35) 40%, rgba(77, 15, 33, 0.75) 100%);
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Matches the hull, so the trails scale with it. */
+  transform-origin: bottom center;
 }
 
-.content {
-  position: relative;
-  z-index: 1;
+.layerBow {
+  z-index: 4;
+}
+
+/* The hull is scaled down slightly (BOW_SCALE). Anchoring the transform to
+   the bottom edge keeps it sitting in the water rather than floating up. */
+.layerBow,
+.layerBow .layerInner {
+  transform-origin: bottom center;
+}
+
+.veil {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 5;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    rgba(253, 230, 237, 0) 0%,
+    rgba(253, 230, 237, 0.5) 55%,
+    var(--white) 100%
+  );
+  pointer-events: none;
+}
+
+/* ---------- Centred brand presentation ---------- */
+
+/* Sits in the clear band between the floating header and the bow tip
+   (~42.5% of the frame), so the hull never crosses the wordmark. */
+.centre {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  z-index: 6;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 1.5rem;
-  width: 100%;
-  max-width: none;
-  margin-inline: 0;
+  align-items: center;
+  /* Smaller elements, wider gaps — the block breathes rather than stacks. */
+  gap: clamp(1.4rem, 2.6vw, 2.2rem);
+  width: min(92%, 780px);
+  translate: -50% 0;
+  text-align: center;
 }
 
-.eyebrow {
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--pink);
+.locationLabel {
+  display: block;
 }
 
-.title {
-  font-size: clamp(3rem, 9vw, 7.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-}
-
-.lineMask {
+.locationMask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
+  padding-bottom: 0.3em;
+  margin-bottom: -0.3em;
 }
 
-.line {
+/*
+ * Block-level flex, not inline-flex: an inline-flex reports the baseline of
+ * its first item (the centred pin), so part of the box hangs below the line
+ * box and the mask above clips it. As a block the mask takes its exact
+ * height instead.
+ */
+.locationText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.5;
+  gap: 0.5rem;
+  font-size: clamp(0.6rem, 0.7vw, 0.69rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 16px rgba(45, 9, 19, 0.45);
+}
+
+.locationPin {
+  flex-shrink: 0;
+  color: var(--pink);
+}
+
+.brandStack {
+  position: relative;
+  display: block;
+  width: clamp(240px, 26vw, 400px);
+}
+
+.brandLogo {
   display: block;
 }
 
-.line em {
-  color: var(--pink);
-  font-weight: 400;
+.brandLogoImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The wordmark ships burgundy; lift it to white over the sunset, the same
+     treatment the Header applies over photography. */
+  filter: brightness(0) invert(1) drop-shadow(0 4px 30px rgba(45, 9, 19, 0.5));
 }
 
-.description {
-  max-width: 580px;
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
-  color: rgba(255, 255, 255, 0.9);
+.brandWaterline {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 244, 230, 0) 0%,
+    rgba(255, 244, 230, 0.9) 50%,
+    rgba(255, 244, 230, 0) 100%
+  );
+  transform-origin: center;
+  pointer-events: none;
 }
+
+/* ---------- Calls to action ---------- */
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 0.25rem;
 }
 
-.scroll {
+.actionPrimary,
+.actionSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-size: clamp(0.78rem, 0.88vw, 0.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s var(--ease-premium),
+    border-color 0.35s var(--ease-premium),
+    color 0.35s var(--ease-premium),
+    transform 0.35s var(--ease-premium),
+    box-shadow 0.35s var(--ease-premium);
+}
+
+.actionPrimary {
+  color: var(--burgundy);
+  background: var(--white);
+}
+
+.actionPrimary:hover {
+  background: var(--pink);
+  color: var(--burgundy-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -16px rgba(20, 5, 11, 0.6);
+}
+
+.actionArrow {
+  transition: transform 0.35s var(--ease-premium);
+}
+
+.actionPrimary:hover .actionArrow {
+  transform: translateX(5px);
+}
+
+.actionSecondary {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.actionSecondary:hover {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.actionPlay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  color: var(--burgundy);
+  background: var(--white);
+  transition:
+    transform 0.35s var(--ease-premium),
+    background-color 0.35s var(--ease-premium);
+}
+
+.actionSecondary:hover .actionPlay {
+  transform: scale(1.12);
+  background: var(--pink);
+}
+
+/* ---------- Bottom chrome ---------- */
+
+.indicators {
   position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  z-index: 1;
+  bottom: clamp(1.6rem, 3vw, 2.4rem);
+  left: clamp(20px, 4vw, 56px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+}
+
+.indicator {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  translate: -50% 0;
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
+  gap: 0.45rem;
+  padding-inline: clamp(0.75rem, 1.5vw, 1.2rem);
+  text-align: center;
+}
+
+.indicator:first-child {
+  padding-left: 0;
+}
+
+/* Thin vertical rule between items, instead of a gap. */
+.indicator:not(:first-child) {
+  position: relative;
+}
+
+.indicator:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.3);
+  translate: 0 -50%;
+}
+
+.indicatorIcon {
+  flex-shrink: 0;
+  color: var(--pink);
+}
+
+.indicatorLabel {
+  max-width: 7.6em;
+  font-size: clamp(0.62rem, 0.7vw, 0.69rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 14px rgba(45, 9, 19, 0.5);
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: clamp(1.6rem, 3vw, 2.4rem);
+  right: clamp(20px, 4vw, 56px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 2px 16px rgba(45, 9, 19, 0.5);
 }
 
-.scrollTrack {
+.scrollCueText {
+  display: block;
+  white-space: nowrap;
+}
+
+.scrollCueTrack {
   position: relative;
   width: 1.5px;
-  height: 52px;
+  height: 46px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.26);
 }
 
-.scrollDot {
+.scrollCueFlow {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 40%;
-  background: var(--pink);
-  animation: scrollDrop 2.2s var(--ease-premium) infinite;
+  height: 58%;
+  background: linear-gradient(
+    180deg,
+    rgba(252, 178, 197, 0) 0%,
+    var(--pink) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: waterlineSeep 3.2s cubic-bezier(0.45, 0, 0.3, 1) infinite;
 }
 
-@keyframes scrollDrop {
+@keyframes waterlineSeep {
   0% {
     transform: translateY(-100%);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
   }
   100% {
-    transform: translateY(260%);
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+/* Shorter viewports: lift the centre block and tighten the wordmark so the
+   CTAs stay clear of the bow. */
+@media (max-height: 820px) {
+  .centre {
+    top: 14%;
+    gap: 1.2rem;
+  }
+
+  .brandStack {
+    width: clamp(225px, 24vw, 340px);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .brandStack {
+    width: clamp(230px, 27vw, 340px);
+  }
+}
+
+/* ---------- Narrow viewports ----------
+ *
+ * The scene itself needs no reflow: cover/slice simply crops in on the bow,
+ * which sits at the centre of the plate. What has to give is the chrome —
+ * the brand block, the calls to action and the bottom strip.
+ */
+
+@media (max-width: 900px) {
+  .centre {
+    top: 15%;
+    gap: clamp(1rem, 3vw, 1.6rem);
+    width: min(94%, 560px);
+  }
+
+  .brandStack {
+    width: clamp(200px, 46vw, 320px);
+  }
+
+  .indicators {
+    left: clamp(16px, 4vw, 40px);
+    bottom: clamp(1.2rem, 3vw, 2rem);
   }
 }
 
 @media (max-width: 640px) {
-  .hero {
-    align-items: flex-end;
-    padding-bottom: 6.5rem;
+  /* A shorter scroll-out: the full 180svh track is a long way to drag on a
+     phone before the next section arrives. */
+  .track {
+    height: 150svh;
+  }
+
+  .centre {
+    top: 13%;
+    gap: 1rem;
+    width: calc(100% - 2.25rem);
+  }
+
+  .brandStack {
+    width: min(70vw, 258px);
   }
 
   .actions {
     flex-direction: column;
     align-items: stretch;
-    width: 100%;
+    width: min(100%, 300px);
+    gap: 0.65rem;
+    margin-top: 0.5rem;
   }
 
-  .actions > div > a {
+  .actionPrimary,
+  .actionSecondary {
+    justify-content: center;
     width: 100%;
+    padding: 0.78rem 1.1rem;
+    font-size: 0.82rem;
+  }
+
+  /* Centred along the bottom edge, where the cue used to share the row. */
+  .indicators {
+    left: 50%;
+    bottom: 1.1rem;
+    justify-content: center;
+    width: calc(100% - 1.5rem);
+    translate: -50% 0;
+  }
+
+  .indicator {
+    padding-inline: clamp(0.45rem, 2.4vw, 0.8rem);
+    gap: 0.3rem;
+  }
+
+  .indicator:not(:first-child)::before {
+    height: 20px;
+  }
+
+  .indicatorLabel {
+    max-width: 6.2em;
+    font-size: 0.56rem;
+  }
+
+  .scrollCue {
+    display: none;
+  }
+
+  .veil {
+    height: 38%;
   }
 }
 
-@media (max-width: 480px), (max-height: 600px) {
-  .scroll {
-    display: none;
+@media (max-width: 380px) {
+  .centre {
+    top: 12%;
+  }
+
+  .brandStack {
+    width: min(74vw, 220px);
+  }
+
+  .indicatorLabel {
+    max-width: 5.6em;
+    font-size: 0.52rem;
   }
 }

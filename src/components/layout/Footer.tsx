@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Container from "@/components/ui/Container";
 import AnchorLink from "@/components/ui/AnchorLink";
+import { experienceHref } from "@/data/experiences";
 import {
   contactDetails,
   experiences,
@@ -107,7 +108,7 @@ export default function Footer() {
             <ul className={styles.links}>
               {experiences.map((experience) => (
                 <li key={experience.id}>
-                  <AnchorLink href={experience.href} className={styles.link}>
+                  <AnchorLink href={experienceHref(experience)} className={styles.link}>
                     {experience.title}
                     <ArrowUpRight size={14} className={styles.linkArrow} aria-hidden />
                   </AnchorLink>

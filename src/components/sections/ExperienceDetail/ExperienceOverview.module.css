@@ -1,0 +1,164 @@
+.section {
+  padding-block: var(--section-pad);
+  background: var(--white);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
+/* --- media column ------------------------------------------------------- */
+
+.media {
+  position: relative;
+}
+
+.mediaSticky {
+  position: sticky;
+  top: calc(var(--header-height) + 2rem);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--pink-mist);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Oversized so the parallax drift never exposes an edge. */
+.frameInner,
+.insetInner {
+  position: absolute;
+  inset: -8% 0;
+  will-change: transform;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.inset {
+  position: absolute;
+  right: clamp(-1.5rem, -2vw, -1rem);
+  bottom: clamp(-2rem, -3vw, -1.5rem);
+  width: clamp(130px, 17vw, 215px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 6px solid var(--white);
+  box-shadow: 0 26px 54px -26px rgba(77, 15, 33, 0.45);
+}
+
+.insetInner {
+  inset: -12% 0;
+}
+
+/* --- text column -------------------------------------------------------- */
+
+.text {
+  padding-top: clamp(0.5rem, 2vw, 2rem);
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.heading {
+  margin-top: 1rem;
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  line-height: 1.04;
+}
+
+.heading em {
+  color: var(--burgundy);
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.line {
+  display: block;
+}
+
+.lead {
+  margin-top: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.quote {
+  position: relative;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-left: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.quoteRule {
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--burgundy), var(--pink));
+  transform-origin: top;
+}
+
+.quote p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.75vw, 1.6rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--burgundy-dark);
+}
+
+.paragraph {
+  margin-top: clamp(1.1rem, 2vw, 1.5rem);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mediaSticky {
+    position: static;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 11;
+  }
+
+  .inset {
+    right: 0;
+    bottom: clamp(-1.75rem, -4vw, -1.25rem);
+    width: clamp(120px, 26vw, 180px);
+  }
+
+  .text {
+    padding-top: clamp(1.5rem, 5vw, 2.5rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .inset {
+    width: 120px;
+    border-width: 5px;
+  }
+}

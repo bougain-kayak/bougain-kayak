@@ -1,0 +1,49 @@
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(85% 70% at 50% 100%, rgba(168, 39, 72, 0.55) 0%, rgba(168, 39, 72, 0) 68%),
+    var(--burgundy-deep);
+  will-change: transform;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding-inline: 2rem;
+}
+
+.wordmark {
+  width: auto;
+  height: clamp(26px, 3vw, 38px);
+  /* The wordmark ships burgundy; turn it white on the dark sheet. */
+  filter: brightness(0) invert(1);
+}
+
+.wake {
+  position: relative;
+  display: block;
+  width: clamp(120px, 14vw, 180px);
+  height: 1.5px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.wakeFill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(252, 178, 197, 0) 0%,
+    var(--pink) 50%,
+    rgba(252, 178, 197, 0) 100%
+  );
+  will-change: transform;
+}

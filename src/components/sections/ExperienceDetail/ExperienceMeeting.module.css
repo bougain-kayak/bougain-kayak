@@ -1,0 +1,226 @@
+.section {
+  padding-block: var(--section-pad);
+  background: linear-gradient(180deg, var(--pink-soft) 0%, var(--white) 70%);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  max-width: 1480px;
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+}
+
+/* --- starting point ----------------------------------------------------- */
+
+.location {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(168, 39, 72, 0.1);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+
+.pinStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--burgundy);
+  box-shadow: 0 12px 26px -12px rgba(168, 39, 72, 0.7);
+}
+
+.ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--burgundy);
+}
+
+.locationLabel {
+  margin-top: clamp(1.25rem, 2vw, 1.75rem);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.address {
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3.4vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--burgundy-deep);
+}
+
+.pickup {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
+  padding-top: clamp(1.25rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--pink-mist);
+}
+
+.pickupIcon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--burgundy);
+}
+
+.pickupLabel {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.pickupText {
+  margin-top: 0.35rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* --- aside -------------------------------------------------------------- */
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.infoCard {
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(168, 39, 72, 0.1);
+  background: var(--pink-soft);
+}
+
+.infoLabel {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: clamp(1rem, 1.6vw, 1.35rem);
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.infoDot {
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--burgundy);
+}
+
+.cancellation {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: clamp(1.4rem, 2.4vw, 2rem);
+  border-radius: var(--radius-lg);
+  color: rgba(255, 255, 255, 0.86);
+  background: var(--burgundy);
+  box-shadow: 0 24px 50px -28px rgba(168, 39, 72, 0.85);
+}
+
+.cancellationIcon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--pink);
+}
+
+.cancellationLabel {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+.cancellationList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.cancellationText {
+  position: relative;
+  padding-left: 0.95rem;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: var(--white);
+}
+
+/* Single-clause policies read better without a bullet. */
+.cancellationList:has(> :only-child) .cancellationText {
+  padding-left: 0;
+}
+
+.cancellationText::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+.cancellationList:has(> :only-child) .cancellationText::before {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .location,
+  .infoCard {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .cancellation {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .pickupText,
+  .infoItem,
+  .cancellationText {
+    font-size: 0.93rem;
+  }
+}

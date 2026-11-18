@@ -1,0 +1,260 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding-top: calc(var(--header-height) + clamp(2rem, 6vw, 5rem));
+  padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--white);
+  background: var(--burgundy-deep);
+}
+
+/* --- photographic plate ------------------------------------------------- */
+
+.plate,
+.plateInner {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  will-change: transform;
+}
+
+.plateInner {
+  z-index: auto;
+}
+
+.plateImage {
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* Keeps the type legible without flattening the sunset. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(45, 9, 19, 0.58) 0%,
+    rgba(45, 9, 19, 0.18) 32%,
+    rgba(45, 9, 19, 0.52) 68%,
+    rgba(31, 6, 13, 0.9) 100%
+  );
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    120% 90% at 50% 40%,
+    rgba(45, 9, 19, 0) 40%,
+    rgba(45, 9, 19, 0.45) 100%
+  );
+}
+
+/* --- content ------------------------------------------------------------ */
+
+.body {
+  width: 100%;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.crumb {
+  transition: color 0.3s ease;
+}
+
+.crumb:hover {
+  color: var(--pink);
+}
+
+.crumbIcon {
+  opacity: 0.5;
+}
+
+.crumbCurrent {
+  color: var(--pink);
+}
+
+.eyebrow {
+  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+.title {
+  margin-top: clamp(0.75rem, 1.6vw, 1.2rem);
+  font-size: clamp(2.05rem, 8.2vw, 6rem);
+  line-height: 0.98;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.line {
+  display: block;
+  will-change: transform;
+}
+
+.line em {
+  color: var(--pink);
+}
+
+.tagline {
+  max-width: 46ch;
+  margin-top: clamp(1.1rem, 2.4vw, 1.6rem);
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.ctaWrap {
+  display: contents;
+}
+
+/* --- fact rail ---------------------------------------------------------- */
+
+.factRule {
+  max-width: 1480px;
+  height: 1px;
+  margin: clamp(2.25rem, 4.5vw, 3.5rem) auto 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.12) 70%,
+    rgba(255, 255, 255, 0)
+  );
+  transform-origin: left;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.6vw, 2.5rem);
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-top: clamp(1.1rem, 2.2vw, 1.6rem);
+}
+
+.fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.factIcon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--pink);
+}
+
+.factLabel {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.factValue {
+  font-size: clamp(0.88rem, 1vw, 0.98rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--white);
+}
+
+/* --- scroll cue --------------------------------------------------------- */
+
+.scrollCue {
+  position: absolute;
+  right: clamp(20px, 5vw, 80px);
+  bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.scrollLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.scrollTrack {
+  position: relative;
+  width: 1px;
+  height: 46px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.scrollDot {
+  position: absolute;
+  inset-inline: -1px;
+  top: 0;
+  height: 14px;
+  background: var(--pink);
+}
+
+@media (max-width: 1024px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+  }
+
+  .scrollCue {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-height) + 6rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .actions a {
+    width: 100%;
+  }
+}

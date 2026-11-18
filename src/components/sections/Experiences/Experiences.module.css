@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(5rem, 10vw, 8.5rem);
+  padding-block: var(--section-pad);
   background: var(--white);
 }
 
@@ -209,5 +209,21 @@
 
   .feature .card {
     aspect-ratio: 4 / 3.3;
+  }
+}
+
+@media (max-width: 480px) {
+  .body {
+    padding: 1.2rem 1.2rem 1.4rem;
+  }
+
+  .description {
+    font-size: 0.88rem;
+  }
+
+  .category {
+    margin: 0.9rem 0.9rem 0;
+    padding: 0.32rem 0.8rem;
+    font-size: 0.66rem;
   }
 }

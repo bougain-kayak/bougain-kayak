@@ -40,7 +40,7 @@
 }
 
 .introTitle {
-  font-size: clamp(3.2rem, 9vw, 7rem);
+  font-size: clamp(2.3rem, 9vw, 7rem);
 }
 
 .introTitle em {
@@ -106,7 +106,7 @@
 }
 
 .title {
-  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-size: clamp(1.9rem, 6vw, 4rem);
 }
 
 .title em {
@@ -138,3 +138,16 @@
   }
 }
 
+@media (max-width: 560px) {
+  .intro {
+    min-height: clamp(340px, 62vh, 480px);
+  }
+
+  .paragraph {
+    font-size: 1rem;
+  }
+
+  .imageFrame {
+    aspect-ratio: 4 / 3.2;
+  }
+}

@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(5rem, 10vw, 8.5rem);
+  padding-block: var(--section-pad);
   background: var(--white);
 }
 

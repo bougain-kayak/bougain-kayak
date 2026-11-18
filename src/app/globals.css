@@ -16,10 +16,25 @@
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
   --header-height: 76px;
+  /* Vertical rhythm between sections. Stepped down on phones, where the
+     desktop floor of 5rem top and bottom eats most of a screen. */
+  --section-pad: clamp(5rem, 10vw, 8.5rem);
   --radius-lg: 28px;
   --radius-md: 20px;
   --shadow-soft: 0 18px 50px -24px rgba(77, 15, 33, 0.28);
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 700px) {
+  :root {
+    --section-pad: 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --section-pad: 3.25rem;
+  }
 }
 
 *,
@@ -49,7 +64,8 @@ html.lenis body {
 }
 
 html.menu-open,
-html.lightbox-open {
+html.lightbox-open,
+html.scroll-locked {
   overflow: hidden;
 }
 

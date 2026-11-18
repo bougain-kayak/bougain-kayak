@@ -39,6 +39,11 @@ interface ContactProps {
    * When omitted the form only validates and shows a demo confirmation.
    */
   onSubmitEnquiry?: (values: EnquiryValues) => Promise<void>;
+  /**
+   * Offering to preselect in the Experience field. Used by experience pages,
+   * where the visitor has already chosen before reaching the form.
+   */
+  preselectExperience?: string;
 }
 
 const initialValues: EnquiryValues = {
@@ -94,8 +99,12 @@ function validate(values: EnquiryValues): Errors {
   return errors;
 }
 
-export default function Contact({ onSubmitEnquiry }: ContactProps) {
-  const [values, setValues] = useState<EnquiryValues>(initialValues);
+export default function Contact({ onSubmitEnquiry, preselectExperience }: ContactProps) {
+  // Also the state the form returns to after a successful send.
+  const baseValues: EnquiryValues = preselectExperience
+    ? { ...initialValues, experience: preselectExperience }
+    : initialValues;
+  const [values, setValues] = useState<EnquiryValues>(baseValues);
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
@@ -150,7 +159,7 @@ export default function Contact({ onSubmitEnquiry }: ContactProps) {
     try {
       setStatus("submitting");
       await onSubmitEnquiry(values);
-      setValues(initialValues);
+      setValues(baseValues);
       setTouched({});
       setStatus("done");
     } catch {

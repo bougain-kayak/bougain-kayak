@@ -1,0 +1,258 @@
+/*
+ * Dark theme. `--boot-dry` is one step below --burgundy-deep so the water,
+ * which is --burgundy, reads clearly against the part of the screen it has
+ * not reached yet.
+ */
+.overlay {
+  --boot-dry: #1c050c;
+  /* Height of the surface band; the body overlaps its lower half. */
+  --boot-surface: clamp(26px, 3vw, 46px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/*
+ * The layers are siblings with explicit z-indexes rather than nested, so the
+ * body can sit behind the emblem while the surface passes in front of it.
+ */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(70% 55% at 50% 38%, rgba(168, 39, 72, 0.4) 0%, rgba(168, 39, 72, 0) 70%),
+    linear-gradient(180deg, var(--boot-dry) 0%, #2c0812 58%, var(--boot-dry) 100%);
+}
+
+/* --- the body ------------------------------------------------------------ */
+
+.water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.waterBody {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(168, 39, 72, 0.96) 0%,
+    rgba(125, 26, 53, 0.97) 42%,
+    rgba(61, 11, 26, 0.99) 100%
+  );
+}
+
+/* Broad bands of light moving through the water, well out of focus. */
+.caustic,
+.causticLow {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(252, 178, 197, 0.5) 0%,
+    rgba(252, 178, 197, 0) 100%
+  );
+  filter: blur(26px);
+  will-change: transform;
+}
+
+.caustic {
+  top: 6%;
+  height: 26%;
+}
+
+.causticLow {
+  top: 40%;
+  height: 34%;
+  opacity: 0.16;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.22) 45%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  will-change: transform, opacity;
+}
+
+/* --- the surface ---------------------------------------------------------- */
+
+/*
+ * Rides the waterline, centred on it, so its solid lower half overlaps the
+ * body and the slow roll never reveals the body's straight top edge.
+ */
+.surface {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  z-index: 4;
+  height: var(--boot-surface);
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.waveLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Double-width, so a -50% shift lands on an identical wave period. */
+.waveTrack {
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.waveBack,
+.waveFront {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.waveBack {
+  fill: rgba(168, 39, 72, 0.55);
+}
+
+.waveFront {
+  fill: rgba(168, 39, 72, 0.97);
+}
+
+/* The bright line of surface tension along the waterline. */
+.meniscus {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 32%;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    rgba(252, 178, 197, 0) 0%,
+    rgba(252, 178, 197, 0.42) 62%,
+    rgba(255, 236, 242, 0.7) 100%
+  );
+  filter: blur(7px);
+}
+
+/* --- mark, tagline, readout ---------------------------------------------- */
+
+.stack {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 2rem;
+}
+
+/* Keeps the emblem legible whether it is over the dark or over the water. */
+.halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(72vw, 620px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -58%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(45, 9, 19, 0.5) 0%,
+    rgba(45, 9, 19, 0.22) 45%,
+    rgba(45, 9, 19, 0) 72%
+  );
+}
+
+.markWrap {
+  position: relative;
+  width: clamp(112px, 12vw, 176px);
+  line-height: 0;
+}
+
+.mark {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 40px rgba(12, 2, 6, 0.55));
+}
+
+/*
+ * The emblem below the waterline. The logo's own alpha masks a pink wash,
+ * so the submerged part cools toward the water without a second asset —
+ * and `clip-path` keeps it to exactly the part that is under.
+ */
+.submerged {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(252, 178, 197, 0.62) 0%,
+    rgba(168, 39, 72, 0.52) 100%
+  );
+  mask-image: url("/brand/logo.png");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: url("/brand/logo.png");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  will-change: transform, clip-path;
+}
+
+.readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tagline {
+  margin-top: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-size: clamp(0.68rem, 1.05vw, 0.92rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  /* Balances the trailing letter-space so the line stays optically centred. */
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--pink);
+}
+
+.count {
+  margin-top: clamp(1.2rem, 2.4vw, 2rem);
+  font-size: clamp(1.45rem, 2.9vw, 2.3rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--white);
+}
+
+.percent {
+  margin-left: 0.1em;
+  font-size: 0.52em;
+  color: var(--pink);
+}
+
+@media (max-width: 560px) {
+  .tagline {
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+  }
+}
