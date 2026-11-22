@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import AnchorLink from "@/components/ui/AnchorLink";
@@ -9,12 +10,17 @@ import { bookNowLink, navLinks, siteConfig } from "@/data/site-content";
 import { easePremium } from "@/lib/animations";
 import styles from "./Header.module.css";
 
-const sectionIds = navLinks.map((link) => link.href.slice(1));
+/** Only the `#hash` links take part in scroll-spying. */
+const sectionIds = navLinks
+  .filter((link) => link.href.startsWith("#"))
+  .map((link) => link.href.slice(1));
 
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState(sectionIds[0]);
+  // "" while the page is above the first spied section — that is Home.
+  const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
     let ticking = false;
@@ -37,7 +43,7 @@ export default function Header() {
 
       // The active section is the last one whose top has passed 40% of the viewport.
       const line = window.innerHeight * 0.4;
-      let current = sectionIds[0];
+      let current = "";
       for (const id of sectionIds) {
         const element = document.getElementById(id);
         if (element && element.getBoundingClientRect().top <= line) {
@@ -85,6 +91,20 @@ export default function Header() {
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const solid = scrolled || menuOpen;
 
+  /*
+   * A link to a route is current while that route — or anything beneath it —
+   * is open, which is what keeps "Experiences" lit on a detail page. The
+   * scroll-spied section links only count on the landing page: everywhere
+   * else they resolve to `/#section` and navigate away, so lighting one up
+   * beside the section you happen to be looking at would be a lie.
+   */
+  const isCurrent = (href: string) =>
+    href.startsWith("#")
+      ? pathname === "/" && activeId === href.slice(1)
+      : href === "/"
+        ? pathname === "/" && activeId === ""
+        : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <header className={`${styles.header} ${solid ? styles.solid : ""}`}>
       <div className={styles.inner}>
@@ -106,17 +126,20 @@ export default function Header() {
 
         <nav className={styles.desktopNav} aria-label="Primary">
           <ul className={styles.list}>
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <AnchorLink
-                  href={link.href}
-                  className={`${styles.link} ${activeId === link.href.slice(1) ? styles.active : ""}`}
-                  aria-current={activeId === link.href.slice(1) ? "true" : undefined}
-                >
-                  {link.label}
-                </AnchorLink>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const current = isCurrent(link.href);
+              return (
+                <li key={link.href}>
+                  <AnchorLink
+                    href={link.href}
+                    className={`${styles.link} ${current ? styles.active : ""}`}
+                    aria-current={current ? "true" : undefined}
+                  >
+                    {link.label}
+                  </AnchorLink>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -160,7 +183,8 @@ export default function Header() {
                 >
                   <AnchorLink
                     href={link.href}
-                    className={`${styles.mobileLink} ${activeId === link.href.slice(1) ? styles.active : ""}`}
+                    className={`${styles.mobileLink} ${isCurrent(link.href) ? styles.active : ""}`}
+                    aria-current={isCurrent(link.href) ? "true" : undefined}
                     onClick={closeMenu}
                   >
                     {link.label}

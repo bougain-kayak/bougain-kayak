@@ -112,7 +112,7 @@ export const siteConfig = {
  * Shared opening photograph: the hero scene, the video poster and the boot
  * loader all show the same plate, so the site opens on one image.
  */
-export const heroPlate = "/images/hero/layers/desktop/master/sunset-kayak-master.webp";
+export const heroPlate = "/images/hero/sunset-kayak-master.webp";
 
 /**
  * Cinematic hero ("The Wake Signature"), shown at every width. The plates are
@@ -120,8 +120,8 @@ export const heroPlate = "/images/hero/layers/desktop/master/sunset-kayak-master
  */
 export const heroScene = {
   layers: {
-    background: "/images/hero/layers/desktop/background/background.png",
-    foregroundKayak: "/images/hero/layers/desktop/subjects/foreground-kayak.png",
+    background: "/images/hero/background.png",
+    foregroundKayak: "/images/hero/foreground-kayak.png",
   },
   location: "Alappuzha · Kerala",
   primaryCta: { label: "Book Your Kayak", href: "#contact" },
@@ -129,12 +129,6 @@ export const heroScene = {
   /** Preselects this offering in the enquiry form when the hero CTA is used. */
   preselectExperience: "Sunrise & Sunset Kayaking",
   scrollLabel: "Scroll to explore",
-  /** Bottom-left editorial strip. `icon` maps to a Lucide component in the Hero. */
-  indicators: [
-    { id: "kayaking", icon: "waves", label: "Backwater Kayaking" },
-    { id: "sunset", icon: "lotus", label: "Sunset Experiences" },
-    { id: "nature", icon: "palm", label: "Nature Escapes" },
-  ],
 } as const;
 
 /**
@@ -161,7 +155,7 @@ export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Our Story", href: "#our-story" },
   { label: "Waterways", href: "#destinations" },
-  { label: "Experiences", href: "#experiences" },
+  { label: "Experiences", href: "/experiences" },
   { label: "Gallery", href: "#gallery" },
   { label: "Contact", href: "#contact" },
 ];
@@ -172,6 +166,25 @@ export const experiencesContent = {
   eyebrow: "What we offer",
   title: "Discover Our",
   accent: "Experiences",
+};
+
+/** The /experiences index: everything on offer, in one list. */
+export const experienceIndexContent = {
+  eyebrow: "Everything on offer",
+  title: "Ways to Meet the",
+  accent: "Backwaters",
+  lead:
+    "Eight ways on to the water, from an hour in a kayak to a night adrift on a kettuvallam. Every one of them starts in Alappuzha, and every one of them is booked with a message.",
+  image: {
+    src: `/images/destinations/open-backwaters.jpg`,
+    alt: "Open backwaters near Alappuzha at first light",
+  },
+  listEyebrow: "The experiences",
+  listTitle: "Choose Your",
+  listAccent: "Water",
+  /** Label on a card that has a page of its own, and on one that does not. */
+  detailCta: "Know more",
+  enquiryCta: "Enquire",
 };
 
 export const experienceCategories: ExperienceCategoryInfo[] = [
@@ -522,23 +535,86 @@ export const galleryImages: GalleryImage[] = [
 ];
 
 export const contactContent = {
-  eyebrow: "Booking enquiry",
+  eyebrow: "Booking",
   title: "Begin Your",
   accent: "Backwater Journey",
   description:
-    "Tell us what you have in mind and we will help shape the perfect day, or days, on the water.",
-  demoNotice:
-    "Demo form: submissions are validated in the browser only and are not sent anywhere until an enquiry endpoint, email service or WhatsApp destination is configured.",
+    "No forms, no waiting on email. Pick what you have in mind and send it straight to us on WhatsApp or Instagram — we reply with the open slots.",
+  /** Heading over the experience chooser inside the booking card. */
+  prompt: "What would you like to book?",
   otherOption: "Not sure yet / custom journey",
-  maxGuests: 20,
+  replyNote: "We usually reply within a few hours · 7am – 9pm IST",
+  /**
+   * Shown while neither channel has a destination. To make the buttons live,
+   * fill in `bookingChannels` below.
+   */
+  pendingNotice:
+    "Our booking channels are being set up. The WhatsApp number and Instagram handle will be live here shortly.",
+  steps: [
+    {
+      id: "message",
+      title: "Send a message",
+      description: "Tap through with your experience already written out.",
+    },
+    {
+      id: "plan",
+      title: "We shape the day",
+      description: "Timings, pickup and the tide, confirmed in a few replies.",
+    },
+    {
+      id: "paddle",
+      title: "Meet at the water",
+      description: "Arrive ten minutes early. We bring everything else.",
+    },
+  ],
 };
 
-/** Placeholder contact details – replace with real information. */
+/**
+ * Where a booking actually goes. Both are empty until the real destinations
+ * are supplied — the Contact section shows the channel as "coming soon"
+ * rather than linking nowhere, the same way the footer socials do.
+ */
+export const bookingChannels = {
+  /** Digits only, country code first, no "+" or spaces. e.g. "919876543210". */
+  whatsappNumber: "",
+  /** Handle without the leading "@". */
+  instagramHandle: "",
+};
+
+/** The message a visitor arrives in the chat with, already typed out. */
+export function bookingMessage(experience?: string) {
+  const opening = `Hi ${siteConfig.name}!`;
+  return experience && experience !== contactContent.otherOption
+    ? `${opening} I would like to book the ${experience} experience. Could you share the available dates and times?`
+    : `${opening} I would like to book a backwater experience. Could you share what is available?`;
+}
+
+/** `wa.me` deep link with the message prefilled. Empty while unconfigured. */
+export function whatsappBookingHref(experience?: string) {
+  const { whatsappNumber } = bookingChannels;
+  if (!whatsappNumber) return "";
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(bookingMessage(experience))}`;
+}
+
+/**
+ * `ig.me/m/<handle>` opens a direct message thread rather than the profile,
+ * which is where a booking conversation actually starts.
+ */
+export function instagramBookingHref() {
+  const { instagramHandle } = bookingChannels;
+  return instagramHandle ? `https://ig.me/m/${instagramHandle}` : "";
+}
+
+/**
+ * Placeholder contact details – replace with real information.
+ *
+ * Phone and location only: bookings run through WhatsApp and Instagram, so
+ * an email address and an opening-hours line were answering questions
+ * nobody asks of this page.
+ */
 export const contactDetails: ContactDetail[] = [
   { id: "phone", label: "Phone", value: "+91 00000 00000 (placeholder)" },
-  { id: "email", label: "Email", value: "hello@example.com (placeholder)" },
   { id: "location", label: "Location", value: "Alappuzha, Kerala, India" },
-  { id: "hours", label: "Hours", value: "Daily, hours to be confirmed" },
 ];
 
 /** Real profile URLs have not been supplied yet – leave `href` empty until they are. */

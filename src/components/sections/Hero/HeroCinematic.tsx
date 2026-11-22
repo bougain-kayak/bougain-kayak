@@ -4,16 +4,25 @@ import { useCallback, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import ExperienceVideoModal from "@/components/ui/ExperienceVideoModal/ExperienceVideoModal";
 import { heroScene, sectionIds } from "@/data/site-content";
-import { useReducedMotionSafe } from "@/lib/animations";
+import { useMediaQuerySafe, useReducedMotionSafe } from "@/lib/animations";
 import HeroActions from "./HeroActions";
 import HeroBrandReveal from "./HeroBrandReveal";
-import HeroIndicators from "./HeroIndicators";
 import HeroLayer from "./HeroLayer";
 import HeroLocationLabel from "./HeroLocationLabel";
 import HeroScrollIndicator from "./HeroScrollIndicator";
 import HeroSunGlow from "./HeroSunGlow";
 import HeroWake from "./HeroWake";
-import { BOW_SCALE, BOW_TIP, SCENE_VIEWBOX, TIMELINE } from "./scene";
+import {
+  BOW_SCALE,
+  BOW_SCALE_PHONE,
+  BOW_SCALE_TABLET,
+  BOW_TIP,
+  PHONE_QUERY,
+  SCENE_FIT,
+  SCENE_VIEWBOX,
+  TABLET_QUERY,
+  TIMELINE,
+} from "./scene";
 import styles from "./Hero.module.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -23,6 +32,14 @@ const BOW_ORIGIN = `${((BOW_TIP.x / SCENE_VIEWBOX.width) * 100).toFixed(1)}% ${(
   (BOW_TIP.y / SCENE_VIEWBOX.height) *
   100
 ).toFixed(1)}%`;
+
+/**
+ * The same point once the phone layout has contained the plate against the
+ * bottom edge, which puts the bow tip roughly three quarters of the way
+ * down the screen instead of just above the middle. Fixed rather than
+ * derived: it only sets where a 1.5s reveal starts from.
+ */
+const BOW_ORIGIN_PHONE = "48.7% 72%";
 
 /**
  * Desktop cinematic hero: a full-bleed sunset, the first-person kayak bow,
@@ -42,6 +59,18 @@ export default function HeroCinematic() {
   const [videoOpen, setVideoOpen] = useState(false);
   const reduce = useReducedMotionSafe();
 
+  // How the two photographic plates are framed. A phone in portrait gets its
+  // own treatment on both: the sky is cropped to the sunset at the plate's
+  // left edge, and the hull is fitted whole rather than cropped. See
+  // BOW_SCALE_* and SCENE_FIT in scene.ts.
+  const phone = useMediaQuerySafe(PHONE_QUERY);
+  const tablet = useMediaQuerySafe(TABLET_QUERY);
+  const bowRest = phone ? BOW_SCALE_PHONE : tablet ? BOW_SCALE_TABLET : BOW_SCALE;
+  const bowOrigin = phone ? BOW_ORIGIN_PHONE : BOW_ORIGIN;
+  // The overlays are fitted exactly as the plate each one belongs to.
+  const skyFit = phone ? SCENE_FIT.coverLeft : SCENE_FIT.cover;
+  const bowFit = phone ? SCENE_FIT.containBottom : SCENE_FIT.cover;
+
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ["start start", "end end"],
@@ -56,7 +85,7 @@ export default function HeroCinematic() {
   const bowScale = useTransform(
     scrollYProgress,
     [0, 1],
-    reduce ? [BOW_SCALE, BOW_SCALE] : [BOW_SCALE, BOW_SCALE * 1.025],
+    reduce ? [bowRest, bowRest] : [bowRest, bowRest * 1.025],
   );
 
   // Sun glow and wake recede early, before the brand settles.
@@ -109,11 +138,15 @@ export default function HeroCinematic() {
               priority
             />
 
-            <HeroSunGlow reduce={reduce} style={{ opacity: glowOpacity }} />
+            <HeroSunGlow reduce={reduce} fit={skyFit} style={{ opacity: glowOpacity }} />
 
             {/* Sits beneath the hull so it never crosses its detail, and
                 takes the hull's scale so the trails stay at its waterline. */}
-            <HeroWake reduce={reduce} style={{ opacity: wakeOpacity, scale: BOW_SCALE }} />
+            <HeroWake
+              reduce={reduce}
+              fit={bowFit}
+              style={{ opacity: wakeOpacity, scale: bowRest }}
+            />
 
             {/* B — the hull materialises outward from its own tip. */}
             <HeroLayer
@@ -123,11 +156,11 @@ export default function HeroCinematic() {
               style={{ y: bowY, scale: bowScale }}
               enterFrom={{
                 clipPath: reduce
-                  ? `circle(150% at ${BOW_ORIGIN})`
-                  : `circle(0% at ${BOW_ORIGIN})`,
+                  ? `circle(150% at ${bowOrigin})`
+                  : `circle(0% at ${bowOrigin})`,
                 scale: reduce ? 1 : 1.035,
               }}
-              enterTo={{ clipPath: `circle(150% at ${BOW_ORIGIN})`, scale: 1 }}
+              enterTo={{ clipPath: `circle(150% at ${bowOrigin})`, scale: 1 }}
               enterTransition={reduce ? { duration: 0 } : { ...TIMELINE.kayak, ease }}
               priority
             />
@@ -149,7 +182,6 @@ export default function HeroCinematic() {
             />
           </motion.div>
 
-          <HeroIndicators reduce={reduce} style={{ opacity: chromeOpacity }} />
           <HeroScrollIndicator reduce={reduce} style={{ opacity: chromeOpacity }} />
         </div>
       </section>

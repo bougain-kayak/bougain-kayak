@@ -192,15 +192,15 @@
 }
 
 .copyHeading {
-  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
-  line-height: 1.1;
+  font-size: clamp(1.45rem, 4.6vw, 2.5rem);
+  line-height: 1.12;
   color: var(--burgundy-deep);
 }
 
 .copyText {
-  margin-top: clamp(0.9rem, 1.6vw, 1.25rem);
-  font-size: 1rem;
-  line-height: 1.75;
+  margin-top: clamp(0.8rem, 1.6vw, 1.25rem);
+  font-size: clamp(0.94rem, 2.4vw, 1rem);
+  line-height: 1.72;
   color: var(--ink-soft);
 }
 
@@ -284,11 +284,15 @@
   .tabs {
     width: 100%;
     flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 1.75rem;
+    padding: 0.3rem;
     border-radius: var(--radius-md);
   }
 
   .tab {
     justify-content: flex-start;
+    padding: 0.6rem 0.9rem;
     border-radius: calc(var(--radius-md) - 6px);
   }
 
@@ -296,9 +300,35 @@
     border-radius: calc(var(--radius-md) - 6px);
   }
 
+  .tabLabel {
+    font-size: 0.9rem;
+  }
+
+  .tabTime {
+    font-size: 0.74rem;
+  }
+
+  .panel {
+    margin-top: 1.75rem;
+  }
+
+  .copy {
+    padding-top: 0;
+  }
+
   .moment {
     grid-template-columns: 1fr;
     gap: 0.3rem;
+  }
+
+  .timeline {
+    gap: 1.1rem;
+    margin-top: 1.5rem;
+    padding-left: 1.35rem;
+  }
+
+  .momentDot {
+    left: -1.35rem;
   }
 }
 
@@ -307,15 +337,27 @@
     aspect-ratio: 4 / 3.4;
   }
 
+  .frameBadge {
+    padding: 0.6rem 0.9rem;
+  }
+
   .frameBadgeLabel {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+  }
+
+  .frameBadgeTime {
+    font-size: 0.7rem;
+  }
+
+  .momentMarker {
+    font-size: 0.72rem;
   }
 
   .momentTitle {
-    font-size: 1.08rem;
+    font-size: 1.05rem;
   }
 
   .momentText {
-    font-size: 0.9rem;
+    font-size: 0.89rem;
   }
 }

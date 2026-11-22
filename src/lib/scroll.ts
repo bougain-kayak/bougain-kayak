@@ -49,6 +49,85 @@ export function scrollToY(y: number) {
   window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
 }
 
+/* ---------- The #section in the address bar ----------
+ *
+ * Following a link writes its `#section`, which is what makes the URL worth
+ * copying at that moment. It stops being true the instant the visitor
+ * scrolls on, though: the page is a single continuous story, so a stale
+ * hash would survive a reload and drop the next reader somewhere the URL no
+ * longer describes. So the hash is written on the click and dropped again
+ * on the first scroll the visitor makes for themselves.
+ */
+
+/**
+ * Only a person produces these. A programmatic smooth scroll fires `scroll`
+ * continuously for well over a second, so watching that alone would clear
+ * the hash before the page had even arrived — but it fires none of these,
+ * which also means they catch someone scrolling away mid-animation.
+ */
+const SCROLL_INTENT_EVENTS = ["wheel", "touchmove", "keydown"] as const;
+
+/** Keys that move the page. Tab, Escape and typing are not scrolling. */
+const SCROLL_KEYS = new Set([
+  "ArrowUp",
+  "ArrowDown",
+  "PageUp",
+  "PageDown",
+  "Home",
+  "End",
+  " ",
+]);
+
+/** Roughly the longest `scrollToId` animation, plus room to come to rest. */
+const SCROLL_SETTLE_MS = 1700;
+
+let releaseHashWatch: (() => void) | null = null;
+
+/** Drops the hash without touching the history stack or the scroll position. */
+function stripHash() {
+  if (!window.location.hash) return;
+  const { pathname, search } = window.location;
+  window.history.replaceState(null, "", `${pathname}${search}`);
+}
+
+/**
+ * Arms the URL to drop its `#section` the next time the visitor scrolls.
+ *
+ * A plain `scroll` listener joins the intent events once the animation has
+ * had time to settle, which is what catches a scrollbar drag — no wheel, no
+ * touch, no key.
+ */
+export function dropHashOnScroll(settleMs = SCROLL_SETTLE_MS) {
+  releaseHashWatch?.();
+
+  let settleTimer = 0;
+
+  const release = () => {
+    window.clearTimeout(settleTimer);
+    for (const type of SCROLL_INTENT_EVENTS) {
+      window.removeEventListener(type, onScrolled);
+    }
+    window.removeEventListener("scroll", onScrolled);
+    if (releaseHashWatch === release) releaseHashWatch = null;
+  };
+
+  function onScrolled(event: Event) {
+    if (event instanceof KeyboardEvent && !SCROLL_KEYS.has(event.key)) return;
+    release();
+    stripHash();
+  }
+
+  for (const type of SCROLL_INTENT_EVENTS) {
+    window.addEventListener(type, onScrolled, { passive: true });
+  }
+  settleTimer = window.setTimeout(() => {
+    window.addEventListener("scroll", onScrolled, { passive: true });
+  }, settleMs);
+
+  releaseHashWatch = release;
+  return release;
+}
+
 /** Click handler for in-page anchors. Leaves non-hash links untouched. */
 export function handleAnchorClick(
   event: MouseEvent<HTMLElement>,
@@ -65,6 +144,7 @@ export function handleAnchorClick(
   event.preventDefault();
   scrollToId(id);
   window.history.replaceState(null, "", href);
+  dropHashOnScroll();
 }
 
 const homeSectionIds = new Set<string>(Object.values(sectionIds));

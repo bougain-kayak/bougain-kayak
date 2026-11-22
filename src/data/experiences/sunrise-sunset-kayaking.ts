@@ -20,7 +20,7 @@ const sunriseSunsetKayaking: ExperienceDetail = {
     tagline:
       "Two hours on still water, at the two hours of the day when the Alappuzha backwaters are at their most beautiful.",
     image: {
-      src: "/images/hero/layers/desktop/master/sunset-kayak-master.webp",
+      src: "/images/hero/sunset-kayak-master.webp",
       alt: "A kayak on the Alappuzha backwaters as the sun sets behind the palms",
     },
     primaryCta: { label: "Enquire About This Paddle", href: `#${experienceEnquiryId}` },

@@ -4,6 +4,8 @@ import styles from "./Hero.module.css";
 
 interface HeroSunGlowProps {
   reduce: boolean;
+  /** Must mirror the background plate's object-fit — see SCENE_FIT. */
+  fit: string;
   style?: MotionStyle;
 }
 
@@ -13,14 +15,14 @@ interface HeroSunGlowProps {
  * plates) so the glow tracks the sun instead of drifting off it as the
  * viewport changes. Deliberately a gentle screen-blended wash, not a flare.
  */
-export default function HeroSunGlow({ reduce, style }: HeroSunGlowProps) {
+export default function HeroSunGlow({ reduce, fit, style }: HeroSunGlowProps) {
   const peak = 0.42;
 
   return (
     <motion.svg
       className={styles.sunGlow}
       viewBox={`0 0 ${SCENE_VIEWBOX.width} ${SCENE_VIEWBOX.height}`}
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={fit}
       aria-hidden
       focusable="false"
       style={style}

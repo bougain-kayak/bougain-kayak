@@ -16,7 +16,7 @@ import StoryJourney from "@/components/story/StoryJourney";
 /**
  * The landing page is one story, told by scrolling: the hero, a prologue,
  * then the chapters, all joined by a single route line that ends at the
- * enquiry form.
+ * booking section.
  */
 export default function Home() {
   return (
