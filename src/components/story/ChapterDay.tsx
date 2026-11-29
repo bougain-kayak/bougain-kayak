@@ -21,6 +21,8 @@ const COUNT = scenes.length;
 const SPAN = 1 / COUNT;
 /** How much of the scroll a scene spends arriving or leaving. */
 const FADE = 0.06;
+/** Distance between arc samples, in px — see `paintSun`. */
+const ARC_SAMPLE = 8;
 
 type Scene = (typeof scenes)[number];
 
@@ -119,23 +121,58 @@ function PinnedDay() {
     return () => observer.disconnect();
   }, []);
 
-  // The sun rides the tip of its own arc, so the line is drawn by the day.
+  /*
+   * The sun rides the tip of its own arc, so the line is drawn by the day.
+   *
+   * The arc only changes when the stage is resized, so it is walked once
+   * there and sampled into a table. Measuring it per scroll event —
+   * `getTotalLength` plus `getPointAtLength`, both of which make the
+   * browser walk the curve — put SVG geometry work on every frame of the
+   * pinned scene.
+   */
+  const samplesRef = useRef<{ total: number; xs: Float32Array; ys: Float32Array } | null>(null);
+
   const paintSun = useCallback((progress: number) => {
     const arc = arcRef.current;
     const sun = sunRef.current;
-    if (!arc || !sun) return;
-    const total = arc.getTotalLength();
-    if (!total) return;
+    const samples = samplesRef.current;
+    if (!arc || !sun || !samples) return;
 
+    const { total, xs, ys } = samples;
     const along = total * (0.05 + 0.9 * progress);
-    const point = arc.getPointAtLength(along);
-    arc.style.strokeDasharray = `${total} ${total}`;
+    const last = xs.length - 1;
+    const position = Math.max(0, Math.min(last, along / ARC_SAMPLE));
+    const index = Math.min(last - 1, Math.floor(position));
+    const mix = position - index;
+    const x = xs[index] + (xs[index + 1] - xs[index]) * mix;
+    const y = ys[index] + (ys[index + 1] - ys[index]) * mix;
+
     arc.style.strokeDashoffset = String(total - along);
-    sun.style.transform = `translate3d(${point.x.toFixed(1)}px, ${point.y.toFixed(1)}px, 0)`;
+    sun.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
   }, []);
 
   useMotionValueEvent(scrollYProgress, "change", paintSun);
+
   useLayoutEffect(() => {
+    const arc = arcRef.current;
+    const total = arc?.getTotalLength() ?? 0;
+    if (!arc || !total) {
+      samplesRef.current = null;
+      return;
+    }
+
+    const count = Math.max(2, Math.ceil(total / ARC_SAMPLE) + 1);
+    const xs = new Float32Array(count);
+    const ys = new Float32Array(count);
+    for (let index = 0; index < count; index += 1) {
+      const point = arc.getPointAtLength(Math.min(total, index * ARC_SAMPLE));
+      xs[index] = point.x;
+      ys[index] = point.y;
+    }
+
+    samplesRef.current = { total, xs, ys };
+    // Static for the life of this arc, so it is set here and not per frame.
+    arc.style.strokeDasharray = `${total} ${total}`;
     paintSun(scrollYProgress.get());
   }, [size, paintSun, scrollYProgress]);
 

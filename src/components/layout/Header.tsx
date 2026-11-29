@@ -24,6 +24,19 @@ export default function Header() {
 
   useEffect(() => {
     let ticking = false;
+    // Resolving a custom property means resolving the element's whole
+    // computed style. It only changes with the stylesheet, so it is read
+    // once per resize rather than on every scroll frame.
+    let cachedHeaderLine = 0;
+    const headerLine = () => {
+      if (!cachedHeaderLine) {
+        cachedHeaderLine =
+          parseFloat(
+            getComputedStyle(document.documentElement).getPropertyValue("--header-height"),
+          ) || 76;
+      }
+      return cachedHeaderLine;
+    };
 
     const update = () => {
       ticking = false;
@@ -33,12 +46,8 @@ export default function Header() {
       // the hero isn't on the page. Sub-pages mark their own opening plate
       // with [data-hero] rather than reusing the home section id.
       const hero = document.querySelector("[data-hero]") ?? document.getElementById("home");
-      const headerLine =
-        parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue("--header-height"),
-        ) || 76;
       setScrolled(
-        hero ? hero.getBoundingClientRect().bottom <= headerLine : window.scrollY > 40,
+        hero ? hero.getBoundingClientRect().bottom <= headerLine() : window.scrollY > 40,
       );
 
       // The active section is the last one whose top has passed 40% of the viewport.
@@ -60,12 +69,17 @@ export default function Header() {
       }
     };
 
+    const onResize = () => {
+      cachedHeaderLine = 0;
+      onScroll();
+    };
+
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 

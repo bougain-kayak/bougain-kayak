@@ -90,6 +90,8 @@ export default function ChapterExperiences() {
   const stageRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const threadRef = useRef<SVGPathElement>(null);
+  /** Stage width, refreshed by the measurement pass — see `paintThread`. */
+  const stageWidthRef = useRef(0);
   const samplesRef = useRef<{ total: number; xs: Float32Array; lengths: Float32Array } | null>(
     null,
   );
@@ -124,8 +126,9 @@ export default function ChapterExperiences() {
     const measure = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        stageWidthRef.current = stage.clientWidth;
         const next: Layout = {
-          distance: Math.max(0, strip.scrollWidth - stage.clientWidth),
+          distance: Math.max(0, strip.scrollWidth - stageWidthRef.current),
           width: strip.scrollWidth,
           height: strip.offsetHeight,
           d: buildThread(strip),
@@ -153,12 +156,14 @@ export default function ChapterExperiences() {
 
   const paintThread = useCallback(() => {
     const path = threadRef.current;
-    const stage = stageRef.current;
     const samples = samplesRef.current;
-    if (!path || !stage || !samples) return;
+    if (!path || !samples) return;
 
-    // The tip stays at a fixed place on screen while the strip slides under it.
-    const tip = -x.get() + stage.clientWidth * THREAD_FOCUS;
+    // The tip stays at a fixed place on screen while the strip slides under
+    // it. The stage width comes from the measurement pass rather than being
+    // read here: a `clientWidth` in a scroll painter forces a layout on
+    // every frame the strip moves.
+    const tip = -x.get() + stageWidthRef.current * THREAD_FOCUS;
     const { xs, lengths, total } = samples;
     let low = 0;
     let high = xs.length - 1;

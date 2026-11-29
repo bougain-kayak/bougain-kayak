@@ -38,12 +38,37 @@ interface Geometry {
   stops: { offset: number; tone: Tone }[];
 }
 
+/**
+ * The path, pre-walked once per layout.
+ *
+ * `getPointAtLength` costs the browser a walk over every segment of the
+ * path, and this one spans the whole page. Calling it while scrolling —
+ * twice a frame, to place and angle the kayak — was the single most
+ * expensive thing on the landing page. Sampling up front turns that into
+ * two array lookups.
+ */
 interface Lookup {
   total: number;
   /** Running maximum of y along the path: non-decreasing, so searchable. */
   keys: Float32Array;
   lengths: Float32Array;
+  /** Sampled points, one every `SAMPLE` px, so index = length / SAMPLE. */
+  xs: Float32Array;
+  ys: Float32Array;
   nodeLengths: number[];
+}
+
+/** Point `length` px along the path, interpolated between two samples. */
+function sampleAt(lookup: Lookup, length: number) {
+  const { xs, ys } = lookup;
+  const last = xs.length - 1;
+  const position = Math.max(0, Math.min(last, length / SAMPLE));
+  const index = Math.min(last - 1, Math.floor(position));
+  const mix = position - index;
+  return {
+    x: xs[index] + (xs[index + 1] - xs[index]) * mix,
+    y: ys[index] + (ys[index + 1] - ys[index]) * mix,
+  };
 }
 
 const round = (value: number) => Math.round(value * 10) / 10;
@@ -171,6 +196,12 @@ export default function RouteLine({ containerRef }: RouteLineProps) {
   const markerRef = useRef<SVGGElement>(null);
   const nodesRef = useRef<SVGGElement>(null);
   const lookupRef = useRef<Lookup | null>(null);
+  /** Last painted states, so `paint` can skip writes that change nothing. */
+  const shownRef = useRef(false);
+  const markerShownRef = useRef(false);
+  const passedRef = useRef(0);
+  /** Container top in document space — see `follow`. */
+  const topRef = useRef(0);
 
   const { scrollY } = useScroll();
   const target = useMotionValue(0);
@@ -186,15 +217,26 @@ export default function RouteLine({ containerRef }: RouteLineProps) {
 
       const value = Math.max(0, Math.min(lookup.total, length));
       path.style.strokeDashoffset = String(lookup.total - value);
-      path.style.opacity = value > 1 ? "1" : "0";
+
+      // Style writes are only cheap when they actually change something:
+      // reassigning the same value still dirties the element for the next
+      // style recalculation, every frame.
+      const lineShown = value > 1;
+      if (lineShown !== shownRef.current) {
+        shownRef.current = lineShown;
+        path.style.opacity = lineShown ? "1" : "0";
+      }
 
       const marker = markerRef.current;
       if (marker) {
         const visible = !reduce && value > 6;
-        marker.style.opacity = visible ? "1" : "0";
+        if (visible !== markerShownRef.current) {
+          markerShownRef.current = visible;
+          marker.style.opacity = visible ? "1" : "0";
+        }
         if (visible) {
-          const head = path.getPointAtLength(value);
-          const tail = path.getPointAtLength(Math.max(0, value - 4));
+          const head = sampleAt(lookup, value);
+          const tail = sampleAt(lookup, Math.max(0, value - 4));
           const angle = (Math.atan2(head.y - tail.y, head.x - tail.x) * 180) / Math.PI;
           marker.setAttribute(
             "transform",
@@ -203,10 +245,19 @@ export default function RouteLine({ containerRef }: RouteLineProps) {
         }
       }
 
+      // The tip only ever moves past one node at a time, so touching every
+      // node on every frame was eight DOM writes to say nothing.
       const nodes = nodesRef.current?.children;
       if (nodes) {
-        for (let index = 0; index < nodes.length; index += 1) {
-          nodes[index].toggleAttribute("data-passed", value >= lookup.nodeLengths[index] - 2);
+        let passed = 0;
+        while (passed < nodes.length && value >= lookup.nodeLengths[passed] - 2) passed += 1;
+        if (passed !== passedRef.current) {
+          const from = Math.min(passed, passedRef.current);
+          const to = Math.max(passed, passedRef.current);
+          for (let index = from; index < to; index += 1) {
+            nodes[index].toggleAttribute("data-passed", index < passed);
+          }
+          passedRef.current = passed;
         }
       }
     },
@@ -241,16 +292,20 @@ export default function RouteLine({ containerRef }: RouteLineProps) {
       const lookup = lookupRef.current;
       if (!container || !lookup) return;
 
+      // `getBoundingClientRect()` here forced a full layout on every scroll
+      // event, immediately after `paint` had dirtied the SVG — the classic
+      // read-after-write thrash. The container's position in the document
+      // only changes when the layout does, so it is cached by `measure`.
       const next = reduce
         ? lookup.total
-        : lengthAt(window.innerHeight * FOCUS - container.getBoundingClientRect().top);
+        : lengthAt(window.innerHeight * FOCUS - (topRef.current - scrollY.get()));
       target.set(next);
       if (jump || reduce) {
         drawn.jump(next);
         paint(next);
       }
     },
-    [containerRef, drawn, lengthAt, paint, reduce, target],
+    [containerRef, drawn, lengthAt, paint, reduce, scrollY, target],
   );
 
   // Rebuild the line whenever the layout it is drawn across changes.
@@ -262,6 +317,7 @@ export default function RouteLine({ containerRef }: RouteLineProps) {
     const schedule = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        topRef.current = container.getBoundingClientRect().top + window.scrollY;
         const next = measure(container);
         setGeometry((current) => (sameGeometry(current, next) ? current : next));
       });
@@ -292,6 +348,8 @@ export default function RouteLine({ containerRef }: RouteLineProps) {
     const count = Math.max(2, Math.ceil(total / SAMPLE) + 1);
     const keys = new Float32Array(count);
     const lengths = new Float32Array(count);
+    const xs = new Float32Array(count);
+    const ys = new Float32Array(count);
     const nearest = geometry.nodes.map(() => ({ distance: Infinity, length: 0 }));
 
     let deepest = -Infinity;
@@ -301,6 +359,8 @@ export default function RouteLine({ containerRef }: RouteLineProps) {
       deepest = Math.max(deepest, point.y);
       keys[index] = deepest;
       lengths[index] = length;
+      xs[index] = point.x;
+      ys[index] = point.y;
 
       for (let node = 0; node < nearest.length; node += 1) {
         const dx = point.x - geometry.nodes[node].x;
@@ -314,9 +374,22 @@ export default function RouteLine({ containerRef }: RouteLineProps) {
       total,
       keys,
       lengths,
+      xs,
+      ys,
       nodeLengths: nearest.map((entry) => entry.length),
     };
     path.style.strokeDasharray = `${total} ${total}`;
+
+    // The nodes are re-rendered with the new geometry, and `data-passed` is
+    // ours rather than React's, so the diff in `paint` has to start level.
+    const nodes = nodesRef.current?.children;
+    if (nodes) {
+      for (let index = 0; index < nodes.length; index += 1) {
+        nodes[index].removeAttribute("data-passed");
+      }
+    }
+    passedRef.current = 0;
+
     follow(true);
   }, [geometry, follow]);
 
