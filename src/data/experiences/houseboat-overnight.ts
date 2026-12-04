@@ -15,8 +15,8 @@ const houseboatOvernight: ExperienceDetail = {
     tagline:
       "Moored in open water with the lamps on and the lake gone black — the part of Alappuzha that day visitors never get to see.",
     image: {
-      src: "/images/story/houseboat-interior.png",
-      alt: "A warmly lit wooden houseboat bedroom looking out over the backwaters",
+      src: "/images/houseboat/houseboat-02.jpg",
+      alt: "A houseboat dining salon, table set beneath an arched wooden ceiling overlooking the backwaters",
     },
     primaryCta: { label: "Enquire About the Overnight Cruise", href: `#${experienceEnquiryId}` },
     secondaryCta: { label: "See What's Included", href: `#${experienceIncludedId}` },
@@ -51,11 +51,11 @@ const houseboatOvernight: ExperienceDetail = {
     pullQuote:
       "Boats are not allowed to cruise the backwaters after dark, which is the whole point: you spend the night moored in silence, in the middle of the water.",
     image: {
-      src: "/images/experiences/houseboat-cruise.png",
-      alt: "A traditional kettuvallam houseboat on the Alappuzha backwaters",
+      src: "/images/houseboat/houseboat-04.jpg",
+      alt: "The quiet deck of a houseboat, with another boat passing on the lake beyond",
     },
     insetImage: {
-      src: "/images/story/sunset-backwaters.png",
+      src: "/images/kayaking/kayaking-05.jpg",
       alt: "The Alappuzha backwaters at sunset",
     },
   },
@@ -73,8 +73,8 @@ const houseboatOvernight: ExperienceDetail = {
       description:
         "The first half is all movement: open lake, narrow canals, lunch on the deck and tea as the heat goes out of the day. Then the crew finds quiet water, ties up, and the evening slows right down.",
       image: {
-        src: "/images/destinations/kainakary-village.jpg",
-        alt: "A quiet waterway through Kainakary village",
+        src: "/images/country-boat/country-boat-03.jpg",
+        alt: "A canal lined by a stone causeway in the Alappuzha backwaters",
       },
       moments: [
         {
@@ -122,8 +122,8 @@ const houseboatOvernight: ExperienceDetail = {
       description:
         "Overnight the boat stays moored, which means you wake up where the water is widest and emptiest. Dawn on a moored houseboat is the closest the backwaters come to silence.",
       image: {
-        src: "/images/destinations/open-backwaters.jpg",
-        alt: "Early morning light over the open Alappuzha backwaters",
+        src: "/images/houseboat/houseboat-01.jpg",
+        alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
       },
       moments: [
         {
@@ -177,7 +177,7 @@ const houseboatOvernight: ExperienceDetail = {
       description:
         "No engine, no road, no other boats moving. Just water against the hull, the paddy fields ticking over and a sky with nothing in the way of it.",
       image: {
-        src: "/images/story/village-life.png",
+        src: "/images/kayaking/kayaking-13.jpg",
         alt: "Evening beside the Kerala backwaters",
       },
     },
@@ -188,7 +188,7 @@ const houseboatOvernight: ExperienceDetail = {
       description:
         "Each boat has proper bedrooms rather than berths, with a washroom off each one, a fan, and air conditioning depending on the category you choose.",
       image: {
-        src: "/images/destinations/narrow-canals.jpg",
+        src: "/images/country-boat/country-boat-02.jpg",
         alt: "A narrow canal lined with coconut trees in Alappuzha",
       },
     },
@@ -199,8 +199,8 @@ const houseboatOvernight: ExperienceDetail = {
       description:
         "Lunch, dinner and breakfast all come out of the galley behind you, Kerala style, with tea and snacks in between. Tell us about dietary needs when you book.",
       image: {
-        src: "/images/story/kuttanad-paddy-fields.png",
-        alt: "Kuttanad paddy fields beside the backwaters",
+        src: "/images/kayaking/kayaking-10.jpg",
+        alt: "Three kayaks travelling together through a shaded backwater canal",
       },
     },
     {
@@ -210,7 +210,7 @@ const houseboatOvernight: ExperienceDetail = {
       description:
         "The best hour on the backwaters starts before six. On an overnight cruise you are already in the middle of it when it happens.",
       image: {
-        src: "/images/destinations/backwater-islands.png",
+        src: "/images/kayaking/kayaking-11.jpg",
         alt: "Quiet backwater islands near Alappuzha",
       },
     },

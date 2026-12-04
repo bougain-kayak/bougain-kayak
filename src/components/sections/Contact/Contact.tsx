@@ -102,8 +102,8 @@ export default function Contact({ preselectExperience, tone = "default" }: Conta
             <motion.ul className={styles.details} variants={container}>
               {contactDetails.map((item) => {
                 const Icon = icons[item.id as keyof typeof icons] ?? Info;
-                return (
-                  <motion.li key={item.id} className={styles.detail} variants={fadeUp}>
+                const inner = (
+                  <>
                     <span className={styles.detailIcon}>
                       <Icon size={20} aria-hidden />
                     </span>
@@ -111,6 +111,23 @@ export default function Contact({ preselectExperience, tone = "default" }: Conta
                       <span className={styles.detailLabel}>{item.label}</span>
                       <span className={styles.detailValue}>{item.value}</span>
                     </span>
+                  </>
+                );
+                return (
+                  <motion.li key={item.id} className={styles.detail} variants={fadeUp}>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className={styles.detailLink}
+                        {...(item.href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      inner
+                    )}
                   </motion.li>
                 );
               })}

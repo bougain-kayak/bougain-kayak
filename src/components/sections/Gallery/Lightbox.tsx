@@ -5,9 +5,22 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import SafeImage from "@/components/ui/SafeImage";
-import type { GalleryImage } from "@/data/site-content";
 import { easePremium } from "@/lib/animations";
 import styles from "./Lightbox.module.css";
+
+/**
+ * The minimum a photograph needs to be shown here. Structural rather than
+ * imported from one data source, so both the home page's curated
+ * `GalleryImage[]` and the full gallery's `GalleryPhoto[]` can share this one
+ * viewer without either depending on the other's shape.
+ */
+export interface LightboxImage {
+  id: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
 
 /** Slides toward/away from the direction the visitor navigated; a plain scale-fade on first open (`custom` 0). */
 const stageVariants: Variants = {
@@ -27,7 +40,7 @@ const stageVariants: Variants = {
 const subscribeNever = () => () => {};
 
 interface LightboxProps {
-  images: GalleryImage[];
+  images: LightboxImage[];
   /** The photograph on show, or `null` while the viewer is closed. */
   index: number | null;
   /** Which way the visitor last stepped: 1, -1, or 0 for a fresh open. */

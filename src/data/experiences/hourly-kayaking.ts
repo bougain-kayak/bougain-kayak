@@ -20,7 +20,7 @@ const hourlyKayaking: ExperienceDetail = {
     tagline:
       "One hour, two, or three. You choose how far into the backwaters you want to go, and we plan the route to fit it.",
     image: {
-      src: "/images/experiences/backwater-kayaking.png",
+      src: "/images/kayaking/kayaking-07.jpg",
       alt: "A kayaker paddling through the calm Kerala backwaters",
     },
     primaryCta: { label: "Enquire About Hourly Kayaking", href: `#${experienceEnquiryId}` },
@@ -56,11 +56,11 @@ const hourlyKayaking: ExperienceDetail = {
     pullQuote:
       "The best thing about paddling by the hour is that nothing is wasted. A single hour on still water at six in the morning still counts as a morning well spent.",
     image: {
-      src: "/images/destinations/narrow-canals.jpg",
+      src: "/images/country-boat/country-boat-02.jpg",
       alt: "A narrow canal lined with coconut trees in the Alappuzha backwaters",
     },
     insetImage: {
-      src: "/images/story/palm-lined-canal.png",
+      src: "/images/kayaking/kayaking-08.jpg",
       alt: "A palm-lined canal in the Kerala backwaters",
     },
   },
@@ -78,8 +78,8 @@ const hourlyKayaking: ExperienceDetail = {
       description:
         "A single hour is enough to leave the open channel behind and spend most of the time in the shaded canals, where the water goes flat and the palms close in overhead.",
       image: {
-        src: "/images/destinations/kainakary-village.jpg",
-        alt: "A quiet waterway through Kainakary village",
+        src: "/images/country-boat/country-boat-03.jpg",
+        alt: "A canal lined by a stone causeway in the Alappuzha backwaters",
       },
       moments: [
         {
@@ -118,8 +118,8 @@ const hourlyKayaking: ExperienceDetail = {
       description:
         "Two hours is the length most guests pick. It reaches the wide stretches of Vembanad Lake, leaves room for a stop on the bank, and still gets you back inside the good light.",
       image: {
-        src: "/images/destinations/open-backwaters.jpg",
-        alt: "Early morning light over the open Alappuzha backwaters",
+        src: "/images/houseboat/houseboat-01.jpg",
+        alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
       },
       moments: [
         {
@@ -157,7 +157,7 @@ const hourlyKayaking: ExperienceDetail = {
       description:
         "Three hours gets past the usual loop entirely, into the island channels where the only traffic is the ferry and the people who live there. The right choice if you have paddled before, or if you simply do not want to turn around.",
       image: {
-        src: "/images/destinations/backwater-islands.png",
+        src: "/images/kayaking/kayaking-11.jpg",
         alt: "Quiet backwater islands near Alappuzha",
       },
       moments: [
@@ -202,7 +202,7 @@ const hourlyKayaking: ExperienceDetail = {
       description:
         "Arriving on the afternoon train, or leaving on the morning one? An hour on the water either side of it is entirely possible, and worth doing.",
       image: {
-        src: "/images/story/village-life.png",
+        src: "/images/kayaking/kayaking-13.jpg",
         alt: "Everyday village life beside the Kerala backwaters",
       },
     },
@@ -213,8 +213,8 @@ const hourlyKayaking: ExperienceDetail = {
       description:
         "Sheltered water, a proper briefing, a fitted jacket and a route chosen for the conditions. Most of our guests have never held a paddle before.",
       image: {
-        src: "/images/story/kuttanad-paddy-fields.png",
-        alt: "Kuttanad paddy fields beside the backwaters",
+        src: "/images/kayaking/kayaking-10.jpg",
+        alt: "Three kayaks travelling together through a shaded backwater canal",
       },
     },
     {
@@ -224,7 +224,7 @@ const hourlyKayaking: ExperienceDetail = {
       description:
         "Hourly paddles run in the same two windows as everything else — early morning and late afternoon — because those are the hours the backwaters are worth being on.",
       image: {
-        src: "/images/story/sunset-backwaters.png",
+        src: "/images/kayaking/kayaking-05.jpg",
         alt: "The Alappuzha backwaters at sunset",
       },
     },
@@ -235,7 +235,7 @@ const hourlyKayaking: ExperienceDetail = {
       description:
         "Book one hour and ask for another when you are out there. If the water and the light allow it, we will extend rather than call you in.",
       image: {
-        src: "/images/destinations/alappuzha-backwaters.jpg",
+        src: "/images/shikara/shikara-02.jpg",
         alt: "Panoramic view of the Alappuzha backwaters",
       },
     },

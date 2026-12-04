@@ -114,7 +114,19 @@ export default function Footer() {
                 return (
                   <li key={item.id} className={styles.contactItem}>
                     <Icon size={18} aria-hidden />
-                    <span>{item.value}</span>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className={styles.contactLink}
+                        {...(item.href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <span>{item.value}</span>
+                    )}
                   </li>
                 );
               })}

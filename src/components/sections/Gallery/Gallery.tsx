@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { galleryContent, galleryImages, sectionIds } from "@/data/site-content";
@@ -46,6 +47,9 @@ export default function Gallery() {
             description={galleryContent.description}
             align="left"
           />
+          <Button href={galleryContent.viewAllHref} variant="outline" className={styles.viewAll}>
+            {galleryContent.viewAllLabel}
+          </Button>
         </div>
 
         <PhotoWheel images={galleryImages} syncIndex={viewing} onOpen={open} />

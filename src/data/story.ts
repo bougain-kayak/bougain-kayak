@@ -55,12 +55,12 @@ export const waterRoads = {
     },
   ],
   image: {
-    src: "/images/gallery/gallery-02.png",
-    alt: "A river winding between bright green paddy fields, seen from the air",
+    src: "/images/houseboat/houseboat-01.jpg",
+    alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
   } satisfies ImageAsset,
   inset: {
-    src: "/images/destinations/alappuzha-backwaters.jpg",
-    alt: "Boats travelling a wide Alappuzha waterway, seen from above",
+    src: "/images/kayaking/kayaking-11.jpg",
+    alt: "Two kayakers crossing open water near a small backwater island",
   } satisfies ImageAsset,
 };
 
@@ -90,12 +90,12 @@ export const narrowWater = {
     },
   ],
   image: {
-    src: "/images/experiences/backwater-kayaking.png",
-    alt: "Two kayakers paddling a palm-lined canal in the Alappuzha backwaters",
+    src: "/images/kayaking/kayaking-13.jpg",
+    alt: "Two kayakers paddling past a canal-side home in the Alappuzha backwaters",
   } satisfies ImageAsset,
   inset: {
-    src: "/images/gallery/gallery-04.png",
-    alt: "A narrow, shaded canal overhung with coconut palms",
+    src: "/images/kayaking/kayaking-10.jpg",
+    alt: "Three kayaks travelling together through a shaded canal overhung with coconut palms",
   } satisfies ImageAsset,
 };
 
@@ -117,8 +117,8 @@ export const dayOnWater = {
       description:
         "Mist is still lying on the water when you push off. The canals are glass, and for an hour the lake feels like it belongs to you.",
       image: {
-        src: "/images/gallery/gallery-08.png",
-        alt: "Palms reflected in still backwater under a soft dawn sky",
+        src: "/images/kayaking/kayaking-22.jpg",
+        alt: "A tandem kayak crossing misty water at first light",
       } satisfies ImageAsset,
     },
     {
@@ -128,8 +128,8 @@ export const dayOnWater = {
       description:
         "Beneath leaning coconut palms, past homes where the kettle is only just on. The village wakes up around you.",
       image: {
-        src: "/images/story/palm-lined-canal.png",
-        alt: "A canoe moving along a palm-lined village canal",
+        src: "/images/canoe/canoe-02.jpg",
+        alt: "A traditional canoe moving along a palm-lined village canal",
       } satisfies ImageAsset,
     },
     {
@@ -139,8 +139,8 @@ export const dayOnWater = {
       description:
         "The lake turns copper and the palms go to silhouette. Tea on the bank, then home with the sky still burning behind you.",
       image: {
-        src: "/images/gallery/gallery-01.png",
-        alt: "The Alappuzha backwaters glowing copper at sunset",
+        src: "/images/kayaking/kayaking-24.jpg",
+        alt: "A kayaker paddling into the setting sun as the backwaters glow gold",
       } satisfies ImageAsset,
     },
   ],

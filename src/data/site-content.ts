@@ -1,12 +1,6 @@
 /**
  * Central, editable content for the whole landing page.
- *
- * NOTE ON ASSETS: the brief specifies `.webp` paths, but the files supplied in
- * /public/images are `.png`. The paths below point at the files that actually
- * exist. If you convert the images to `.webp`, update only the `ext` constant.
  */
-const ext = "png";
-
 export interface ImageAsset {
   src: string;
   alt: string;
@@ -174,10 +168,10 @@ export const experienceIndexContent = {
   title: "Ways to Meet the",
   accent: "Backwaters",
   lead:
-    "Eight ways on to the water, from an hour in a kayak to a night adrift on a kettuvallam. Every one of them starts in Alappuzha, and every one of them is booked with a message.",
+    "Nine ways on to the water, from an hour in a kayak to a night adrift on a kettuvallam. Every one of them starts in Alappuzha, and every one of them is booked with a message.",
   image: {
-    src: `/images/destinations/open-backwaters.jpg`,
-    alt: "Open backwaters near Alappuzha at first light",
+    src: "/images/houseboat/houseboat-01.jpg",
+    alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
   },
   listEyebrow: "The experiences",
   listTitle: "Choose Your",
@@ -202,8 +196,8 @@ export const experiences: Experience[] = [
     description:
       "Paddle out as the backwaters turn gold, catching the quiet drama of early mornings and fading evenings from the water.",
     image: {
-      src: `/images/story/sunset-backwaters.${ext}`,
-      alt: "Kayaking on the backwaters at sunset",
+      src: "/images/kayaking/kayaking-05.jpg",
+      alt: "A kayaker watching the sun set over the Alappuzha backwaters, houseboats moored in the distance",
     },
     href: "#contact",
   },
@@ -214,8 +208,8 @@ export const experiences: Experience[] = [
     description:
       "Set your own pace on the water, weaving through calm canals and open stretches at a rhythm that suits you.",
     image: {
-      src: `/images/experiences/backwater-kayaking.${ext}`,
-      alt: "Kayaker paddling through calm Kerala backwaters",
+      src: "/images/kayaking/kayaking-11.jpg",
+      alt: "Two kayakers paddling toward a small island on the open backwaters",
     },
     href: "#contact",
   },
@@ -226,8 +220,20 @@ export const experiences: Experience[] = [
     description:
       "An unhurried, personal paddle along quieter channels, away from the crowds, for travellers who want the backwaters to themselves.",
     image: {
-      src: `/images/story/palm-lined-canal.${ext}`,
-      alt: "A quiet palm-lined canal suited to private kayaking",
+      src: "/images/kayaking/kayaking-16.jpg",
+      alt: "A couple kayaking together beneath an overhanging canopy of trees",
+    },
+    href: "#contact",
+  },
+  {
+    id: "canoe-ride",
+    category: "Boat Rides",
+    title: "Canoe Ride",
+    description:
+      "A gentle, traditional canoe drifting through narrow canals or into the gold of sunset, poled along by a local boatman.",
+    image: {
+      src: "/images/canoe/canoe-01.jpg",
+      alt: "Guests relaxing under the canopy of a traditional canoe as the sun sets over the backwaters",
     },
     href: "#contact",
   },
@@ -238,8 +244,8 @@ export const experiences: Experience[] = [
     description:
       "Glide along tranquil channels aboard a classic shikara, a graceful way to take in the backwaters at an easy pace.",
     image: {
-      src: `/images/experiences/shikara-boat-ride.${ext}`,
-      alt: "A shikara boat moving across still backwater",
+      src: "/images/shikara/shikara-01.jpg",
+      alt: "A guest seated at the bow of a shikara boat as the sun sets over the backwaters",
     },
     href: "#contact",
   },
@@ -250,8 +256,8 @@ export const experiences: Experience[] = [
     description:
       "Travel the traditional way aboard a handcrafted country boat, through village waterways and paddy-field canals.",
     image: {
-      src: `/images/story/kuttanad-paddy-fields.${ext}`,
-      alt: "Country boat route through Kuttanad's paddy-field canals",
+      src: "/images/country-boat/country-boat-01.jpg",
+      alt: "A guest in a rain jacket seated at the bow of a country boat on the open backwaters",
     },
     href: "#contact",
   },
@@ -262,8 +268,8 @@ export const experiences: Experience[] = [
     description:
       "Spend a day adrift aboard a traditional kettuvallam, watching canals, coconut groves and village life slide gently by.",
     image: {
-      src: `/images/experiences/houseboat-cruise.${ext}`,
-      alt: "A traditional houseboat gliding along an Alappuzha canal by day",
+      src: "/images/houseboat/houseboat-01.jpg",
+      alt: "An aerial view of a traditional houseboat cruising the open waters of Vembanad Lake",
     },
     href: "#contact",
   },
@@ -274,8 +280,8 @@ export const experiences: Experience[] = [
     description:
       "Stay aboard as evening settles over the backwaters, for a slower, overnight journey through Alappuzha's waterways.",
     image: {
-      src: `/images/story/houseboat-interior.${ext}`,
-      alt: "Interior of a houseboat prepared for an overnight stay",
+      src: "/images/houseboat/houseboat-02.jpg",
+      alt: "The dining salon of a houseboat, with a table set beneath an arched wooden ceiling overlooking the lake",
     },
     href: "#contact",
   },
@@ -286,8 +292,8 @@ export const experiences: Experience[] = [
     description:
       "Rest ashore between journeys on the water, with accommodation to extend your time in Alappuzha.",
     image: {
-      src: `/images/story/village-life.${ext}`,
-      alt: "Village life beside the Kerala backwaters",
+      src: "/images/stays/stays-11.jpg",
+      alt: "A bright, comfortable bedroom with daylight through sheer curtains",
     },
     href: "#contact",
   },
@@ -365,8 +371,8 @@ export const storyContent = {
     description:
       "A journey inspired by the natural beauty, traditions, and unforgettable experiences of Kerala's backwaters.",
     image: {
-      src: `/images/story/palm-lined-canal.${ext}`,
-      alt: "Palm-lined canal in the Kerala backwaters",
+      src: "/images/kayaking/kayaking-08.jpg",
+      alt: "A kayaker paddling a palm-lined canal in the Kerala backwaters",
     },
   },
   eyebrow: "Rooted in Alappuzha",
@@ -377,8 +383,8 @@ export const storyContent = {
   support:
     "We design every journey to bring you closer to that rhythm, with local hosts, quiet routes and time to simply be present on the water.",
   image: {
-    src: `/images/story/village-life.${ext}`,
-    alt: "Everyday village life beside the Kerala backwaters",
+    src: "/images/kayaking/kayaking-13.jpg",
+    alt: "Kayakers paddling past a canal-side home in the Kerala backwaters",
   },
   cta: { label: "Plan Your Journey", href: "#contact" },
 };
@@ -390,8 +396,8 @@ export const destinationsIntro = {
   description:
     "From expansive backwaters and peaceful canals to hidden village waterways and beautiful waterfront stays, discover the different sides of Alleppey's backwater landscape.",
   image: {
-    src: "/images/destinations/alappuzha-backwaters.jpg",
-    alt: "Panoramic view of the Alappuzha backwaters in Kerala",
+    src: "/images/houseboat/houseboat-01.jpg",
+    alt: "An aerial view of the Alappuzha backwaters, a houseboat cruising the open water",
   },
   scrollLabel: "Discover more",
 };
@@ -410,8 +416,8 @@ export const destinationExperiences: DestinationExperience[] = [
     description:
       "Explore the expansive waterways of Alleppey, including Vembanad Lake, Kainakary and Punnamada Lake, through scenic houseboat journeys.",
     image: {
-      src: "/images/destinations/open-backwaters.jpg",
-      alt: "Open expanse of the Alappuzha backwaters",
+      src: "/images/houseboat/houseboat-01.jpg",
+      alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
     },
     services: ["Day Houseboat", "Overnight Houseboat"],
     locationLabels: ["Vembanad Lake", "Kainakary", "Punnamada Lake"],
@@ -423,8 +429,8 @@ export const destinationExperiences: DestinationExperience[] = [
     description:
       "Discover peaceful narrow waterways lined with coconut trees and the natural beauty of Alleppey's backwaters.",
     image: {
-      src: "/images/destinations/narrow-canals.jpg",
-      alt: "Narrow canal lined with coconut trees in Alleppey",
+      src: "/images/country-boat/country-boat-02.jpg",
+      alt: "Friends travelling by country boat through a narrow, jungle-shaded canal",
     },
     services: ["Shikara Boat Ride", "Country Boat Ride", "Kayaking"],
   },
@@ -435,8 +441,8 @@ export const destinationExperiences: DestinationExperience[] = [
     description:
       "Explore Kainakary Village and the quieter hidden villages of Alleppey, where narrow waterways are accessible through small boats and traditional country boats.",
     image: {
-      src: "/images/destinations/kainakary-village.jpg",
-      alt: "Waterway through Kainakary Village in Alleppey",
+      src: "/images/country-boat/country-boat-03.jpg",
+      alt: "A group travelling by country boat along a village canal at sunset",
     },
     services: ["Country Boat Ride"],
     locationLabels: ["Kainakary Village"],
@@ -448,8 +454,8 @@ export const destinationExperiences: DestinationExperience[] = [
     description:
       "Experience the quieter waters and surrounding islands through kayaking adventures.",
     image: {
-      src: "/images/destinations/backwater-islands.png",
-      alt: "Quiet backwater islands around Alleppey",
+      src: "/images/kayaking/kayaking-11.jpg",
+      alt: "Two kayakers paddling toward a small backwater island",
     },
     services: ["Kayaking"],
   },
@@ -459,8 +465,8 @@ export const destinationExperiences: DestinationExperience[] = [
     title: "Stay Beside the Water",
     description: "Enjoy relaxing stays with beautiful lake views or beach views.",
     image: {
-      src: "/images/destinations/lake-view-stays.jpg",
-      alt: "Lake-view stay beside the Alappuzha backwaters",
+      src: "/images/stays/stays-28.jpg",
+      alt: "The entrance porch of a lake-side cottage stay in Alappuzha",
     },
     services: ["Lake-view Stays", "Beach-view Stays"],
   },
@@ -489,8 +495,8 @@ export const houseboatExperiences: HouseboatExperience[] = [
     description:
       "Experience the beauty of Alleppey's expansive backwaters aboard a traditional houseboat.",
     image: {
-      src: `/images/experiences/houseboat-cruise.${ext}`,
-      alt: "A traditional Kettuvallam houseboat cruising the sunlit Alappuzha backwaters by day",
+      src: "/images/houseboat/houseboat-01.jpg",
+      alt: "An aerial view of a traditional kettuvallam houseboat cruising Vembanad Lake by day",
     },
     ctaLabel: "Enquire About Day Houseboat",
     href: "#contact",
@@ -504,8 +510,8 @@ export const houseboatExperiences: HouseboatExperience[] = [
     description:
       "Experience the backwaters through an overnight houseboat stay, surrounded by the peaceful atmosphere of Kerala's waterways.",
     image: {
-      src: `/images/story/houseboat-interior.${ext}`,
-      alt: "Warmly lit wooden houseboat bedroom interior with a view of the backwaters",
+      src: "/images/houseboat/houseboat-02.jpg",
+      alt: "A houseboat dining salon, table set beneath an arched wooden ceiling overlooking the backwaters",
     },
     ctaLabel: "Enquire About Overnight Houseboat",
     href: "#contact",
@@ -519,19 +525,80 @@ export const galleryContent = {
   accent: "Frame",
   description:
     "Scroll to turn the wheel, drag it round, or tap a frame to bring it to the top. Open the photograph in the middle to see it in full.",
+  viewAllLabel: "View the Full Gallery",
+  viewAllHref: "/gallery",
 };
 
-const galleryAlt = (n: number) => `Kerala backwaters moment – gallery photograph ${n} of 8`;
-
+/**
+ * A small curated teaser for the wheel on the home page. The full, browsable
+ * collection lives at `/gallery` (see `src/data/galleryPhotos.ts`) — this
+ * array is deliberately kept to eight, one good frame per mood.
+ */
 export const galleryImages: GalleryImage[] = [
-  { id: "g1", src: `/images/gallery/gallery-01.${ext}`, alt: galleryAlt(1), width: 1376, height: 768, size: "landscape" },
-  { id: "g2", src: `/images/gallery/gallery-02.${ext}`, alt: galleryAlt(2), width: 1080, height: 791, size: "portrait" },
-  { id: "g3", src: `/images/gallery/gallery-03.${ext}`, alt: galleryAlt(3), width: 1290, height: 860, size: "square" },
-  { id: "g4", src: `/images/gallery/gallery-04.${ext}`, alt: galleryAlt(4), width: 1418, height: 847, size: "wide" },
-  { id: "g5", src: `/images/gallery/gallery-05.${ext}`, alt: galleryAlt(5), width: 1200, height: 900, size: "tall" },
-  { id: "g6", src: `/images/gallery/gallery-06.${ext}`, alt: galleryAlt(6), width: 1290, height: 860, size: "landscape" },
-  { id: "g7", src: `/images/gallery/gallery-07.${ext}`, alt: galleryAlt(7), width: 1529, height: 860, size: "portrait" },
-  { id: "g8", src: `/images/gallery/gallery-08.${ext}`, alt: galleryAlt(8), width: 1200, height: 800, size: "square" },
+  {
+    id: "g1",
+    src: "/images/kayaking/kayaking-05.jpg",
+    alt: "A kayaker watching the sun set over the backwaters, houseboats moored in the distance",
+    width: 960,
+    height: 1280,
+    size: "portrait",
+  },
+  {
+    id: "g2",
+    src: "/images/shikara/shikara-01.jpg",
+    alt: "A guest at the bow of a shikara boat, sunset over the backwaters behind her",
+    width: 1078,
+    height: 1461,
+    size: "portrait",
+  },
+  {
+    id: "g3",
+    src: "/images/houseboat/houseboat-01.jpg",
+    alt: "Aerial view of a houseboat cruising the open waters of Vembanad Lake",
+    width: 1600,
+    height: 1067,
+    size: "landscape",
+  },
+  {
+    id: "g4",
+    src: "/images/country-boat/country-boat-02.jpg",
+    alt: "Friends travelling by country boat through a narrow, jungle-shaded canal",
+    width: 960,
+    height: 1280,
+    size: "portrait",
+  },
+  {
+    id: "g5",
+    src: "/images/stays/stays-11.jpg",
+    alt: "A bright, comfortable bedroom with daylight through sheer curtains",
+    width: 1280,
+    height: 854,
+    size: "landscape",
+  },
+  {
+    id: "g6",
+    src: "/images/kayaking/kayaking-16.jpg",
+    alt: "A couple kayaking together beneath an overhanging canopy of trees",
+    width: 960,
+    height: 1280,
+    size: "portrait",
+  },
+  {
+    id: "g7",
+    src: "/images/houseboat/houseboat-02.jpg",
+    alt: "The dining salon of a houseboat, table set beneath an arched wooden ceiling overlooking the lake",
+    width: 1600,
+    height: 1066,
+    size: "landscape",
+  },
+  {
+    id: "g8",
+    src: "/images/country-boat/country-boat-01.jpg",
+    alt: "A guest in a rain jacket at the bow of a country boat on the open backwaters",
+    width: 960,
+    height: 1280,
+    size: "portrait",
+  },
 ];
 
 export const contactContent = {
@@ -570,15 +637,13 @@ export const contactContent = {
 };
 
 /**
- * Where a booking actually goes. Both are empty until the real destinations
- * are supplied — the Contact section shows the channel as "coming soon"
- * rather than linking nowhere, the same way the footer socials do.
+ * Where a booking actually goes.
  */
 export const bookingChannels = {
   /** Digits only, country code first, no "+" or spaces. e.g. "919876543210". */
-  whatsappNumber: "",
+  whatsappNumber: "918129148382",
   /** Handle without the leading "@". */
-  instagramHandle: "",
+  instagramHandle: "bougain.kayak",
 };
 
 /** The message a visitor arrives in the chat with, already typed out. */
@@ -606,20 +671,23 @@ export function instagramBookingHref() {
 }
 
 /**
- * Placeholder contact details – replace with real information.
- *
  * Phone and location only: bookings run through WhatsApp and Instagram, so
  * an email address and an opening-hours line were answering questions
  * nobody asks of this page.
  */
 export const contactDetails: ContactDetail[] = [
-  { id: "phone", label: "Phone", value: "+91 00000 00000 (placeholder)" },
-  { id: "location", label: "Location", value: "Alappuzha, Kerala, India" },
+  { id: "phone", label: "Phone", value: "+91 81291 48382", href: "tel:+918129148382" },
+  {
+    id: "location",
+    label: "Location",
+    value: "Bougain Kayak, Punnamada, Alappuzha, Kerala",
+    href: "https://maps.app.goo.gl/7bG2CV95ukJuGfgR7",
+  },
 ];
 
-/** Real profile URLs have not been supplied yet – leave `href` empty until they are. */
+/** Leave `href` empty for any profile URL not yet supplied. */
 export const socialLinks: SocialLink[] = [
-  { id: "instagram", label: "Instagram", href: "" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/bougain.kayak/" },
   { id: "facebook", label: "Facebook", href: "" },
 ];
 

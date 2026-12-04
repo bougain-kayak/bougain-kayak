@@ -10,6 +10,7 @@ import { experiencesBasePath, type ExperienceDetail } from "./types";
 import sunriseSunsetKayaking from "./sunrise-sunset-kayaking";
 import hourlyKayaking from "./hourly-kayaking";
 import privateKayaking from "./private-kayaking";
+import canoeRide from "./canoe-ride";
 import shikaraBoatRide from "./shikara-boat-ride";
 import countryBoatRide from "./country-boat-ride";
 import houseboatDay from "./houseboat-day";
@@ -22,6 +23,7 @@ export const experienceDetails: ExperienceDetail[] = [
   sunriseSunsetKayaking,
   hourlyKayaking,
   privateKayaking,
+  canoeRide,
   shikaraBoatRide,
   countryBoatRide,
   houseboatDay,
