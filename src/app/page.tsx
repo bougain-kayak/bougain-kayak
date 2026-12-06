@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero/Hero";
+import { SEO_SITE, createPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  title: { absolute: SEO_SITE.defaultTitle },
+  openGraphTitle: SEO_SITE.defaultTitle,
+  description: SEO_SITE.defaultDescription,
+  path: "/",
+  image: SEO_SITE.defaultOgImage,
+});
 import ChapterDay from "@/components/story/ChapterDay";
 import ChapterEase from "@/components/story/ChapterEase";
 import ChapterExperiences from "@/components/story/ChapterExperiences";

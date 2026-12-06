@@ -264,14 +264,14 @@ export default function ChapterExperiences() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </span>
-                  <span className={styles.cardBody}>
-                    <span className={styles.cardTitle}>{experience.title}</span>
+                  <div className={styles.cardBody}>
+                    <h3 className={styles.cardTitle}>{experience.title}</h3>
                     <span className={styles.cardDescription}>{experience.description}</span>
                     <span className={styles.cardCta}>
                       {hasExperiencePage(experience) ? "Explore" : "Enquire"}
                       <ArrowUpRight size={17} aria-hidden />
                     </span>
-                  </span>
+                  </div>
                 </AnchorLink>
               </li>
             ))}

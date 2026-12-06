@@ -5,9 +5,15 @@ import { houseboatCancellation, houseboatInfo } from "./shared";
 const houseboatDay: ExperienceDetail = {
   slug: "houseboat-day-cruise",
   experienceId: "houseboat-day",
-  metaTitle: "Alleppey Backwater Day Cruise in a Houseboat",
+  metaTitle: "Alleppey Houseboat Day Cruise",
   metaDescription:
-    "A private kettuvallam day cruise through the Alappuzha backwaters, 11:00 AM to 5:00 PM. Welcome drink, Kerala lunch, tea and snacks included. Deluxe, Premium and Luxury boats.",
+    "A private kettuvallam houseboat day cruise across the Alappuzha backwaters from 11:00 AM to 5:00 PM, with welcome drink, Kerala lunch, tea and snacks across three boat tiers.",
+  metaImage: {
+    url: "/images/houseboat/houseboat-1.jpg",
+    width: 1600,
+    height: 1066,
+    alt: "Private kettuvallam houseboat cruising the Alappuzha backwaters by day",
+  },
   hero: {
     eyebrow: "Houseboat · Alappuzha Backwaters",
     headingLines: ["A Day Aboard a"],
@@ -50,7 +56,7 @@ const houseboatDay: ExperienceDetail = {
       alt: "The shaded interior and deck of a traditional Kerala houseboat",
     },
     insetImage: {
-      src: "/images/houseboat/houseboat-01.jpg",
+      src: "/images/houseboat/houseboat-1.jpg",
       alt: "The open expanse of the Alappuzha backwaters",
     },
   },

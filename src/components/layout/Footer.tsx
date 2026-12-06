@@ -79,7 +79,7 @@ export default function Footer() {
           </motion.div>
 
           <motion.nav aria-label="Quick links" variants={staggerItem}>
-            <h3 className={styles.heading}>Quick Links</h3>
+            <h2 className={styles.heading}>Quick Links</h2>
             <ul className={styles.links}>
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -93,7 +93,7 @@ export default function Footer() {
           </motion.nav>
 
           <motion.nav aria-label="Experiences" variants={staggerItem}>
-            <h3 className={styles.heading}>Experiences</h3>
+            <h2 className={styles.heading}>Experiences</h2>
             <ul className={styles.links}>
               {experiences.map((experience) => (
                 <li key={experience.id}>
@@ -107,7 +107,7 @@ export default function Footer() {
           </motion.nav>
 
           <motion.div variants={staggerItem}>
-            <h3 className={styles.heading}>Contact</h3>
+            <h2 className={styles.heading}>Contact</h2>
             <ul className={styles.contactList}>
               {footerContact.map((item) => {
                 const Icon = contactIcons[item.id];

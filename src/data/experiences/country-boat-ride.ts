@@ -5,9 +5,15 @@ import { dayTripCancellation, noAlcoholOnTheWater, waterTripInfo } from "./share
 const countryBoatRide: ExperienceDetail = {
   slug: "country-boat-village-tour",
   experienceId: "country-boat-ride",
-  metaTitle: "Guided Country Boat Village Tour, Alleppey",
+  metaTitle: "Country Boat Village Tour in Alappuzha",
   metaDescription:
-    "A three-hour guided country boat tour through the island villages of Kainakary, Kuttamangalam and Venattukad — roughly 10 km of canals the tourist boats cannot reach.",
+    "A three-hour guided country boat tour from Alleppey through the island villages of Kainakary, Kuttamangalam and Venattukad — roughly 10 km of quiet canals.",
+  metaImage: {
+    url: "/images/country-boat/country-boat-02.jpg",
+    width: 960,
+    height: 1280,
+    alt: "Traditional wooden country boat travelling through an Alappuzha village canal",
+  },
   hero: {
     eyebrow: "Boat Rides · Kainakary Islands",
     headingLines: ["Guided Country Boat"],
@@ -78,7 +84,7 @@ const countryBoatRide: ExperienceDetail = {
       description:
         "The morning tour catches the islands at work: boats going out, the first ferries, tea shops opening, and mist still sitting over the paddy. Birdlife is at its best in the first two hours of light.",
       image: {
-        src: "/images/houseboat/houseboat-01.jpg",
+        src: "/images/houseboat/houseboat-1.jpg",
         alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
       },
       moments: [

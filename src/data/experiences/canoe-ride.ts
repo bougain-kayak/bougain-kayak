@@ -5,9 +5,15 @@ import { dayTripCancellation, noAlcoholOnTheWater, waterTripInfo } from "./share
 const canoeRide: ExperienceDetail = {
   slug: "canoe-ride",
   experienceId: "canoe-ride",
-  metaTitle: "Traditional Canoe Ride, Alleppey Backwaters",
+  metaTitle: "Traditional Canoe Ride in Alleppey",
   metaDescription:
-    "A gentle canoe ride through the Alappuzha backwaters, poled along by a local boatman beneath a woven palm canopy — into a canal at midday, or into the gold of sunset.",
+    "A gentle wooden canoe ride through the Alappuzha backwaters, poled by a local boatman beneath a woven palm canopy through quiet canals at midday or sunset.",
+  metaImage: {
+    url: "/images/canoe/canoe-01.jpg",
+    width: 900,
+    height: 1600,
+    alt: "Guests under the woven canopy of a traditional canoe as the sun sets over the backwaters",
+  },
   hero: {
     eyebrow: "Boat Rides · Alappuzha Backwaters",
     headingLines: ["A Traditional"],

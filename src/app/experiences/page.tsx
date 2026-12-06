@@ -4,24 +4,24 @@ import Footer from "@/components/layout/Footer";
 import Contact from "@/components/sections/Contact/Contact";
 import ExperienceIndexHero from "@/components/sections/ExperienceIndex/ExperienceIndexHero";
 import ExperienceList from "@/components/sections/ExperienceIndex/ExperienceList";
-import { experienceIndexContent, siteConfig } from "@/data/site-content";
+import { SEO_SITE, createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Experiences | ${siteConfig.name}`,
-  description: experienceIndexContent.lead,
-  alternates: { canonical: "/experiences" },
-  openGraph: {
-    type: "website",
-    title: `Experiences | ${siteConfig.name}`,
-    description: experienceIndexContent.lead,
-    images: [
-      {
-        url: experienceIndexContent.image.src,
-        alt: experienceIndexContent.image.alt,
-      },
-    ],
+const experiencesPageTitle = "Alleppey & Alappuzha Backwater Experiences";
+const experiencesPageDescription =
+  "Browse all Bougain Kayak experiences in Alleppey (Alappuzha) — sunrise and hourly kayaking, private paddles, canoe rides, Shikara cruises, country boats, houseboats and stays.";
+
+export const metadata: Metadata = createPageMetadata({
+  title: experiencesPageTitle,
+  openGraphTitle: `${experiencesPageTitle} | ${SEO_SITE.name}`,
+  description: experiencesPageDescription,
+  path: "/experiences",
+  image: {
+    url: "/images/og/og-experiences.png",
+    width: 1672,
+    height: 941,
+    alt: "Bougain Kayak — Backwater Experiences in Alleppey and Alappuzha",
   },
-};
+});
 
 /**
  * The experiences index: every offering in one list, each row linking on to

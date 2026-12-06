@@ -5,9 +5,15 @@ import { houseboatCancellation, houseboatInfo } from "./shared";
 const houseboatOvernight: ExperienceDetail = {
   slug: "houseboat-overnight",
   experienceId: "houseboat-overnight",
-  metaTitle: "Alleppey Backwater Overnight Cruise in a Houseboat",
+  metaTitle: "Overnight Houseboat Stay in Alleppey",
   metaDescription:
-    "A private overnight kettuvallam cruise through the Alappuzha backwaters. Check in 12:00 PM, out 9:00 AM. Lunch, dinner and breakfast on board, private rooms with attached washrooms.",
+    "A private overnight kettuvallam houseboat cruise in Alappuzha from 12:00 PM to 9:00 AM, including Kerala lunch, dinner, breakfast and private rooms with attached washrooms.",
+  metaImage: {
+    url: "/images/houseboat/houseboat-02.jpg",
+    width: 1600,
+    height: 1066,
+    alt: "A houseboat dining salon, table set beneath an arched wooden ceiling overlooking the backwaters",
+  },
   hero: {
     eyebrow: "Houseboat · Alappuzha Backwaters",
     headingLines: ["A Night on the"],
@@ -122,7 +128,7 @@ const houseboatOvernight: ExperienceDetail = {
       description:
         "Overnight the boat stays moored, which means you wake up where the water is widest and emptiest. Dawn on a moored houseboat is the closest the backwaters come to silence.",
       image: {
-        src: "/images/houseboat/houseboat-01.jpg",
+        src: "/images/houseboat/houseboat-1.jpg",
         alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
       },
       moments: [

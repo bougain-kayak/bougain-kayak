@@ -12,7 +12,13 @@ const sunriseSunsetKayaking: ExperienceDetail = {
   experienceId: "sunrise-sunset-kayaking",
   metaTitle: "Sunrise & Sunset Kayaking in Alleppey",
   metaDescription:
-    "A two-hour paddle through the canals of Alappuzha and out onto Vembanad Lake, at sunrise or at sunset. Kayak, safety gear, tea and snacks included. Pick-up offered.",
+    "A two-hour sunrise or sunset kayak trip through the canals of Alappuzha and onto Vembanad Lake. Kayak, safety gear, tea and snacks included, with pick-up offered.",
+  metaImage: {
+    url: "/images/kayaking/kayaking-05.jpg",
+    width: 960,
+    height: 1280,
+    alt: "A kayak on the Alappuzha backwaters as the sun sets behind the palms",
+  },
   hero: {
     eyebrow: "Kayaking · Alappuzha Backwaters",
     headingLines: ["Sunrise & Sunset"],
@@ -78,7 +84,7 @@ const sunriseSunsetKayaking: ExperienceDetail = {
       description:
         "Mist is still lying on the water when you push off. The canals are glass, the light comes in low and gold, and the village is only just waking — the one window in the day when the lake feels like it belongs to you.",
       image: {
-        src: "/images/houseboat/houseboat-01.jpg",
+        src: "/images/houseboat/houseboat-1.jpg",
         alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
       },
       moments: [

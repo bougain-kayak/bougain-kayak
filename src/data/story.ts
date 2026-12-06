@@ -55,7 +55,7 @@ export const waterRoads = {
     },
   ],
   image: {
-    src: "/images/houseboat/houseboat-01.jpg",
+    src: "/images/houseboat/houseboat-1.jpg",
     alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
   } satisfies ImageAsset,
   inset: {

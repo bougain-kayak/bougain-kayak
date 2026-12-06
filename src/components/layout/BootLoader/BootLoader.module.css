@@ -10,6 +10,11 @@
 
   position: fixed;
   inset: 0;
+  /* Pinned to the dynamic viewport. With `inset: 0` alone the overlay takes
+     the layout viewport, which on a phone extends behind the browser chrome —
+     so the water line at `top: 100%` starts below the visible screen and the
+     fill appears to begin from off-screen. */
+  height: 100dvh;
   z-index: 1000;
   overflow: hidden;
   isolation: isolate;

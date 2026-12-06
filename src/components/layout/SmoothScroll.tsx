@@ -43,9 +43,22 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     const start = () => {
       if (lenis) return;
       lenis = new Lenis({
-        duration: 1.15,
+        /*
+         * How long the wheel takes to settle. At 1.15s the page kept
+         * gliding well after the gesture stopped, which reads as lag
+         * rather than smoothness — the pointer and the page disagree about
+         * where you are. 0.85s keeps the easing but lets the page arrive
+         * while the gesture still feels connected to it.
+         */
+        duration: 0.85,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
+        /*
+         * Touch is left to the platform. Lenis driving a finger drag costs
+         * the native momentum curve and always trails the thumb slightly,
+         * which is exactly the lag this is meant to avoid.
+         */
+        syncTouch: false,
       });
       registerLenis(lenis);
       frame = requestAnimationFrame(raf);

@@ -80,12 +80,18 @@ export default function GalleryExplorer() {
           })}
         </div>
 
-        <motion.ul layout className={styles.grid}>
+        {/*
+          No `layout` prop here or on the items. Motion's FLIP has to measure
+          every participating element before and after each change, and this
+          grid carries the whole collection — the measurement pass alone cost
+          a visible hitch on every filter press. The enter/exit animation
+          below reads the same without touching layout.
+        */}
+        <ul className={styles.grid}>
           <AnimatePresence initial={false}>
             {visible.map((photo, index) => (
               <motion.li
                 key={photo.id}
-                layout
                 className={styles.item}
                 initial={reduce ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -119,7 +125,7 @@ export default function GalleryExplorer() {
               </motion.li>
             ))}
           </AnimatePresence>
-        </motion.ul>
+        </ul>
 
         {visible.length === 0 && <p className={styles.empty}>No photographs in this category yet.</p>}
       </Container>

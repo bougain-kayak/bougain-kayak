@@ -724,7 +724,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     "id": "houseboat-01",
     "category": "houseboat",
     "categoryLabel": "Houseboat",
-    "src": "/images/houseboat/houseboat-01.jpg",
+    "src": "/images/houseboat/houseboat-1.jpg",
     "alt": "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
     "width": 1600,
     "height": 1067

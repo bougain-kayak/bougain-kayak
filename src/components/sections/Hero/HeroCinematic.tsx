@@ -77,11 +77,15 @@ export default function HeroCinematic() {
   });
 
   // Background: farthest plate, barely drifts.
-  const bgY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "3%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 1.02]);
+  //
+  // Depth comes from scale alone, never translation. A downward translate on
+  // a layer that exactly fills the stage walks its top edge into view, which
+  // exposes the stage colour behind it the moment the page scrolls.
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "0%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 1.06]);
 
   // Foreground bow: stays anchored to the water — only a whisper of travel.
-  const bowY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "1.6%"]);
+  const bowY = useTransform(scrollYProgress, [0, 1], ["0%", "0%"]);
   const bowScale = useTransform(
     scrollYProgress,
     [0, 1],

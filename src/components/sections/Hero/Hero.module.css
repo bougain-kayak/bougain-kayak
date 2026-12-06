@@ -1,19 +1,26 @@
 /* ---------- Cinematic hero scene ---------- */
 
+/*
+ * Heights are dvh, not svh. `svh` is the viewport at its SMALLEST — the
+ * height with browser chrome fully shown — so once a phone collapses its
+ * address bar the sticky stage is shorter than the screen and the track
+ * colour shows as a band beneath it.
+ */
+
 .track {
   position: relative;
-  height: 180svh;
+  height: 180dvh;
   background: var(--burgundy-deep);
 }
 
 .trackStatic {
-  height: 100svh;
+  height: 100dvh;
 }
 
 .stage {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100dvh;
   overflow: hidden;
   color: var(--white);
   background: var(--burgundy-deep);
@@ -154,6 +161,9 @@
 
 .brandLogo {
   display: block;
+  margin: 0;
+  font-size: 0;
+  line-height: 0;
 }
 
 .brandLogoImage {
@@ -372,10 +382,10 @@
 }
 
 @media (max-width: 640px) {
-  /* A shorter scroll-out: the full 180svh track is a long way to drag on a
+  /* A shorter scroll-out: the full 180dvh track is a long way to drag on a
      phone before the next section arrives. */
   .track {
-    height: 150svh;
+    height: 150dvh;
   }
 
   .centre {
@@ -437,6 +447,10 @@
      to the left edge brings the sunset itself back into the shot. */
   .layerBackground .layerImage {
     object-position: left center;
+  }
+
+  .sunGlow{
+    display: none;
   }
 
   /* The hull is the subject, so it is fitted by width and stood on the

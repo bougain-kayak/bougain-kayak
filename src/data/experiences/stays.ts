@@ -6,7 +6,13 @@ const stays: ExperienceDetail = {
   experienceId: "stays",
   metaTitle: "Lake-View & Beach-View Stays in Alleppey",
   metaDescription:
-    "Somewhere to come back to between journeys on the water — lake-view and beach-view stays in Alappuzha, within reach of the kayaking and boat routes.",
+    "Comfortable lake-view and beach-view stays in Alappuzha, within easy reach of Bougain Kayak's launch points for early morning kayaking and backwater boat tours.",
+  metaImage: {
+    url: "/images/stays/stays-11.jpg",
+    width: 1280,
+    height: 854,
+    alt: "A bright, comfortable bedroom at an Alappuzha stay",
+  },
   hero: {
     eyebrow: "Accommodation · Alappuzha",
     headingLines: ["Lake View &"],
@@ -162,7 +168,7 @@ const stays: ExperienceDetail = {
       description:
         "A sunset village boat tour and a sunrise kayak are twelve hours apart. One night in between is all it takes to do both properly.",
       image: {
-        src: "/images/houseboat/houseboat-01.jpg",
+        src: "/images/houseboat/houseboat-1.jpg",
         alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
       },
     },

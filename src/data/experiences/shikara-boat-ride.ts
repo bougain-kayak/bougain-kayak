@@ -10,9 +10,15 @@ import {
 const shikaraBoatRide: ExperienceDetail = {
   slug: "shikara-boat-ride",
   experienceId: "shikara-boat-ride",
-  metaTitle: "Shikara Boat Cruise on the Alleppey Backwaters",
+  metaTitle: "Shikara Boat Cruise in Alleppey Backwaters",
   metaDescription:
-    "A motorised shikara cruise from Rajiv Jetty, Alappuzha — anything from one hour to eight. Narrow canals and the open water of Vembanad Lake, with tea or coffee on board.",
+    "A motorised Shikara boat cruise from Rajiv Jetty in Alappuzha — from one to eight hours through narrow canals and Vembanad Lake, with tea or coffee on board.",
+  metaImage: {
+    url: "/images/shikara/shikara-01.jpg",
+    width: 1078,
+    height: 1461,
+    alt: "A canopied shikara boat moving across still backwater",
+  },
   hero: {
     eyebrow: "Boat Rides · Alappuzha Backwaters",
     headingLines: ["Shikara Cruise on"],
@@ -55,7 +61,7 @@ const shikaraBoatRide: ExperienceDetail = {
       alt: "A narrow canal lined with coconut trees in the Alappuzha backwaters",
     },
     insetImage: {
-      src: "/images/houseboat/houseboat-01.jpg",
+      src: "/images/houseboat/houseboat-1.jpg",
       alt: "The open expanse of Vembanad Lake",
     },
   },

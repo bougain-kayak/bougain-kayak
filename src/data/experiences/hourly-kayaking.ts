@@ -10,9 +10,15 @@ import {
 const hourlyKayaking: ExperienceDetail = {
   slug: "hourly-kayaking",
   experienceId: "hourly-kayaking",
-  metaTitle: "Hourly Kayaking on the Alleppey Backwaters",
+  metaTitle: "Hourly Kayaking in Alappuzha Backwaters",
   metaDescription:
-    "Kayak the Alappuzha backwaters by the hour — one, two or three hours through the village canals and out onto Vembanad Lake. Safety gear, briefing and tea included.",
+    "Kayak the Alleppey backwaters by the hour — one, two or three hours through Alappuzha village canals and out onto Vembanad Lake, with safety gear, briefing and tea.",
+  metaImage: {
+    url: "/images/kayaking/kayaking-07.jpg",
+    width: 960,
+    height: 1280,
+    alt: "A kayaker paddling through the calm Kerala backwaters",
+  },
   hero: {
     eyebrow: "Kayaking · Alappuzha Backwaters",
     headingLines: ["Kayaking by"],
@@ -118,7 +124,7 @@ const hourlyKayaking: ExperienceDetail = {
       description:
         "Two hours is the length most guests pick. It reaches the wide stretches of Vembanad Lake, leaves room for a stop on the bank, and still gets you back inside the good light.",
       image: {
-        src: "/images/houseboat/houseboat-01.jpg",
+        src: "/images/houseboat/houseboat-1.jpg",
         alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
       },
       moments: [

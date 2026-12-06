@@ -133,7 +133,7 @@ export const heroScene = {
  * changing `src` (and `poster`), not the modal component.
  */
 export const experienceVideo = {
-  src: "/videos/kerala-backwaters-hero.mp4",
+  src: "/videos/intro.mp4",
   poster: heroPlate,
   title: "Bougain Kayak — the experience",
   endTitle: "Ready to experience it?",
@@ -170,7 +170,7 @@ export const experienceIndexContent = {
   lead:
     "Nine ways on to the water, from an hour in a kayak to a night adrift on a kettuvallam. Every one of them starts in Alappuzha, and every one of them is booked with a message.",
   image: {
-    src: "/images/houseboat/houseboat-01.jpg",
+    src: "/images/houseboat/houseboat-1.jpg",
     alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
   },
   listEyebrow: "The experiences",
@@ -268,7 +268,7 @@ export const experiences: Experience[] = [
     description:
       "Spend a day adrift aboard a traditional kettuvallam, watching canals, coconut groves and village life slide gently by.",
     image: {
-      src: "/images/houseboat/houseboat-01.jpg",
+      src: "/images/houseboat/houseboat-1.jpg",
       alt: "An aerial view of a traditional houseboat cruising the open waters of Vembanad Lake",
     },
     href: "#contact",
@@ -396,7 +396,7 @@ export const destinationsIntro = {
   description:
     "From expansive backwaters and peaceful canals to hidden village waterways and beautiful waterfront stays, discover the different sides of Alleppey's backwater landscape.",
   image: {
-    src: "/images/houseboat/houseboat-01.jpg",
+    src: "/images/houseboat/houseboat-1.jpg",
     alt: "An aerial view of the Alappuzha backwaters, a houseboat cruising the open water",
   },
   scrollLabel: "Discover more",
@@ -416,7 +416,7 @@ export const destinationExperiences: DestinationExperience[] = [
     description:
       "Explore the expansive waterways of Alleppey, including Vembanad Lake, Kainakary and Punnamada Lake, through scenic houseboat journeys.",
     image: {
-      src: "/images/houseboat/houseboat-01.jpg",
+      src: "/images/houseboat/houseboat-1.jpg",
       alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
     },
     services: ["Day Houseboat", "Overnight Houseboat"],
@@ -495,7 +495,7 @@ export const houseboatExperiences: HouseboatExperience[] = [
     description:
       "Experience the beauty of Alleppey's expansive backwaters aboard a traditional houseboat.",
     image: {
-      src: "/images/houseboat/houseboat-01.jpg",
+      src: "/images/houseboat/houseboat-1.jpg",
       alt: "An aerial view of a traditional kettuvallam houseboat cruising Vembanad Lake by day",
     },
     ctaLabel: "Enquire About Day Houseboat",
@@ -553,7 +553,7 @@ export const galleryImages: GalleryImage[] = [
   },
   {
     id: "g3",
-    src: "/images/houseboat/houseboat-01.jpg",
+    src: "/images/houseboat/houseboat-1.jpg",
     alt: "Aerial view of a houseboat cruising the open waters of Vembanad Lake",
     width: 1600,
     height: 1067,

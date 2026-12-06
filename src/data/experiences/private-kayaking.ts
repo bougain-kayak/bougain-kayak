@@ -10,9 +10,15 @@ import {
 const privateKayaking: ExperienceDetail = {
   slug: "private-kayaking",
   experienceId: "private-kayaking",
-  metaTitle: "Private Kayaking in the Alleppey Backwaters",
+  metaTitle: "Private Guided Kayaking in Alleppey",
   metaDescription:
-    "A private guided kayak trip through the quieter channels of the Alappuzha backwaters — your group only, your pace, your route. Safety gear, briefing and tea included.",
+    "A private guided kayak trip through the quieter canals of Alappuzha — your group only, your pace and your route, with safety gear, briefing and tea included.",
+  metaImage: {
+    url: "/images/kayaking/kayaking-08.jpg",
+    width: 960,
+    height: 1280,
+    alt: "A quiet palm-lined canal suited to private kayaking",
+  },
   hero: {
     eyebrow: "Kayaking · Alappuzha Backwaters",
     headingLines: ["Private"],
@@ -127,7 +133,7 @@ const privateKayaking: ExperienceDetail = {
       description:
         "Stop where you want, for as long as you want. No regrouping at the turns, nobody rushing the slow boat, and no route decided by the average of eight strangers.",
       image: {
-        src: "/images/houseboat/houseboat-01.jpg",
+        src: "/images/houseboat/houseboat-1.jpg",
         alt: "The open expanse of the Alappuzha backwaters",
       },
     },

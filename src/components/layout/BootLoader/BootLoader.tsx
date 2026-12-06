@@ -20,24 +20,23 @@ const MARK = { src: "/brand/logo.png", width: 379, height: 412 };
  * Timings, in milliseconds.
  *
  * `MIN_HOLD` keeps the pour long enough to read as deliberate on a warm
- * cache, and short enough that it hands over to the hero's own opening
- * before that choreography gets going. `CAP` is the safety net: if `load`
- * never fires, the site is revealed anyway.
+ * cache, and short enough to stay out of the way. `CAP` is the safety net:
+ * if `load` never fires, the site is revealed anyway.
  */
-const MIN_HOLD = 1400;
+const MIN_HOLD = 850;
 const MIN_HOLD_REDUCED = 320;
-const CAP = 5000;
+const CAP = 3600;
 
 /** Level the creep is allowed to reach on its own, per second, before `load`. */
 const CREEP_CEILING = 0.92;
-const CREEP_PER_SECOND = 0.16;
+const CREEP_PER_SECOND = 0.3;
 
 /**
  * Rate of the exponential approach to the target level, per second. Low
  * enough that the surface glides rather than snaps — this is what makes the
  * rise read as a liquid finding its level instead of a bar being set.
  */
-const EASE_RATE = 2.4;
+const EASE_RATE = 4.2;
 const EASE_RATE_REDUCED = 14;
 
 /** Longest frame the integrator will trust, so a backgrounded tab cannot jump. */
@@ -170,7 +169,7 @@ export default function BootLoader() {
       energy.set(smoothedEnergy);
 
       if (countRef.current) {
-        countRef.current.textContent = String(Math.round(shown * 100));
+        countRef.current.textContent = String(clamp(Math.round(shown * 100), 0, 100));
       }
 
       if (target >= 1 && shown > 0.995 && elapsed >= minHold) {
@@ -213,7 +212,7 @@ export default function BootLoader() {
       role="status"
       aria-label={`Loading ${siteConfig.name}`}
       animate={{ opacity: exiting ? 0 : 1 }}
-      transition={{ duration: 0.9, ease: easePremium, delay: exiting ? 0.3 : 0 }}
+      transition={{ duration: 0.65, ease: easePremium, delay: exiting ? 0.12 : 0 }}
       onAnimationComplete={() => exiting && setPhase("done")}
     >
       {/*

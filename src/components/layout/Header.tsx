@@ -22,66 +22,72 @@ export default function Header() {
   // "" while the page is above the first spied section — that is Home.
   const [activeId, setActiveId] = useState("");
 
+  /*
+   * Both pieces of state are observed rather than polled.
+   *
+   * This used to run on every scroll frame, and each pass re-queried the DOM
+   * and read `getBoundingClientRect()` once for the hero plus once per spied
+   * section — seven forced layouts a frame, on every page, for the whole
+   * length of the document. IntersectionObserver reaches the same answers
+   * off the main thread and costs nothing between crossings.
+   */
+
+  // Dark glass while the hero is still behind the bar, light once it is not.
   useEffect(() => {
-    let ticking = false;
-    // Resolving a custom property means resolving the element's whole
-    // computed style. It only changes with the stylesheet, so it is read
-    // once per resize rather than on every scroll frame.
-    let cachedHeaderLine = 0;
-    const headerLine = () => {
-      if (!cachedHeaderLine) {
-        cachedHeaderLine =
-          parseFloat(
-            getComputedStyle(document.documentElement).getPropertyValue("--header-height"),
-          ) || 76;
-      }
-      return cachedHeaderLine;
-    };
+    const hero = document.querySelector("[data-hero]") ?? document.getElementById("home");
 
-    const update = () => {
-      ticking = false;
-
-      // Stay on the dark glass surface for as long as the hero is behind the
-      // bar, then switch to the light one. Falls back to a simple offset if
-      // the hero isn't on the page. Sub-pages mark their own opening plate
-      // with [data-hero] rather than reusing the home section id.
-      const hero = document.querySelector("[data-hero]") ?? document.getElementById("home");
-      setScrolled(
-        hero ? hero.getBoundingClientRect().bottom <= headerLine() : window.scrollY > 40,
-      );
-
-      // The active section is the last one whose top has passed 40% of the viewport.
-      const line = window.innerHeight * 0.4;
-      let current = "";
-      for (const id of sectionIds) {
-        const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top <= line) {
-          current = id;
-        }
-      }
-      setActiveId(current);
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-
-    const onResize = () => {
-      cachedHeaderLine = 0;
+    if (!hero) {
+      // No opening plate on this route: fall back to a plain offset. Reading
+      // `scrollY` is free — unlike a rect, it forces no layout.
+      const onScroll = () => setScrolled(window.scrollY > 40);
       onScroll();
-    };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onScroll);
+    }
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-    };
-  }, []);
+    const headerLine =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--header-height"),
+      ) || 76;
+
+    // Shrinking the root by the bar's height puts the trigger exactly where
+    // the old `bottom <= headerLine` test did.
+    const observer = new IntersectionObserver(
+      ([entry]) => setScrolled(!entry.isIntersecting),
+      { rootMargin: `-${headerLine}px 0px 0px 0px`, threshold: 0 },
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  // Scroll-spy: the active section is the last one to have crossed 40% of
+  // the viewport, which is a 0px-tall band once the root is clipped to it.
+  useEffect(() => {
+    const spied = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+
+    if (spied.length === 0) return;
+
+    const intersecting = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) intersecting.add(entry.target.id);
+          else intersecting.delete(entry.target.id);
+        }
+        // Last in document order wins, matching the old loop. When the band
+        // falls between sections nothing intersects — hold the previous
+        // answer rather than flickering back to Home.
+        const current = sectionIds.filter((id) => intersecting.has(id)).pop();
+        if (current) setActiveId(current);
+      },
+      { rootMargin: "-40% 0px -60% 0px", threshold: 0 },
+    );
+
+    for (const element of spied) observer.observe(element);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", menuOpen);
