@@ -1,0 +1,88 @@
+.section {
+  padding-block: clamp(9rem, 24vh, 15rem) clamp(7rem, 18vh, 12rem);
+  background: var(--white);
+}
+
+/* A wash of pink running off the right-hand side. */
+.blob {
+  position: absolute;
+  top: 22%;
+  right: -16%;
+  width: min(58vw, 860px);
+  height: min(58vw, 860px);
+  color: var(--pink-soft);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  width: min(1080px, 78vw);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.kickerDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+.statement {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.5vw, 4.3rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.accent {
+  font-style: italic;
+  color: var(--burgundy);
+}
+
+.note {
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .section {
+    padding-block: 7.5rem 5rem;
+  }
+
+  .blob {
+    top: 30%;
+    right: -40%;
+    width: 110vw;
+    height: 110vw;
+  }
+
+  .inner {
+    align-items: flex-start;
+    width: 100%;
+    text-align: left;
+  }
+
+  .kicker {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    letter-spacing: 0.2em;
+  }
+}

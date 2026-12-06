@@ -67,6 +67,46 @@ export function useIsDesktopViewport(): boolean {
   );
 }
 
+/**
+ * SSR-safe `matchMedia` check for an arbitrary query, same pattern as the two
+ * hooks above: the server snapshot (`false`) is reused for the client's first
+ * hydration render, so nothing can mismatch.
+ *
+ * The per-query store is memoised because `useSyncExternalStore` resubscribes
+ * whenever the `subscribe` identity changes.
+ */
+const mediaStores = new Map<string, MediaStore>();
+
+interface MediaStore {
+  subscribe: (callback: () => void) => () => void;
+  getSnapshot: () => boolean;
+}
+
+function mediaStore(query: string): MediaStore {
+  let store = mediaStores.get(query);
+  if (!store) {
+    store = {
+      subscribe: (callback) => {
+        const list = window.matchMedia(query);
+        list.addEventListener("change", callback);
+        return () => list.removeEventListener("change", callback);
+      },
+      getSnapshot: () => window.matchMedia(query).matches,
+    };
+    mediaStores.set(query, store);
+  }
+  return store;
+}
+
+export function useMediaQuerySafe(query: string): boolean {
+  const { subscribe, getSnapshot } = mediaStore(query);
+  return useSyncExternalStore(subscribe, getSnapshot, getFalseServerSnapshot);
+}
+
+function getFalseServerSnapshot() {
+  return false;
+}
+
 /** Default viewport config for scroll-triggered reveals (plays once). */
 export const viewportOnce = { once: true, amount: 0.2 } as const;
 

@@ -1,0 +1,140 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(62svh, 620px);
+  padding-top: calc(var(--header-height) + clamp(2.5rem, 7vw, 5.5rem));
+  padding-bottom: clamp(2.25rem, 5vw, 4rem);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--white);
+  background: var(--burgundy-deep);
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.plateImage {
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(45, 9, 19, 0.62) 0%,
+    rgba(45, 9, 19, 0.28) 34%,
+    rgba(45, 9, 19, 0.6) 70%,
+    rgba(31, 6, 13, 0.92) 100%
+  );
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Wraps as whole crumbs — see the note in ExperienceHero.module.css. */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.crumb,
+.crumbCurrent {
+  white-space: nowrap;
+}
+
+.crumb {
+  transition: color 0.3s ease;
+}
+
+.crumb:hover {
+  color: var(--pink);
+}
+
+.crumbIcon {
+  opacity: 0.5;
+}
+
+.crumbCurrent {
+  color: var(--pink);
+}
+
+.eyebrow {
+  margin-top: clamp(1.25rem, 3.5vw, 2.25rem);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+.title {
+  margin-top: clamp(0.65rem, 1.6vw, 1.1rem);
+  font-size: clamp(1.9rem, 7.4vw, 5.2rem);
+  line-height: 1;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.line {
+  display: block;
+  will-change: transform;
+}
+
+.line em {
+  color: var(--pink);
+}
+
+.lead {
+  max-width: 54ch;
+  margin-top: clamp(0.95rem, 2.2vw, 1.5rem);
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+@media (max-width: 560px) {
+  .hero {
+    min-height: 0;
+    padding-top: calc(var(--header-height) + 2.5rem);
+    padding-bottom: 2.25rem;
+  }
+
+  .breadcrumb {
+    font-size: 0.7rem;
+  }
+
+  .eyebrow {
+    margin-top: 1.1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+  }
+
+  .title {
+    margin-top: 0.55rem;
+  }
+
+  .lead {
+    margin-top: 0.85rem;
+  }
+}

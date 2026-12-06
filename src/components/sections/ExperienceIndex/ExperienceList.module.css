@@ -1,0 +1,184 @@
+.section {
+  padding-block: var(--section-pad);
+  background: linear-gradient(180deg, var(--white) 0%, var(--pink-soft) 100%);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  max-width: 1480px;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 4rem);
+}
+
+/* The photograph crosses to the other side on every second row. Ordering
+   the grid children rather than reversing the source keeps the reading
+   order — title, pitch, link — intact for assistive technology. */
+.mirrored .frame {
+  order: 2;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--pink-mist);
+  box-shadow: var(--shadow-soft);
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 1.4s var(--ease-premium);
+}
+
+.row:hover .image {
+  transform: scale(1.05);
+}
+
+.frameTint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    200deg,
+    rgba(45, 9, 19, 0.3) 0%,
+    rgba(45, 9, 19, 0) 45%
+  );
+}
+
+/* Editorial index, in the corner the tint is darkest. */
+.index {
+  position: absolute;
+  top: clamp(0.85rem, 1.8vw, 1.5rem);
+  left: clamp(1rem, 2vw, 1.75rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 52ch;
+}
+
+.category {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.title {
+  margin-top: clamp(0.5rem, 1.2vw, 0.85rem);
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+  color: var(--burgundy-deep);
+}
+
+.description {
+  margin-top: clamp(0.7rem, 1.6vw, 1.1rem);
+  font-size: clamp(0.94rem, 2.4vw, 1.02rem);
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: clamp(1.1rem, 2.2vw, 1.6rem);
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--burgundy);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  transition:
+    background-color 0.35s var(--ease-premium),
+    color 0.35s var(--ease-premium),
+    transform 0.35s var(--ease-premium),
+    box-shadow 0.35s var(--ease-premium);
+}
+
+.cta:hover {
+  color: var(--white);
+  background: var(--burgundy);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -16px rgba(168, 39, 72, 0.7);
+}
+
+.ctaArrow {
+  transition: transform 0.35s var(--ease-premium);
+}
+
+.cta:hover .ctaArrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  /* Stacked, every row reads photograph-then-pitch — an alternating order
+     only makes sense while the two sit side by side. */
+  .mirrored .frame {
+    order: 0;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 10;
+  }
+
+  .body {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .list {
+    gap: 2.25rem;
+    margin-top: 1.9rem;
+  }
+
+  .frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .index {
+    font-size: 1.35rem;
+  }
+
+  .category {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+  }
+
+  .title {
+    margin-top: 0.4rem;
+  }
+
+  .description {
+    margin-top: 0.6rem;
+    line-height: 1.65;
+  }
+
+  .cta {
+    justify-content: center;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.8rem 1.25rem;
+  }
+}

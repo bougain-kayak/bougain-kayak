@@ -6,7 +6,13 @@ const stays: ExperienceDetail = {
   experienceId: "stays",
   metaTitle: "Lake-View & Beach-View Stays in Alleppey",
   metaDescription:
-    "Somewhere to come back to between journeys on the water — lake-view and beach-view stays in Alappuzha, within reach of the kayaking and boat routes.",
+    "Comfortable lake-view and beach-view stays in Alappuzha, within easy reach of Bougain Kayak's launch points for early morning kayaking and backwater boat tours.",
+  metaImage: {
+    url: "/images/stays/stays-11.jpg",
+    width: 1280,
+    height: 854,
+    alt: "A bright, comfortable bedroom at an Alappuzha stay",
+  },
   hero: {
     eyebrow: "Accommodation · Alappuzha",
     headingLines: ["Lake View &"],
@@ -14,8 +20,8 @@ const stays: ExperienceDetail = {
     tagline:
       "Somewhere to come back to between journeys on the water, close enough to the launch point to make a six o'clock start painless.",
     image: {
-      src: "/images/destinations/lake-view-stays.jpg",
-      alt: "A lake-view stay beside the Alappuzha backwaters",
+      src: "/images/stays/stays-11.jpg",
+      alt: "A bright, comfortable bedroom at an Alappuzha stay",
     },
     primaryCta: { label: "Enquire About a Stay", href: `#${experienceEnquiryId}` },
     secondaryCta: { label: "See What's Included", href: `#${experienceIncludedId}` },
@@ -40,11 +46,11 @@ const stays: ExperienceDetail = {
     pullQuote:
       "The backwaters are at their best twice a day, twelve hours apart. Staying here is simply the easiest way to be present for both of them.",
     image: {
-      src: "/images/story/village-life.png",
+      src: "/images/kayaking/kayaking-13.jpg",
       alt: "Everyday village life beside the Kerala backwaters",
     },
     insetImage: {
-      src: "/images/story/palm-lined-canal.png",
+      src: "/images/kayaking/kayaking-08.jpg",
       alt: "A palm-lined canal in the Kerala backwaters",
     },
   },
@@ -62,7 +68,7 @@ const stays: ExperienceDetail = {
       description:
         "A lake-view stay looks straight out at the backwaters. You see the first country boats go out before you have had coffee, and the launch point for the morning paddle is a short walk rather than a drive.",
       image: {
-        src: "/images/destinations/alappuzha-backwaters.jpg",
+        src: "/images/shikara/shikara-02.jpg",
         alt: "A waterfront view across the Alappuzha backwaters",
       },
       moments: [
@@ -103,8 +109,8 @@ const stays: ExperienceDetail = {
       description:
         "A beach-view stay faces the Arabian Sea instead. It is the better half of town for a long evening walk, an open-horizon sunset, and sea air after a day spent on fresh water.",
       image: {
-        src: "/images/destinations/beach-view-stays.png",
-        alt: "A beach-view stay near Alappuzha",
+        src: "/images/stays/stays-28.jpg",
+        alt: "The porch and garden of a cottage-style stay in Alappuzha",
       },
       moments: [
         {
@@ -151,7 +157,7 @@ const stays: ExperienceDetail = {
       description:
         "The best paddling window opens at six in the morning. Staying nearby is the difference between being on the water for it and reading about it.",
       image: {
-        src: "/images/destinations/narrow-canals.jpg",
+        src: "/images/country-boat/country-boat-02.jpg",
         alt: "A narrow canal lined with coconut trees in Alappuzha",
       },
     },
@@ -162,8 +168,8 @@ const stays: ExperienceDetail = {
       description:
         "A sunset village boat tour and a sunrise kayak are twelve hours apart. One night in between is all it takes to do both properly.",
       image: {
-        src: "/images/destinations/open-backwaters.jpg",
-        alt: "Early morning light over the open Alappuzha backwaters",
+        src: "/images/houseboat/houseboat-1.jpg",
+        alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
       },
     },
     {
@@ -173,8 +179,8 @@ const stays: ExperienceDetail = {
       description:
         "Kuttanad rewards unplanned time — a cycle along the bunds, a ferry you did not intend to take, a long lunch. A base makes that possible instead of theoretical.",
       image: {
-        src: "/images/story/kuttanad-paddy-fields.png",
-        alt: "Kuttanad paddy fields beside the backwaters",
+        src: "/images/kayaking/kayaking-10.jpg",
+        alt: "Three kayaks travelling together through a shaded backwater canal",
       },
     },
     {
@@ -184,7 +190,7 @@ const stays: ExperienceDetail = {
       description:
         "Add a houseboat night, a shikara cruise or a sunrise paddle and the stay slots in around it. Tell us what you want to do and we will sequence the nights.",
       image: {
-        src: "/images/story/sunset-backwaters.png",
+        src: "/images/kayaking/kayaking-05.jpg",
         alt: "The Alappuzha backwaters at sunset",
       },
     },

@@ -70,7 +70,7 @@
   z-index: 1;
   margin: clamp(1.1rem, 1.8vw, 1.5rem) clamp(1.1rem, 1.8vw, 1.5rem) 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 2.6vw, 2.6rem);
+  font-size: clamp(1.55rem, 2.6vw, 2.6rem);
   line-height: 1;
   color: rgba(252, 178, 197, 0.9);
 }
@@ -88,8 +88,8 @@
 }
 
 .title {
-  font-size: clamp(1.3rem, 1.6vw, 1.55rem);
-  line-height: 1.15;
+  font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+  line-height: 1.18;
   color: var(--white);
 }
 
@@ -120,12 +120,28 @@
   }
 }
 
+@media (max-width: 700px) {
+  .grid {
+    margin-top: 1.9rem;
+  }
+}
+
 @media (max-width: 480px) {
   .card {
-    aspect-ratio: 4 / 4.6;
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .number {
+    margin: 1rem 1rem 0;
+  }
+
+  .body {
+    padding: 1rem;
   }
 
   .description {
-    font-size: 0.89rem;
+    margin-top: 0.5rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
   }
 }

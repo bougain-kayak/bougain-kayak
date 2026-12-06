@@ -10,9 +10,15 @@ import {
 const shikaraBoatRide: ExperienceDetail = {
   slug: "shikara-boat-ride",
   experienceId: "shikara-boat-ride",
-  metaTitle: "Shikara Boat Cruise on the Alleppey Backwaters",
+  metaTitle: "Shikara Boat Cruise in Alleppey Backwaters",
   metaDescription:
-    "A motorised shikara cruise from Rajiv Jetty, Alappuzha — anything from one hour to eight. Narrow canals and the open water of Vembanad Lake, with tea or coffee on board.",
+    "A motorised Shikara boat cruise from Rajiv Jetty in Alappuzha — from one to eight hours through narrow canals and Vembanad Lake, with tea or coffee on board.",
+  metaImage: {
+    url: "/images/shikara/shikara-01.jpg",
+    width: 1078,
+    height: 1461,
+    alt: "A canopied shikara boat moving across still backwater",
+  },
   hero: {
     eyebrow: "Boat Rides · Alappuzha Backwaters",
     headingLines: ["Shikara Cruise on"],
@@ -20,7 +26,7 @@ const shikaraBoatRide: ExperienceDetail = {
     tagline:
       "One hour or eight, decided by you — a low, canopied shikara that reaches the canals the big boats cannot.",
     image: {
-      src: "/images/experiences/shikara-boat-ride.png",
+      src: "/images/shikara/shikara-01.jpg",
       alt: "A canopied shikara boat moving across still backwater",
     },
     primaryCta: { label: "Enquire About a Shikara Cruise", href: `#${experienceEnquiryId}` },
@@ -51,11 +57,11 @@ const shikaraBoatRide: ExperienceDetail = {
     pullQuote:
       "The shikara is the compromise that is not really a compromise — the reach of a small boat, with a roof over your head and somewhere comfortable to sit.",
     image: {
-      src: "/images/destinations/narrow-canals.jpg",
+      src: "/images/country-boat/country-boat-02.jpg",
       alt: "A narrow canal lined with coconut trees in the Alappuzha backwaters",
     },
     insetImage: {
-      src: "/images/destinations/open-backwaters.jpg",
+      src: "/images/houseboat/houseboat-1.jpg",
       alt: "The open expanse of Vembanad Lake",
     },
   },
@@ -73,8 +79,8 @@ const shikaraBoatRide: ExperienceDetail = {
       description:
         "The right choice if you have an afternoon rather than a day. A short cruise still gets you off the main channel and into the shaded canals, and still ends with tea on board.",
       image: {
-        src: "/images/destinations/kainakary-village.jpg",
-        alt: "A quiet waterway through Kainakary village",
+        src: "/images/country-boat/country-boat-03.jpg",
+        alt: "A canal lined by a stone causeway in the Alappuzha backwaters",
       },
       moments: [
         {
@@ -114,7 +120,7 @@ const shikaraBoatRide: ExperienceDetail = {
       description:
         "With half a day or more, the route stops being a loop near town and becomes a proper journey — the far village waterways, the width of Vembanad Lake, and a lunch stop wherever you like the look of.",
       image: {
-        src: "/images/destinations/alappuzha-backwaters.jpg",
+        src: "/images/shikara/shikara-02.jpg",
         alt: "Panoramic view of the Alappuzha backwaters",
       },
       moments: [
@@ -169,7 +175,7 @@ const shikaraBoatRide: ExperienceDetail = {
       description:
         "The shikara's size is the point. It turns into channels where coconut palms meet overhead and a kettuvallam simply cannot follow.",
       image: {
-        src: "/images/story/palm-lined-canal.png",
+        src: "/images/kayaking/kayaking-08.jpg",
         alt: "A palm-lined canal in the Kerala backwaters",
       },
     },
@@ -180,7 +186,7 @@ const shikaraBoatRide: ExperienceDetail = {
       description:
         "Sitting low and open-sided puts you level with the bank: laundry at the steps, nets being mended, children off the jetties, toddy shops under the trees.",
       image: {
-        src: "/images/story/village-life.png",
+        src: "/images/kayaking/kayaking-13.jpg",
         alt: "Everyday village life beside the Kerala backwaters",
       },
     },
@@ -191,7 +197,7 @@ const shikaraBoatRide: ExperienceDetail = {
       description:
         "Give the cruise a few hours and it crosses out of the canals onto open lake — the view that makes it obvious why Alappuzha is called the Venice of the East.",
       image: {
-        src: "/images/destinations/backwater-islands.png",
+        src: "/images/kayaking/kayaking-11.jpg",
         alt: "Quiet backwater islands near Alappuzha",
       },
     },
@@ -202,8 +208,8 @@ const shikaraBoatRide: ExperienceDetail = {
       description:
         "Because you set the duration, you set the cost. Start at one hour and extend on the day if the backwaters have got hold of you — we will tell you honestly what each extra hour adds.",
       image: {
-        src: "/images/story/kuttanad-paddy-fields.png",
-        alt: "Kuttanad paddy fields beside the backwaters",
+        src: "/images/kayaking/kayaking-10.jpg",
+        alt: "Three kayaks travelling together through a shaded backwater canal",
       },
     },
   ],

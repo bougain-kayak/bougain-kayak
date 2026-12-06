@@ -21,7 +21,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export default function HeroBrandReveal({ reduce }: HeroBrandRevealProps) {
   return (
     <div className={styles.brandStack}>
-      <motion.div
+      <motion.h1
         className={styles.brandLogo}
         initial={{
           clipPath: reduce ? "inset(0% 0% 0% 0%)" : "inset(50% 0% 50% 0%)",
@@ -32,13 +32,13 @@ export default function HeroBrandReveal({ reduce }: HeroBrandRevealProps) {
       >
         <SafeImage
           src={siteConfig.logo.src}
-          alt={siteConfig.name}
+          alt={`${siteConfig.name} — ${siteConfig.tagline}`}
           width={siteConfig.logo.width}
           height={siteConfig.logo.height}
           priority
           className={styles.brandLogoImage}
         />
-      </motion.div>
+      </motion.h1>
 
       <motion.span
         className={styles.brandWaterline}

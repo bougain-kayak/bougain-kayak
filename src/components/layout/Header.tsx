@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import AnchorLink from "@/components/ui/AnchorLink";
@@ -9,59 +10,84 @@ import { bookNowLink, navLinks, siteConfig } from "@/data/site-content";
 import { easePremium } from "@/lib/animations";
 import styles from "./Header.module.css";
 
-const sectionIds = navLinks.map((link) => link.href.slice(1));
+/** Only the `#hash` links take part in scroll-spying. */
+const sectionIds = navLinks
+  .filter((link) => link.href.startsWith("#"))
+  .map((link) => link.href.slice(1));
 
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState(sectionIds[0]);
+  // "" while the page is above the first spied section — that is Home.
+  const [activeId, setActiveId] = useState("");
 
+  /*
+   * Both pieces of state are observed rather than polled.
+   *
+   * This used to run on every scroll frame, and each pass re-queried the DOM
+   * and read `getBoundingClientRect()` once for the hero plus once per spied
+   * section — seven forced layouts a frame, on every page, for the whole
+   * length of the document. IntersectionObserver reaches the same answers
+   * off the main thread and costs nothing between crossings.
+   */
+
+  // Dark glass while the hero is still behind the bar, light once it is not.
   useEffect(() => {
-    let ticking = false;
+    const hero = document.querySelector("[data-hero]") ?? document.getElementById("home");
 
-    const update = () => {
-      ticking = false;
+    if (!hero) {
+      // No opening plate on this route: fall back to a plain offset. Reading
+      // `scrollY` is free — unlike a rect, it forces no layout.
+      const onScroll = () => setScrolled(window.scrollY > 40);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onScroll);
+    }
 
-      // Stay on the dark glass surface for as long as the hero is behind the
-      // bar, then switch to the light one. Falls back to a simple offset if
-      // the hero isn't on the page. Sub-pages mark their own opening plate
-      // with [data-hero] rather than reusing the home section id.
-      const hero = document.querySelector("[data-hero]") ?? document.getElementById("home");
-      const headerLine =
-        parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue("--header-height"),
-        ) || 76;
-      setScrolled(
-        hero ? hero.getBoundingClientRect().bottom <= headerLine : window.scrollY > 40,
-      );
+    const headerLine =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--header-height"),
+      ) || 76;
 
-      // The active section is the last one whose top has passed 40% of the viewport.
-      const line = window.innerHeight * 0.4;
-      let current = sectionIds[0];
-      for (const id of sectionIds) {
-        const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top <= line) {
-          current = id;
+    // Shrinking the root by the bar's height puts the trigger exactly where
+    // the old `bottom <= headerLine` test did.
+    const observer = new IntersectionObserver(
+      ([entry]) => setScrolled(!entry.isIntersecting),
+      { rootMargin: `-${headerLine}px 0px 0px 0px`, threshold: 0 },
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  // Scroll-spy: the active section is the last one to have crossed 40% of
+  // the viewport, which is a 0px-tall band once the root is clipped to it.
+  useEffect(() => {
+    const spied = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+
+    if (spied.length === 0) return;
+
+    const intersecting = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) intersecting.add(entry.target.id);
+          else intersecting.delete(entry.target.id);
         }
-      }
-      setActiveId(current);
-    };
+        // Last in document order wins, matching the old loop. When the band
+        // falls between sections nothing intersects — hold the previous
+        // answer rather than flickering back to Home.
+        const current = sectionIds.filter((id) => intersecting.has(id)).pop();
+        if (current) setActiveId(current);
+      },
+      { rootMargin: "-40% 0px -60% 0px", threshold: 0 },
+    );
 
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
+    for (const element of spied) observer.observe(element);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", menuOpen);
@@ -85,6 +111,20 @@ export default function Header() {
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const solid = scrolled || menuOpen;
 
+  /*
+   * A link to a route is current while that route — or anything beneath it —
+   * is open, which is what keeps "Experiences" lit on a detail page. The
+   * scroll-spied section links only count on the landing page: everywhere
+   * else they resolve to `/#section` and navigate away, so lighting one up
+   * beside the section you happen to be looking at would be a lie.
+   */
+  const isCurrent = (href: string) =>
+    href.startsWith("#")
+      ? pathname === "/" && activeId === href.slice(1)
+      : href === "/"
+        ? pathname === "/" && activeId === ""
+        : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <header className={`${styles.header} ${solid ? styles.solid : ""}`}>
       <div className={styles.inner}>
@@ -106,17 +146,20 @@ export default function Header() {
 
         <nav className={styles.desktopNav} aria-label="Primary">
           <ul className={styles.list}>
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <AnchorLink
-                  href={link.href}
-                  className={`${styles.link} ${activeId === link.href.slice(1) ? styles.active : ""}`}
-                  aria-current={activeId === link.href.slice(1) ? "true" : undefined}
-                >
-                  {link.label}
-                </AnchorLink>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const current = isCurrent(link.href);
+              return (
+                <li key={link.href}>
+                  <AnchorLink
+                    href={link.href}
+                    className={`${styles.link} ${current ? styles.active : ""}`}
+                    aria-current={current ? "true" : undefined}
+                  >
+                    {link.label}
+                  </AnchorLink>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -160,7 +203,8 @@ export default function Header() {
                 >
                   <AnchorLink
                     href={link.href}
-                    className={`${styles.mobileLink} ${activeId === link.href.slice(1) ? styles.active : ""}`}
+                    className={`${styles.mobileLink} ${isCurrent(link.href) ? styles.active : ""}`}
+                    aria-current={isCurrent(link.href) ? "true" : undefined}
                     onClick={closeMenu}
                   >
                     {link.label}

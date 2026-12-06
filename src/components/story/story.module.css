@@ -1,0 +1,121 @@
+/*
+ * Shared scaffolding for the story chapters.
+ *
+ * Layering inside the journey, lowest first:
+ *   auto  section backgrounds and decorative shapes
+ *   1     the route line
+ *   2     chapter content
+ *   3     pinned scenes, which cover the line while they hold the screen
+ *
+ * The journey deliberately does not isolate these, so fixed overlays opened
+ * from inside a chapter can still rise above the site header.
+ */
+
+.journey {
+  position: relative;
+  background: var(--white);
+}
+
+/* No z-index: the background must stay under the route line. */
+.chapter {
+  position: relative;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Decorative shapes. Clipped so they can run off the side of the page. */
+.decor {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* ---------- Type ---------- */
+
+.title {
+  font-size: clamp(2.3rem, 5.6vw, 5.2rem);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.title em {
+  color: var(--burgundy);
+}
+
+.lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.1vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.body {
+  max-width: 54ch;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* On the logo-pink background. */
+.onRose .title,
+.onRose .lead {
+  color: var(--white);
+}
+
+.onRose .title em {
+  color: var(--pink);
+}
+
+.onRose .body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---------- Uneven section edge ---------- */
+
+.edge {
+  position: absolute;
+  /* Overlaps its own section by a pixel so no seam shows between them. */
+  bottom: calc(100% - 1px);
+  left: 0;
+  display: block;
+  width: 100%;
+  height: clamp(44px, 9vw, 140px);
+  pointer-events: none;
+}
+
+.edgeMirror {
+  transform: scaleX(-1);
+}
+
+/* ---------- Page gutters ---------- */
+
+/* Side padding only. For wrappers whose children choose their own layer. */
+.gutter {
+  --rail-pad: clamp(20px, 5vw, 80px);
+  padding-inline: var(--rail-pad);
+}
+
+/* Side padding for a block that is content through and through. */
+.shell {
+  --rail-pad: clamp(20px, 5vw, 80px);
+  position: relative;
+  z-index: 2;
+  padding-inline: var(--rail-pad);
+}
+
+/* Small screens: room on the left for the route rail. */
+@media (max-width: 860px) {
+  .gutter,
+  .shell,
+  .railPad {
+    --rail-pad: 44px;
+    padding-left: 44px;
+    padding-right: 20px;
+  }
+}

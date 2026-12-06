@@ -5,9 +5,15 @@ import { houseboatCancellation, houseboatInfo } from "./shared";
 const houseboatDay: ExperienceDetail = {
   slug: "houseboat-day-cruise",
   experienceId: "houseboat-day",
-  metaTitle: "Alleppey Backwater Day Cruise in a Houseboat",
+  metaTitle: "Alleppey Houseboat Day Cruise",
   metaDescription:
-    "A private kettuvallam day cruise through the Alappuzha backwaters, 11:00 AM to 5:00 PM. Welcome drink, Kerala lunch, tea and snacks included. Deluxe, Premium and Luxury boats.",
+    "A private kettuvallam houseboat day cruise across the Alappuzha backwaters from 11:00 AM to 5:00 PM, with welcome drink, Kerala lunch, tea and snacks across three boat tiers.",
+  metaImage: {
+    url: "/images/houseboat/houseboat-1.jpg",
+    width: 1600,
+    height: 1066,
+    alt: "Private kettuvallam houseboat cruising the Alappuzha backwaters by day",
+  },
   hero: {
     eyebrow: "Houseboat · Alappuzha Backwaters",
     headingLines: ["A Day Aboard a"],
@@ -15,8 +21,8 @@ const houseboatDay: ExperienceDetail = {
     tagline:
       "Six hours of canals, paddy fields and village waterfronts, from your own deck — with a Kerala lunch cooked on board as you drift.",
     image: {
-      src: "/images/experiences/houseboat-cruise.png",
-      alt: "A traditional kettuvallam houseboat cruising the sunlit Alappuzha backwaters",
+      src: "/images/houseboat/houseboat-04.jpg",
+      alt: "The quiet deck of a houseboat, with another boat passing on the lake beyond",
     },
     primaryCta: { label: "Enquire About the Day Cruise", href: `#${experienceEnquiryId}` },
     secondaryCta: { label: "See What's Included", href: `#${experienceIncludedId}` },
@@ -46,11 +52,11 @@ const houseboatDay: ExperienceDetail = {
     pullQuote:
       "A houseboat is the one way to see the wide water and the narrow canals in a single afternoon, without ever having to get out of the shade.",
     image: {
-      src: "/images/story/houseboat-interior.png",
+      src: "/images/houseboat/houseboat-02.jpg",
       alt: "The shaded interior and deck of a traditional Kerala houseboat",
     },
     insetImage: {
-      src: "/images/destinations/open-backwaters.jpg",
+      src: "/images/houseboat/houseboat-1.jpg",
       alt: "The open expanse of the Alappuzha backwaters",
     },
   },
@@ -68,7 +74,7 @@ const houseboatDay: ExperienceDetail = {
       description:
         "Nothing on a day cruise needs managing. You board, the boat casts off, and the rest of it happens around you — lunch when you want it, tea when the afternoon starts to soften, and back at the jetty by five.",
       image: {
-        src: "/images/destinations/alappuzha-backwaters.jpg",
+        src: "/images/shikara/shikara-02.jpg",
         alt: "Panoramic view of the Alappuzha backwaters",
       },
       moments: [
@@ -130,8 +136,8 @@ const houseboatDay: ExperienceDetail = {
       description:
         "Kuttanad farms below sea level, held back by low bunds you can almost touch from the deck. There is nowhere else in India where you cruise above the fields rather than beside them.",
       image: {
-        src: "/images/story/kuttanad-paddy-fields.png",
-        alt: "Kuttanad paddy fields lying below the level of the backwaters",
+        src: "/images/kayaking/kayaking-10.jpg",
+        alt: "Three kayaks travelling together through a shaded backwater canal",
       },
     },
     {
@@ -141,7 +147,7 @@ const houseboatDay: ExperienceDetail = {
       description:
         "Our day route turns off the main channel into the narrow, shaded canals, where coconut palms close overhead and the water goes completely still.",
       image: {
-        src: "/images/destinations/narrow-canals.jpg",
+        src: "/images/country-boat/country-boat-02.jpg",
         alt: "A narrow canal lined with coconut trees in Alappuzha",
       },
     },
@@ -152,7 +158,7 @@ const houseboatDay: ExperienceDetail = {
       description:
         "Lunch comes out of the galley at the back of the boat: rice, curry, vegetables and pickle, with a fish or chicken option. Tell us about dietary needs when you book and the crew will plan around them.",
       image: {
-        src: "/images/story/village-life.png",
+        src: "/images/kayaking/kayaking-13.jpg",
         alt: "Everyday village life beside the Kerala backwaters",
       },
     },
@@ -163,7 +169,7 @@ const houseboatDay: ExperienceDetail = {
       description:
         "Every cruise is a private charter. No shared decks, no fixed timetable beyond check-in and check-out, and a crew who will slow down wherever you want to stay longer.",
       image: {
-        src: "/images/story/palm-lined-canal.png",
+        src: "/images/kayaking/kayaking-08.jpg",
         alt: "A quiet palm-lined canal in the Kerala backwaters",
       },
     },

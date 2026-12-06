@@ -86,17 +86,25 @@
 }
 
 @media (max-width: 560px) {
+  .list {
+    gap: 0.6rem;
+    margin-top: 1.9rem;
+  }
+
   .question {
-    gap: 0.9rem;
-    font-size: 1.05rem;
+    gap: 0.8rem;
+    padding: 1rem 1.05rem;
+    font-size: 1rem;
   }
 
   .toggle {
-    width: 30px;
-    height: 30px;
+    width: 29px;
+    height: 29px;
   }
 
   .answer {
-    font-size: 0.94rem;
+    padding: 0 1.05rem 1.1rem;
+    font-size: 0.92rem;
+    line-height: 1.68;
   }
 }

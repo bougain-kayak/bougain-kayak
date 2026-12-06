@@ -5,9 +5,15 @@ import { dayTripCancellation, noAlcoholOnTheWater, waterTripInfo } from "./share
 const countryBoatRide: ExperienceDetail = {
   slug: "country-boat-village-tour",
   experienceId: "country-boat-ride",
-  metaTitle: "Guided Country Boat Village Tour, Alleppey",
+  metaTitle: "Country Boat Village Tour in Alappuzha",
   metaDescription:
-    "A three-hour guided country boat tour through the island villages of Kainakary, Kuttamangalam and Venattukad — roughly 10 km of canals the tourist boats cannot reach.",
+    "A three-hour guided country boat tour from Alleppey through the island villages of Kainakary, Kuttamangalam and Venattukad — roughly 10 km of quiet canals.",
+  metaImage: {
+    url: "/images/country-boat/country-boat-02.jpg",
+    width: 960,
+    height: 1280,
+    alt: "Traditional wooden country boat travelling through an Alappuzha village canal",
+  },
   hero: {
     eyebrow: "Boat Rides · Kainakary Islands",
     headingLines: ["Guided Country Boat"],
@@ -15,8 +21,8 @@ const countryBoatRide: ExperienceDetail = {
     tagline:
       "Three hours and about ten kilometres through island villages, under bridges no commercial boat can pass — the offbeat backwaters, with someone to explain them.",
     image: {
-      src: "/images/story/kuttanad-paddy-fields.png",
-      alt: "Kuttanad paddy fields and canals in the Alappuzha backwaters",
+      src: "/images/kayaking/kayaking-10.jpg",
+      alt: "Three kayaks travelling together through a shaded backwater canal",
     },
     primaryCta: { label: "Enquire About the Village Tour", href: `#${experienceEnquiryId}` },
     secondaryCta: { label: "See What's Included", href: `#${experienceIncludedId}` },
@@ -56,11 +62,11 @@ const countryBoatRide: ExperienceDetail = {
     pullQuote:
       "The canals here pass under bridges that large boats cannot clear. That one piece of geography is what keeps these villages quiet, authentic, and genuinely off the route.",
     image: {
-      src: "/images/destinations/kainakary-village.jpg",
-      alt: "A waterway through Kainakary village in Alappuzha",
+      src: "/images/country-boat/country-boat-03.jpg",
+      alt: "A canal lined by a stone causeway in the Alappuzha backwaters",
     },
     insetImage: {
-      src: "/images/story/village-life.png",
+      src: "/images/kayaking/kayaking-13.jpg",
       alt: "Everyday village life beside the Kerala backwaters",
     },
   },
@@ -78,8 +84,8 @@ const countryBoatRide: ExperienceDetail = {
       description:
         "The morning tour catches the islands at work: boats going out, the first ferries, tea shops opening, and mist still sitting over the paddy. Birdlife is at its best in the first two hours of light.",
       image: {
-        src: "/images/destinations/open-backwaters.jpg",
-        alt: "Early morning light over the open Alappuzha backwaters",
+        src: "/images/houseboat/houseboat-1.jpg",
+        alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
       },
       moments: [
         {
@@ -126,7 +132,7 @@ const countryBoatRide: ExperienceDetail = {
       description:
         "The evening tour runs the same circle the other way round, finishing as the sky turns. It is the busier, more social half of the day on the islands — and the better one for photographs.",
       image: {
-        src: "/images/story/sunset-backwaters.png",
+        src: "/images/kayaking/kayaking-05.jpg",
         alt: "The Alappuzha backwaters glowing copper at sunset",
       },
       moments: [
@@ -180,7 +186,7 @@ const countryBoatRide: ExperienceDetail = {
       description:
         "The route passes under low bridges and through channels that commercial and tourist boats physically cannot enter. That is the whole reason these villages are still quiet.",
       image: {
-        src: "/images/destinations/narrow-canals.jpg",
+        src: "/images/country-boat/country-boat-02.jpg",
         alt: "A narrow canal lined with coconut trees in Alappuzha",
       },
     },
@@ -191,7 +197,7 @@ const countryBoatRide: ExperienceDetail = {
       description:
         "Toddy tapping, traditional fishing techniques, the pumps and bunds that keep Kuttanad farmable, and the sacred groves between the fields — with a guide who can tell you how all of it fits together.",
       image: {
-        src: "/images/story/palm-lined-canal.png",
+        src: "/images/kayaking/kayaking-08.jpg",
         alt: "A palm-lined canal in the Kerala backwaters",
       },
     },
@@ -202,7 +208,7 @@ const countryBoatRide: ExperienceDetail = {
       description:
         "Kainakary, Kuttamangalam and Venattukad, linked by about ten kilometres of canal in a circular route — so you cross different islands rather than doubling back on one channel.",
       image: {
-        src: "/images/destinations/backwater-islands.png",
+        src: "/images/kayaking/kayaking-11.jpg",
         alt: "Quiet backwater islands near Alappuzha",
       },
     },
@@ -213,7 +219,7 @@ const countryBoatRide: ExperienceDetail = {
       description:
         "Kingfishers, egrets, herons and cormorants along the whole route, and a stop at a village tea shop where almost no visitors ever appear.",
       image: {
-        src: "/images/destinations/alappuzha-backwaters.jpg",
+        src: "/images/shikara/shikara-02.jpg",
         alt: "Panoramic view of the Alappuzha backwaters",
       },
     },

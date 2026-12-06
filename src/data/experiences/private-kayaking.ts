@@ -10,9 +10,15 @@ import {
 const privateKayaking: ExperienceDetail = {
   slug: "private-kayaking",
   experienceId: "private-kayaking",
-  metaTitle: "Private Kayaking in the Alleppey Backwaters",
+  metaTitle: "Private Guided Kayaking in Alleppey",
   metaDescription:
-    "A private guided kayak trip through the quieter channels of the Alappuzha backwaters — your group only, your pace, your route. Safety gear, briefing and tea included.",
+    "A private guided kayak trip through the quieter canals of Alappuzha — your group only, your pace and your route, with safety gear, briefing and tea included.",
+  metaImage: {
+    url: "/images/kayaking/kayaking-08.jpg",
+    width: 960,
+    height: 1280,
+    alt: "A quiet palm-lined canal suited to private kayaking",
+  },
   hero: {
     eyebrow: "Kayaking · Alappuzha Backwaters",
     headingLines: ["Private"],
@@ -20,7 +26,7 @@ const privateKayaking: ExperienceDetail = {
     tagline:
       "Your group, your pace, and the channels that almost nobody paddles — a backwater morning arranged entirely around you.",
     image: {
-      src: "/images/story/palm-lined-canal.png",
+      src: "/images/kayaking/kayaking-08.jpg",
       alt: "A quiet palm-lined canal suited to private kayaking",
     },
     primaryCta: { label: "Enquire About a Private Paddle", href: `#${experienceEnquiryId}` },
@@ -51,11 +57,11 @@ const privateKayaking: ExperienceDetail = {
     pullQuote:
       "The backwaters reward waiting, and waiting is the one thing a shared route cannot give you.",
     image: {
-      src: "/images/destinations/backwater-islands.png",
+      src: "/images/kayaking/kayaking-11.jpg",
       alt: "Quiet backwater islands near Alappuzha",
     },
     insetImage: {
-      src: "/images/experiences/backwater-kayaking.png",
+      src: "/images/kayaking/kayaking-07.jpg",
       alt: "A kayaker paddling through calm Kerala backwaters",
     },
   },
@@ -73,7 +79,7 @@ const privateKayaking: ExperienceDetail = {
       description:
         "Nothing about a private trip is off a template. We talk first about what you want from it — quiet, birds, village, photographs, distance — and the route, the length and the start time all follow from that answer.",
       image: {
-        src: "/images/destinations/narrow-canals.jpg",
+        src: "/images/country-boat/country-boat-02.jpg",
         alt: "A narrow canal lined with coconut trees in the Alappuzha backwaters",
       },
       moments: [
@@ -127,7 +133,7 @@ const privateKayaking: ExperienceDetail = {
       description:
         "Stop where you want, for as long as you want. No regrouping at the turns, nobody rushing the slow boat, and no route decided by the average of eight strangers.",
       image: {
-        src: "/images/destinations/open-backwaters.jpg",
+        src: "/images/houseboat/houseboat-1.jpg",
         alt: "The open expanse of the Alappuzha backwaters",
       },
     },
@@ -138,7 +144,7 @@ const privateKayaking: ExperienceDetail = {
       description:
         "Private trips go where a group cannot be managed — narrower canals, quieter islands, and village waterways that only work when there are two or three boats rather than ten.",
       image: {
-        src: "/images/story/village-life.png",
+        src: "/images/kayaking/kayaking-13.jpg",
         alt: "Everyday village life beside the Kerala backwaters",
       },
     },
@@ -149,8 +155,8 @@ const privateKayaking: ExperienceDetail = {
       description:
         "The light on the backwaters changes by the minute, and the good frames need waiting for. Bring a camera or your own drone — the trip can be built around the light rather than the clock.",
       image: {
-        src: "/images/destinations/kainakary-village.jpg",
-        alt: "A quiet waterway through Kainakary village",
+        src: "/images/country-boat/country-boat-03.jpg",
+        alt: "A canal lined by a stone causeway in the Alappuzha backwaters",
       },
     },
     {
@@ -160,7 +166,7 @@ const privateKayaking: ExperienceDetail = {
       description:
         "A honeymoon morning, a family with children paddling for the first time, or two friends who want to talk the whole way round — all of them work better without an audience.",
       image: {
-        src: "/images/story/sunset-backwaters.png",
+        src: "/images/kayaking/kayaking-05.jpg",
         alt: "The Alappuzha backwaters at sunset",
       },
     },

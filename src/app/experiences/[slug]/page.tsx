@@ -16,7 +16,8 @@ import {
   experienceEnquiryId,
   getExperienceDetail,
 } from "@/data/experiences";
-import { experiences, siteConfig } from "@/data/site-content";
+import { experiences } from "@/data/site-content";
+import { SEO_SITE, createPageMetadata } from "@/lib/seo";
 
 type ExperiencePageProps = PageProps<"/experiences/[slug]">;
 
@@ -30,17 +31,13 @@ export async function generateMetadata({ params }: ExperiencePageProps): Promise
 
   if (!detail) return {};
 
-  return {
-    title: `${detail.metaTitle} | ${siteConfig.name}`,
+  return createPageMetadata({
+    title: detail.metaTitle,
+    openGraphTitle: `${detail.metaTitle} | ${SEO_SITE.name}`,
     description: detail.metaDescription,
-    alternates: { canonical: `/experiences/${detail.slug}` },
-    openGraph: {
-      type: "article",
-      title: detail.metaTitle,
-      description: detail.metaDescription,
-      images: [{ url: detail.hero.image.src, alt: detail.hero.image.alt }],
-    },
-  };
+    path: `/experiences/${detail.slug}`,
+    image: detail.metaImage,
+  });
 }
 
 export default async function ExperiencePage({ params }: ExperiencePageProps) {

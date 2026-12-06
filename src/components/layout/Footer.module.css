@@ -117,6 +117,16 @@
   color: var(--pink);
 }
 
+.contactLink {
+  transition: color 0.3s ease;
+}
+
+.contactLink:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .bottom {
   display: flex;
   flex-wrap: wrap;

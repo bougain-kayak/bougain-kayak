@@ -1,0 +1,155 @@
+.section {
+  padding-block: clamp(5rem, 9vw, 8rem) clamp(10rem, 19vw, 17rem);
+  background: var(--white);
+}
+
+.washA,
+.washB {
+  position: absolute;
+  color: var(--pink-soft);
+}
+
+.washA {
+  top: 20%;
+  left: -14%;
+  width: min(52vw, 760px);
+  height: min(52vw, 760px);
+}
+
+.washB {
+  right: -12%;
+  bottom: 12%;
+  width: min(46vw, 680px);
+  height: min(50vw, 720px);
+  color: var(--pink-mist);
+  opacity: 0.6;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  text-align: center;
+}
+
+.intro {
+  max-width: 60ch;
+}
+
+.stops {
+  --row-gap: clamp(6rem, 12vw, 11rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+  margin-top: clamp(4.5rem, 9vw, 8rem);
+  list-style: none;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(5rem, 13vw, 12rem);
+}
+
+.flipped .media {
+  order: 2;
+}
+
+.frame {
+  aspect-ratio: 4 / 3.3;
+  width: 100%;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Every other frame is a plain rounded rectangle; the ones between are
+   distorted, each with its own outline. */
+.plain {
+  border-radius: var(--radius-lg);
+}
+
+.organicA {
+  border-radius: 58% 42% 56% 44% / 42% 58% 42% 58%;
+}
+
+.organicB {
+  border-radius: 38% 62% 48% 52% / 60% 46% 54% 40%;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.number {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(3.4rem, 7vw, 6.4rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--pink);
+}
+
+.title {
+  font-size: clamp(1.8rem, 3.3vw, 3rem);
+  color: var(--ink);
+}
+
+.locations {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.tag {
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgba(168, 39, 72, 0.28);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--burgundy);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 860px) {
+  .section {
+    padding-block: 4rem 8rem;
+  }
+
+  .header {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .stops {
+    --row-gap: 4.5rem;
+  }
+
+  .stop {
+    grid-template-columns: 1fr;
+    row-gap: 1.6rem;
+  }
+
+  .flipped .media {
+    order: 0;
+  }
+
+  .frame {
+    aspect-ratio: 4 / 3;
+  }
+}

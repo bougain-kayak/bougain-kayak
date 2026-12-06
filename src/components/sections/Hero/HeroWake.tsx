@@ -4,6 +4,8 @@ import styles from "./Hero.module.css";
 
 interface HeroWakeProps {
   reduce: boolean;
+  /** Must mirror the bow plate's object-fit — see SCENE_FIT. */
+  fit: string;
   style?: MotionStyle;
 }
 
@@ -16,7 +18,7 @@ const strokeTransition = { ...TIMELINE.wake, ease: [0.33, 0.8, 0.3, 1] as const 
  * the plates, so the trails stay anchored to the hull at every width, and
  * stacked beneath the bow plate so they never cross the kayak's detail.
  */
-export default function HeroWake({ reduce, style }: HeroWakeProps) {
+export default function HeroWake({ reduce, fit, style }: HeroWakeProps) {
   const draw = {
     initial: { pathLength: reduce ? 1 : 0, opacity: reduce ? 1 : 0 },
     animate: { pathLength: 1, opacity: 1 },
@@ -26,7 +28,7 @@ export default function HeroWake({ reduce, style }: HeroWakeProps) {
     <motion.svg
       className={styles.wake}
       viewBox={`0 0 ${SCENE_VIEWBOX.width} ${SCENE_VIEWBOX.height}`}
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={fit}
       aria-hidden
       focusable="false"
       style={style}

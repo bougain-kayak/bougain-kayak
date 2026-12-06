@@ -21,8 +21,8 @@
 }
 
 .title {
-  /* Floor lowered for phones; the vw term takes over by ~430px. */
-  font-size: clamp(1.95rem, 7vw, 4.5rem);
+  /* Floor lowered for phones; the vw term takes over by ~385px. */
+  font-size: clamp(1.68rem, 7.2vw, 4.5rem);
   color: var(--ink);
   text-wrap: balance;
 }
@@ -54,3 +54,21 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
+
+/* Phones: the clamp floors above are what bind here, so the surrounding
+   rhythm has to come down with them. */
+@media (max-width: 560px) {
+  .wrapper {
+    gap: 0.7rem;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+  }
+
+  .description {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+}

@@ -1,0 +1,30 @@
+.section {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+  background: var(--white);
+}
+
+/* Sits behind the wheel, a little larger than it and off to one side. */
+.wash {
+  position: absolute;
+  top: 6%;
+  right: -7%;
+  width: min(64vw, 940px);
+  height: min(64vw, 940px);
+  color: var(--pink-mist);
+  opacity: 0.75;
+}
+
+@media (max-width: 860px) {
+  .wash {
+    top: auto;
+    right: -22%;
+    bottom: 7%;
+    width: 128vw;
+    height: 128vw;
+  }
+
+  /* Keep the gallery clear of the route rail. */
+  .inner {
+    padding-left: 24px;
+  }
+}

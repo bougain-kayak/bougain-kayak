@@ -12,7 +12,13 @@ const sunriseSunsetKayaking: ExperienceDetail = {
   experienceId: "sunrise-sunset-kayaking",
   metaTitle: "Sunrise & Sunset Kayaking in Alleppey",
   metaDescription:
-    "A two-hour paddle through the canals of Alappuzha and out onto Vembanad Lake, at sunrise or at sunset. Kayak, safety gear, tea and snacks included. Pick-up offered.",
+    "A two-hour sunrise or sunset kayak trip through the canals of Alappuzha and onto Vembanad Lake. Kayak, safety gear, tea and snacks included, with pick-up offered.",
+  metaImage: {
+    url: "/images/kayaking/kayaking-05.jpg",
+    width: 960,
+    height: 1280,
+    alt: "A kayak on the Alappuzha backwaters as the sun sets behind the palms",
+  },
   hero: {
     eyebrow: "Kayaking · Alappuzha Backwaters",
     headingLines: ["Sunrise & Sunset"],
@@ -20,7 +26,7 @@ const sunriseSunsetKayaking: ExperienceDetail = {
     tagline:
       "Two hours on still water, at the two hours of the day when the Alappuzha backwaters are at their most beautiful.",
     image: {
-      src: "/images/hero/layers/desktop/master/sunset-kayak-master.webp",
+      src: "/images/kayaking/kayaking-05.jpg",
       alt: "A kayak on the Alappuzha backwaters as the sun sets behind the palms",
     },
     primaryCta: { label: "Enquire About This Paddle", href: `#${experienceEnquiryId}` },
@@ -56,11 +62,11 @@ const sunriseSunsetKayaking: ExperienceDetail = {
     pullQuote:
       "Unlike a houseboat or a motorised ride, a kayak makes no noise to apologise for. You arrive inside the backwaters rather than passing through them.",
     image: {
-      src: "/images/destinations/narrow-canals.jpg",
+      src: "/images/country-boat/country-boat-02.jpg",
       alt: "A narrow canal lined with coconut trees in the Alappuzha backwaters",
     },
     insetImage: {
-      src: "/images/experiences/backwater-kayaking.png",
+      src: "/images/kayaking/kayaking-07.jpg",
       alt: "A kayaker paddling through calm Kerala backwaters",
     },
   },
@@ -78,8 +84,8 @@ const sunriseSunsetKayaking: ExperienceDetail = {
       description:
         "Mist is still lying on the water when you push off. The canals are glass, the light comes in low and gold, and the village is only just waking — the one window in the day when the lake feels like it belongs to you.",
       image: {
-        src: "/images/destinations/open-backwaters.jpg",
-        alt: "Early morning light over the open Alappuzha backwaters",
+        src: "/images/houseboat/houseboat-1.jpg",
+        alt: "An aerial view of a houseboat cruising the open waters of Vembanad Lake",
       },
       moments: [
         {
@@ -120,7 +126,7 @@ const sunriseSunsetKayaking: ExperienceDetail = {
       description:
         "The afternoon heat lifts, a breeze comes off the lake and the whole sky goes to work. Evening is the social hour on the backwaters — boats heading home, children on the banks, kingfishers making their last runs of the day.",
       image: {
-        src: "/images/story/sunset-backwaters.png",
+        src: "/images/kayaking/kayaking-05.jpg",
         alt: "The Alappuzha backwaters glowing copper at sunset",
       },
       moments: [
@@ -168,7 +174,7 @@ const sunriseSunsetKayaking: ExperienceDetail = {
       description:
         "Glide past narrow canals shaded by coconut trees, traditional homes perched on the bank, and fishermen casting nets in the low light. On a kayak you notice the details larger boats slide straight past.",
       image: {
-        src: "/images/story/palm-lined-canal.png",
+        src: "/images/kayaking/kayaking-08.jpg",
         alt: "A palm-lined canal in the Kerala backwaters",
       },
     },
@@ -179,7 +185,7 @@ const sunriseSunsetKayaking: ExperienceDetail = {
       description:
         "Kainakary goes about its day along the waterline: women washing clothes at the steps, a boat being bailed out, children waving as you pass. Nothing staged, nothing arranged for visitors.",
       image: {
-        src: "/images/story/village-life.png",
+        src: "/images/kayaking/kayaking-13.jpg",
         alt: "Everyday village life beside the Kerala backwaters",
       },
     },
@@ -190,8 +196,8 @@ const sunriseSunsetKayaking: ExperienceDetail = {
       description:
         "Kingfishers, egrets, cormorants and herons work the same quiet channels you do. Bring a camera, or your own drone if you travel with one, because you will want it.",
       image: {
-        src: "/images/destinations/kainakary-village.jpg",
-        alt: "A quiet waterway through Kainakary village",
+        src: "/images/country-boat/country-boat-03.jpg",
+        alt: "A canal lined by a stone causeway in the Alappuzha backwaters",
       },
     },
     {
@@ -201,7 +207,7 @@ const sunriseSunsetKayaking: ExperienceDetail = {
       description:
         "Every route is chosen for calm, sheltered water and a safe line back, so a first-timer and a seasoned paddler can share the same morning comfortably. One hour, two, or three — the length is yours.",
       image: {
-        src: "/images/destinations/backwater-islands.png",
+        src: "/images/kayaking/kayaking-11.jpg",
         alt: "Quiet backwater islands near Alappuzha",
       },
     },

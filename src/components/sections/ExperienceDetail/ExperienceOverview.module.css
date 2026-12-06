@@ -75,8 +75,8 @@
 
 .heading {
   margin-top: 1rem;
-  font-size: clamp(1.8rem, 5vw, 3.5rem);
-  line-height: 1.04;
+  font-size: clamp(1.6rem, 5.6vw, 3.5rem);
+  line-height: 1.06;
 }
 
 .heading em {
@@ -94,9 +94,9 @@
 }
 
 .lead {
-  margin-top: clamp(1.25rem, 2.4vw, 1.75rem);
-  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
-  line-height: 1.7;
+  margin-top: clamp(1rem, 2.4vw, 1.75rem);
+  font-size: clamp(0.98rem, 1.3vw, 1.2rem);
+  line-height: 1.68;
   color: var(--ink);
 }
 
@@ -119,16 +119,16 @@
 
 .quote p {
   font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 1.75vw, 1.6rem);
+  font-size: clamp(1.08rem, 1.75vw, 1.6rem);
   font-style: italic;
   line-height: 1.45;
   color: var(--burgundy-dark);
 }
 
 .paragraph {
-  margin-top: clamp(1.1rem, 2vw, 1.5rem);
-  font-size: 1rem;
-  line-height: 1.75;
+  margin-top: clamp(0.95rem, 2vw, 1.5rem);
+  font-size: clamp(0.94rem, 2.4vw, 1rem);
+  line-height: 1.72;
   color: var(--ink-soft);
 }
 
@@ -158,7 +158,26 @@
 
 @media (max-width: 560px) {
   .inset {
-    width: 120px;
-    border-width: 5px;
+    width: 108px;
+    border-width: 4px;
+    bottom: -1.1rem;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+  }
+
+  .heading {
+    margin-top: 0.7rem;
+  }
+
+  .quote {
+    margin-top: 1.4rem;
+    padding-left: 1rem;
+  }
+
+  .text {
+    padding-top: 1.75rem;
   }
 }

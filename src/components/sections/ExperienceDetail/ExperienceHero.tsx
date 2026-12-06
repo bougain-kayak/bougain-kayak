@@ -22,8 +22,12 @@ import AnchorLink from "@/components/ui/AnchorLink";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import SafeImage from "@/components/ui/SafeImage";
-import type { ExperienceDetail, ExperienceFactIcon } from "@/data/experiences";
-import { sectionIds, type Experience } from "@/data/site-content";
+import {
+  experiencesBasePath,
+  type ExperienceDetail,
+  type ExperienceFactIcon,
+} from "@/data/experiences";
+import type { Experience } from "@/data/site-content";
 import { easePremium, useReducedMotionSafe } from "@/lib/animations";
 import { setPreselectedExperience } from "@/lib/experiencePreselect";
 import styles from "./ExperienceHero.module.css";
@@ -123,7 +127,7 @@ export default function ExperienceHero({ detail, experience }: ExperienceHeroPro
               Home
             </AnchorLink>
             <ChevronRight size={13} className={styles.crumbIcon} aria-hidden />
-            <AnchorLink href={`/#${sectionIds.experiences}`} className={styles.crumb}>
+            <AnchorLink href={experiencesBasePath} className={styles.crumb}>
               Experiences
             </AnchorLink>
             <ChevronRight size={13} className={styles.crumbIcon} aria-hidden />

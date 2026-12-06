@@ -71,6 +71,13 @@ export interface ExperienceNote {
   answer: string;
 }
 
+export interface ExperienceMetaImage {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export interface ExperienceDetail {
   /** URL segment under /experiences. */
   slug: string;
@@ -78,6 +85,7 @@ export interface ExperienceDetail {
   experienceId: string;
   metaTitle: string;
   metaDescription: string;
+  metaImage: ExperienceMetaImage;
   hero: {
     eyebrow: string;
     /** Each string is one masked line in the h1; `headingAccent` closes it in italic serif. */
