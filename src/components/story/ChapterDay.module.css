@@ -11,7 +11,8 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  height: 100svh;
+  height: 100vh;
+  height: 100lvh;
   overflow: hidden;
   background: var(--burgundy-deep);
 }

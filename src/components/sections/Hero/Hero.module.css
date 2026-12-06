@@ -1,26 +1,41 @@
 /* ---------- Cinematic hero scene ---------- */
 
 /*
- * Heights are dvh, not svh. `svh` is the viewport at its SMALLEST — the
- * height with browser chrome fully shown — so once a phone collapses its
- * address bar the sticky stage is shorter than the screen and the track
- * colour shows as a band beneath it.
+ * Heights are the LARGE viewport, and deliberately not `dvh`.
+ *
+ * `svh` is the viewport at its smallest, so a collapsed address bar leaves
+ * the sticky stage shorter than the screen and the track colour shows
+ * beneath it. `dvh` fixes the gap but introduces a worse problem: it
+ * re-resolves as the chrome slides, so the sticky stage is resized on
+ * scroll frames — the layout thrash behind the stutter on a phone.
+ *
+ * `lvh` is a fixed number. It always covers the screen, so there can be no
+ * band, and it never changes mid-scroll, so there is nothing to re-layout.
+ * The cost is that the very bottom of the plate hides behind the chrome
+ * while it is shown — which is open water, and the hero carries no bottom
+ * chrome on mobile.
+ *
+ * `vh` first as the fallback: on phones it has always meant the large
+ * viewport, which is exactly the behaviour wanted here.
  */
 
 .track {
   position: relative;
-  height: 180dvh;
+  height: 180vh;
+  height: 180lvh;
   background: var(--burgundy-deep);
 }
 
 .trackStatic {
-  height: 100dvh;
+  height: 100vh;
+  height: 100lvh;
 }
 
 .stage {
   position: sticky;
   top: 0;
-  height: 100dvh;
+  height: 100vh;
+  height: 100lvh;
   overflow: hidden;
   color: var(--white);
   background: var(--burgundy-deep);
@@ -385,7 +400,8 @@
   /* A shorter scroll-out: the full 180dvh track is a long way to drag on a
      phone before the next section arrives. */
   .track {
-    height: 150dvh;
+    height: 150vh;
+    height: 150lvh;
   }
 
   .centre {

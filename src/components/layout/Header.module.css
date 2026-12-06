@@ -212,6 +212,27 @@
   }
 }
 
+/*
+ * Cheaper glass on phones.
+ *
+ * The bar is fixed, full width and always on screen, so the compositor
+ * re-blurs whatever is behind it on every scroll frame. Blur cost rises
+ * with the radius, and on a mid-range phone an 18px radius plus a
+ * saturate pass is the single most expensive thing happening while the
+ * page moves. A tighter radius with a slightly more opaque backing reads
+ * almost identically at this size and costs a fraction of it.
+ */
+@media (max-width: 700px) {
+  .inner {
+    background: rgba(32, 10, 18, 0.52);
+    backdrop-filter: blur(9px);
+  }
+
+  .solid .inner {
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
+
 @media (max-width: 960px) {
   .header {
     padding-inline: clamp(12px, 3vw, 24px);

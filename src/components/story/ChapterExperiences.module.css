@@ -279,14 +279,16 @@
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .track {
     /* One screen to hold, plus the distance the strip has to travel. */
-    height: calc(100svh + var(--distance, 240vw));
+    height: calc(100vh + var(--distance, 240vw));
+    height: calc(100lvh + var(--distance, 240vw));
   }
 
   .stage {
     position: sticky;
     top: 0;
     z-index: 1;
-    height: 100svh;
+    height: 100vh;
+    height: 100lvh;
     padding-block: 0;
     overflow: hidden;
   }
