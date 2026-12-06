@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(5rem, 9vw, 8rem) clamp(10rem, 19vw, 17rem);
+  padding-block: clamp(3.9rem, 9vw, 8rem) clamp(10rem, 19vw, 17rem);
   background: var(--white);
 }
 
@@ -38,11 +38,11 @@
 }
 
 .stops {
-  --row-gap: clamp(6rem, 12vw, 11rem);
+  --row-gap: clamp(4.68rem, 12vw, 11rem);
   display: flex;
   flex-direction: column;
   gap: var(--row-gap);
-  margin-top: clamp(4.5rem, 9vw, 8rem);
+  margin-top: clamp(3.51rem, 9vw, 8rem);
   list-style: none;
 }
 
@@ -51,7 +51,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  column-gap: clamp(5rem, 13vw, 12rem);
+  column-gap: clamp(3.9rem, 13vw, 12rem);
 }
 
 .flipped .media {
@@ -88,7 +88,7 @@
 .number {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(3.4rem, 7vw, 6.4rem);
+  font-size: clamp(2.45rem, 7vw, 6.4rem);
   font-style: italic;
   font-weight: 500;
   line-height: 0.9;
@@ -97,7 +97,7 @@
 }
 
 .title {
-  font-size: clamp(1.8rem, 3.3vw, 3rem);
+  font-size: clamp(1.3rem, 3.3vw, 3rem);
   color: var(--ink);
 }
 

@@ -3,8 +3,8 @@
   display: flex;
   align-items: flex-end;
   min-height: min(62svh, 620px);
-  padding-top: calc(var(--header-height) + clamp(2.5rem, 7vw, 5.5rem));
-  padding-bottom: clamp(2.25rem, 5vw, 4rem);
+  padding-top: calc(var(--header-height) + clamp(1.95rem, 7vw, 5.5rem));
+  padding-bottom: clamp(1.76rem, 5vw, 4rem);
   overflow: hidden;
   isolation: isolate;
   color: var(--white);
@@ -84,7 +84,7 @@
 
 .title {
   margin-top: clamp(0.65rem, 1.6vw, 1.1rem);
-  font-size: clamp(1.9rem, 7.4vw, 5.2rem);
+  font-size: clamp(1.37rem, 7.4vw, 5.2rem);
   line-height: 1;
   color: var(--white);
   text-wrap: balance;

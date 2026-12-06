@@ -54,13 +54,13 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
+  gap: clamp(1.95rem, 6vw, 5.5rem);
 }
 
 .info {
   display: flex;
   flex-direction: column;
-  gap: clamp(2rem, 4vw, 2.75rem);
+  gap: clamp(1.56rem, 4vw, 2.75rem);
 }
 
 /* ---------- How a booking happens ---------- */
@@ -177,7 +177,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
+  padding: clamp(1.17rem, 4vw, 2.75rem);
   border-radius: var(--radius-lg);
   background: var(--white);
   box-shadow: var(--shadow-soft);
@@ -190,7 +190,7 @@
 }
 
 .prompt {
-  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-size: clamp(0.97rem, 2.6vw, 1.75rem);
   color: var(--ink);
 }
 

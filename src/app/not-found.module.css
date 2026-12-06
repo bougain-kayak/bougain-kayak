@@ -1,7 +1,7 @@
 .main {
   min-height: calc(100svh - 180px);
-  padding-top: calc(var(--header-height) + clamp(3rem, 7vw, 5.5rem));
-  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  padding-top: calc(var(--header-height) + clamp(2.34rem, 7vw, 5.5rem));
+  padding-bottom: clamp(3.12rem, 8vw, 6.5rem);
   display: flex;
   align-items: center;
   background:
@@ -11,7 +11,7 @@
 
 .card {
   max-width: 720px;
-  padding: clamp(2rem, 4.5vw, 3.5rem);
+  padding: clamp(1.56rem, 4.5vw, 3.5rem);
   border-radius: var(--radius-lg);
   background: var(--white);
   border: 1px solid rgba(168, 39, 72, 0.14);
@@ -30,7 +30,7 @@
 .title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+  font-size: clamp(1.58rem, 4.8vw, 3.6rem);
   font-weight: 500;
   line-height: 1.04;
   color: var(--ink);

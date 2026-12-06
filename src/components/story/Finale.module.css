@@ -1,6 +1,6 @@
 .section {
   --edge: clamp(44px, 9vw, 140px);
-  padding-block: clamp(4rem, 8vw, 7rem) var(--edge);
+  padding-block: clamp(3.12rem, 8vw, 7rem) var(--edge);
   background: var(--burgundy);
 }
 

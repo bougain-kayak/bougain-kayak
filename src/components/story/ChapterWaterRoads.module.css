@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(3rem, 6vw, 6rem) clamp(9rem, 17vw, 16rem);
+  padding-block: clamp(2.34rem, 6vw, 6rem) clamp(9rem, 17vw, 16rem);
 }
 
 /* Soft pink shape behind the photograph, partly off the page. */
@@ -17,7 +17,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
   align-items: center;
-  column-gap: clamp(4rem, 10vw, 10rem);
+  column-gap: clamp(3.12rem, 10vw, 10rem);
 }
 
 .text {
@@ -46,7 +46,7 @@
 
 .factName {
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  font-size: clamp(0.95rem, 1.9vw, 1.65rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1.1;

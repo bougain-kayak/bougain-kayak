@@ -22,7 +22,7 @@
 
 .title {
   /* Floor lowered for phones; the vw term takes over by ~385px. */
-  font-size: clamp(1.68rem, 7.2vw, 4.5rem);
+  font-size: clamp(1.21rem, 7.2vw, 4.5rem);
   color: var(--ink);
   text-wrap: balance;
 }

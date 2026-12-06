@@ -39,7 +39,7 @@
 .introInner {
   position: relative;
   z-index: 1;
-  padding-block: clamp(6rem, 11vw, 8.5rem) clamp(5.5rem, 9vw, 7.5rem);
+  padding-block: clamp(4.68rem, 11vw, 8.5rem) clamp(5.5rem, 9vw, 7.5rem);
 }
 
 .introContent {
@@ -59,7 +59,7 @@
 }
 
 .introTitle {
-  font-size: clamp(2.05rem, 7.5vw, 5.5rem);
+  font-size: clamp(1.48rem, 7.5vw, 5.5rem);
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--white);
@@ -145,7 +145,7 @@
 .staticOnly,
 .mobileOnly {
   position: relative;
-  padding-block: clamp(5rem, 10vw, 8.5rem);
+  padding-block: clamp(3.9rem, 10vw, 8.5rem);
   overflow: hidden;
 }
 
@@ -233,7 +233,7 @@
 }
 
 .pinnedTitle {
-  font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+  font-size: clamp(1.3rem, 2.6vw, 2.5rem);
   color: var(--ink);
 }
 
@@ -245,7 +245,7 @@
   display: grid;
   grid-template-columns: 0.8fr 1.05fr 1fr;
   align-items: stretch;
-  gap: clamp(1.5rem, 3vw, 3rem);
+  gap: clamp(1.17rem, 3vw, 3rem);
   flex: 1;
   min-height: 0;
 }
@@ -364,8 +364,8 @@
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
   align-items: start;
-  gap: clamp(2rem, 5vw, 4rem);
-  margin-top: clamp(3rem, 6vw, 4.5rem);
+  gap: clamp(1.56rem, 5vw, 4rem);
+  margin-top: clamp(2.34rem, 6vw, 4.5rem);
 }
 
 .selectors {
@@ -498,7 +498,7 @@
 }
 
 .displayTitle {
-  font-size: clamp(1.8rem, 2.6vw, 2.3rem);
+  font-size: clamp(1.3rem, 2.6vw, 2.3rem);
   color: var(--ink);
 }
 
@@ -539,7 +539,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  margin-top: clamp(3rem, 6vw, 4rem);
+  margin-top: clamp(2.34rem, 6vw, 4rem);
 }
 
 .mobileCard {
@@ -587,7 +587,7 @@
 }
 
 .mobileTitle {
-  font-size: clamp(1.4rem, 3vw, 1.7rem);
+  font-size: clamp(1.01rem, 3vw, 1.7rem);
   color: var(--ink);
 }
 
@@ -646,7 +646,7 @@
   }
 
   .introTitle {
-    font-size: clamp(2.2rem, 10vw, 3rem);
+    font-size: clamp(1.58rem, 10vw, 3rem);
   }
 }
 

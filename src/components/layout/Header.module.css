@@ -251,7 +251,7 @@
     display: block;
     padding: 0.85rem 0;
     font-family: var(--font-serif);
-    font-size: clamp(1.55rem, 7vw, 2.2rem);
+    font-size: clamp(1.12rem, 7vw, 2.2rem);
     line-height: 1.1;
     border-bottom: 1px solid var(--pink-mist);
     transition: color 0.3s ease;

@@ -64,7 +64,7 @@
   justify-content: center;
   gap: 0.4rem;
   width: fit-content;
-  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  margin: clamp(1.56rem, 4vw, 3rem) auto 0;
   padding: 0.4rem;
   border: 1px solid rgba(168, 39, 72, 0.14);
   border-radius: 999px;
@@ -128,9 +128,9 @@
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: start;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(1.56rem, 5vw, 4.5rem);
   max-width: 1480px;
-  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  margin: clamp(1.95rem, 5vw, 4rem) auto 0;
 }
 
 .frame {
@@ -192,7 +192,7 @@
 }
 
 .copyHeading {
-  font-size: clamp(1.45rem, 4.6vw, 2.5rem);
+  font-size: clamp(1.04rem, 4.6vw, 2.5rem);
   line-height: 1.12;
   color: var(--burgundy-deep);
 }
@@ -209,7 +209,7 @@
   display: flex;
   flex-direction: column;
   gap: clamp(1.25rem, 2.2vw, 1.75rem);
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(1.37rem, 3vw, 2.5rem);
   padding-left: 1.6rem;
 }
 

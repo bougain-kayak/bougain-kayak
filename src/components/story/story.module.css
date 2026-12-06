@@ -37,7 +37,7 @@
 /* ---------- Type ---------- */
 
 .title {
-  font-size: clamp(2.3rem, 5.6vw, 5.2rem);
+  font-size: clamp(1.66rem, 5.6vw, 5.2rem);
   color: var(--ink);
   text-wrap: balance;
 }
@@ -48,7 +48,7 @@
 
 .lead {
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.1vw, 1.85rem);
+  font-size: clamp(0.95rem, 2.1vw, 1.85rem);
   font-weight: 500;
   line-height: 1.3;
   color: var(--ink);
