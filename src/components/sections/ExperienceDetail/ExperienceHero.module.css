@@ -3,8 +3,8 @@
   display: flex;
   align-items: flex-end;
   min-height: 100svh;
-  padding-top: calc(var(--header-height) + clamp(2rem, 6vw, 5rem));
-  padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  padding-top: calc(var(--header-height) + clamp(1.56rem, 6vw, 5rem));
+  padding-bottom: clamp(1.37rem, 3.5vw, 2.75rem);
   overflow: hidden;
   isolation: isolate;
   color: var(--white);
@@ -104,7 +104,7 @@
 }
 
 .eyebrow {
-  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  margin-top: clamp(1.17rem, 4vw, 2.75rem);
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.24em;
@@ -114,7 +114,7 @@
 
 .title {
   margin-top: clamp(0.75rem, 1.6vw, 1.2rem);
-  font-size: clamp(1.7rem, 7.8vw, 6rem);
+  font-size: clamp(1.22rem, 7.8vw, 6rem);
   line-height: 1;
   color: var(--white);
   text-wrap: balance;
@@ -147,7 +147,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(1.37rem, 3vw, 2.5rem);
 }
 
 .ctaWrap {
@@ -159,7 +159,7 @@
 .factRule {
   max-width: 1480px;
   height: 1px;
-  margin: clamp(2.25rem, 4.5vw, 3.5rem) auto 0;
+  margin: clamp(1.76rem, 4.5vw, 3.5rem) auto 0;
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.45),
@@ -304,7 +304,7 @@
   }
 
   .factLabel {
-    font-size: 0.62rem;
+    font-size: 0.7rem;
     letter-spacing: 0.14em;
   }
 

@@ -6,7 +6,7 @@
 .layout {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
-  gap: clamp(2.5rem, 6vw, 6rem);
+  gap: clamp(1.95rem, 6vw, 6rem);
   max-width: 1480px;
   margin-inline: auto;
 }
@@ -75,7 +75,7 @@
 
 .heading {
   margin-top: 1rem;
-  font-size: clamp(1.6rem, 5.6vw, 3.5rem);
+  font-size: clamp(1.15rem, 5.6vw, 3.5rem);
   line-height: 1.06;
 }
 
@@ -102,7 +102,7 @@
 
 .quote {
   position: relative;
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(1.37rem, 3vw, 2.5rem);
   padding-left: clamp(1.25rem, 2vw, 1.75rem);
 }
 
@@ -152,7 +152,7 @@
   }
 
   .text {
-    padding-top: clamp(1.5rem, 5vw, 2.5rem);
+    padding-top: clamp(1.17rem, 5vw, 2.5rem);
   }
 }
 

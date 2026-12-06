@@ -25,14 +25,28 @@
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+ * Mobile type and spacing scale.
+ *
+ * The site is written almost entirely in rem — 994 sizing declarations
+ * against 23 in px — so stepping the root down shrinks type, padding,
+ * margin and gap together and in proportion. That is the whole point: it
+ * cannot disturb a single alignment, because no alignment property is
+ * expressed in these units.
+ *
+ * Percentages rather than a px value, so a reader who has raised their
+ * browser's default font size still gets the benefit of it.
+ */
 @media (max-width: 700px) {
   :root {
+    font-size: 94%;
     --section-pad: 4rem;
   }
 }
 
 @media (max-width: 480px) {
   :root {
+    font-size: 90%;
     --section-pad: 3.25rem;
   }
 }

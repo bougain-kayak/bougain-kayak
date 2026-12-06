@@ -11,11 +11,11 @@
   align-items: start;
   gap: clamp(1.25rem, 2.5vw, 2rem);
   max-width: 1480px;
-  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+  margin: clamp(1.95rem, 5vw, 3.5rem) auto 0;
 }
 
 .panel {
-  padding: clamp(1.75rem, 3vw, 2.75rem);
+  padding: clamp(1.37rem, 3vw, 2.75rem);
   border-radius: var(--radius-lg);
 }
 

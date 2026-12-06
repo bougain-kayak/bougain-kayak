@@ -6,16 +6,16 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: clamp(2.5rem, 6vw, 5rem);
+  gap: clamp(1.95rem, 6vw, 5rem);
   max-width: 1480px;
-  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  margin: clamp(1.95rem, 5vw, 4rem) auto 0;
 }
 
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: clamp(1.75rem, 4vw, 4rem);
+  gap: clamp(1.37rem, 4vw, 4rem);
 }
 
 /* The photograph crosses to the other side on every second row. Ordering
@@ -59,7 +59,7 @@
   top: clamp(0.85rem, 1.8vw, 1.5rem);
   left: clamp(1rem, 2vw, 1.75rem);
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  font-size: clamp(1.08rem, 2.4vw, 2.2rem);
   line-height: 1;
   color: rgba(255, 255, 255, 0.85);
 }
@@ -81,7 +81,7 @@
 
 .title {
   margin-top: clamp(0.5rem, 1.2vw, 0.85rem);
-  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  font-size: clamp(1.08rem, 3.4vw, 2.6rem);
   line-height: 1.1;
   color: var(--burgundy-deep);
 }

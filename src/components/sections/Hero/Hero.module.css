@@ -111,7 +111,7 @@
   flex-direction: column;
   align-items: center;
   /* Smaller elements, wider gaps — the block breathes rather than stacks. */
-  gap: clamp(1.4rem, 2.6vw, 2.2rem);
+  gap: clamp(1.09rem, 2.6vw, 2.2rem);
   width: min(92%, 780px);
   translate: -50% 0;
   text-align: center;
@@ -419,7 +419,9 @@
   .scrollCue {
     bottom: 1.25rem;
     gap: 0.45rem;
-    font-size: 0.55rem;
+    /* Held up against the root step-down: below this the chrome label
+       stops being readable on a phone. */
+    font-size: 0.66rem;
     letter-spacing: 0.2em;
   }
 
