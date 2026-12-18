@@ -59,12 +59,30 @@
 }
 
 .layerImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-/* Stacking order through the water: sunset, light, wake, hull. */
+/* Stacking order through the water: sunset, light, hull. */
 .layerBackground {
   z-index: 1;
+}
+
+/* Cropping around the sun holds it steady on landscape tablets and ultrawides. */
+.layerBackground .layerImage {
+  object-position: 23% 47%;
+}
+
+/* Just the sky behind the white lettering and translucent secondary CTA. */
+.layerBackground::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 35% 32% at 50% 26%, rgb(12 24 39 / 44%), transparent);
+  pointer-events: none;
 }
 
 .sunGlow {
@@ -77,17 +95,6 @@
   pointer-events: none;
 }
 
-.wake {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  /* Matches the hull, so the trails scale with it. */
-  transform-origin: bottom center;
-}
-
 .layerBow {
   z-index: 4;
 }
@@ -97,6 +104,18 @@
 .layerBow,
 .layerBow .layerInner {
   transform-origin: bottom center;
+}
+
+/* The tight crop occupies the same vertical span as the hull in the old
+   full-frame PNG. Leave the deck's aspect ratio intrinsic at every size. */
+.bowImage {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  translate: -50% 0;
+  height: 58.3%;
+  width: auto;
+  max-width: none;
 }
 
 .veil {
@@ -115,8 +134,6 @@
 
 /* ---------- Centred brand presentation ---------- */
 
-/* Sits in the clear band between the floating header and the bow tip
-   (~42.5% of the frame), so the hull never crosses the wordmark. */
 .centre {
   position: absolute;
   top: 16%;
@@ -399,7 +416,7 @@
 @media (max-width: 640px) {
   /* A shorter scroll-out: the full 180dvh track is a long way to drag on a
      phone before the next section arrives. */
-  .track {
+  .track:not(.trackStatic) {
     height: 150vh;
     height: 150lvh;
   }
@@ -450,34 +467,46 @@
   }
 }
 
-/* ---------- Phone portrait: reframe both plates ----------
- *
- * Guarded on orientation because the problem is the aspect ratio, not the
- * width: a landscape phone is wider than the 16:9 plate is, and crops
- * nothing. The matching scale factor lives in scene.ts — the two queries
- * have to stay identical.
- */
-
-@media (max-width: 640px) and (orientation: portrait) {
-  /* `cover` matches the plate's height to the screen, which on a phone
-     leaves only the middle quarter of a 16:9 frame visible — and that is
-     the one part of this photograph with no sun in it. Anchoring the crop
-     to the left edge brings the sunset itself back into the shot. */
+/* Portrait tablets use the wider of the two portrait photographs. */
+@media (orientation: portrait) {
   .layerBackground .layerImage {
-    object-position: left center;
+    object-position: 20% 56%;
   }
 
-  .sunGlow{
+  .layerBackground::after {
+    background: radial-gradient(ellipse 50% 28% at 50% 26%, rgb(12 24 39 / 34%), transparent);
+  }
+
+  .sunGlow {
     display: none;
   }
+}
 
-  /* The hull is the subject, so it is fitted by width and stood on the
-     bottom edge rather than cropped. `contain` is width-bound in portrait,
-     which is exactly the behaviour wanted; BOW_SCALE_PHONE then opens it
-     back out to ~90% of the screen. */
-  .layerBow .layerImage {
-    object-fit: contain;
-    object-position: bottom center;
+/* On portrait tablets the 16:9 hull is wider than its original cover box.
+   Give it the full image width before scaling from the bottom. */
+@media (min-width: 641px) and (orientation: portrait) {
+  .layerBow {
+    width: 177.778vh;
+    width: 177.778lvh;
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+/* Keep in sync with PHONE_QUERY in scene.ts. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .layerBackground .layerImage {
+    object-position: 24% 54%;
+  }
+
+  .layerBackground::after {
+    background: radial-gradient(ellipse 74% 22% at 50% 30%, rgb(12 24 39 / 30%), transparent);
+  }
+
+  /* With the phone's 1.82 scale the red hull fills about 90% of the width. */
+  .bowImage {
+    width: 52%;
+    height: auto;
   }
 
   /* With the hull sitting low there is open water in the middle of the
@@ -500,5 +529,11 @@
 @media (max-width: 380px) and (orientation: portrait) {
   .centre {
     top: 15%;
+  }
+}
+
+@media (max-height: 640px) and (orientation: portrait) {
+  .layerBackground::after {
+    background: radial-gradient(ellipse 80% 25% at 50% 34%, rgb(12 24 39 / 46%), transparent);
   }
 }

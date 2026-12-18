@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import ExperienceVideoModal from "@/components/ui/ExperienceVideoModal/ExperienceVideoModal";
+import SafeImage from "@/components/ui/SafeImage";
 import { heroScene, sectionIds } from "@/data/site-content";
 import { useMediaQuerySafe, useReducedMotionSafe } from "@/lib/animations";
 import HeroActions from "./HeroActions";
@@ -11,14 +12,12 @@ import HeroLayer from "./HeroLayer";
 import HeroLocationLabel from "./HeroLocationLabel";
 import HeroScrollIndicator from "./HeroScrollIndicator";
 import HeroSunGlow from "./HeroSunGlow";
-import HeroWake from "./HeroWake";
 import {
   BOW_SCALE,
   BOW_SCALE_PHONE,
   BOW_SCALE_TABLET,
   BOW_TIP,
   PHONE_QUERY,
-  SCENE_FIT,
   SCENE_VIEWBOX,
   TABLET_QUERY,
   TIMELINE,
@@ -59,17 +58,12 @@ export default function HeroCinematic() {
   const [videoOpen, setVideoOpen] = useState(false);
   const reduce = useReducedMotionSafe();
 
-  // How the two photographic plates are framed. A phone in portrait gets its
-  // own treatment on both: the sky is cropped to the sunset at the plate's
-  // left edge, and the hull is fitted whole rather than cropped. See
-  // BOW_SCALE_* and SCENE_FIT in scene.ts.
+  // These queries only control the hull. The browser picks the
+  // background from the server-rendered picture before hydration.
   const phone = useMediaQuerySafe(PHONE_QUERY);
   const tablet = useMediaQuerySafe(TABLET_QUERY);
   const bowRest = phone ? BOW_SCALE_PHONE : tablet ? BOW_SCALE_TABLET : BOW_SCALE;
   const bowOrigin = phone ? BOW_ORIGIN_PHONE : BOW_ORIGIN;
-  // The overlays are fitted exactly as the plate each one belongs to.
-  const skyFit = phone ? SCENE_FIT.coverLeft : SCENE_FIT.cover;
-  const bowFit = phone ? SCENE_FIT.containBottom : SCENE_FIT.cover;
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -92,9 +86,8 @@ export default function HeroCinematic() {
     reduce ? [bowRest, bowRest] : [bowRest, bowRest * 1.025],
   );
 
-  // Sun glow and wake recede early, before the brand settles.
+  // Sun glow recedes early, before the brand settles.
   const glowOpacity = useTransform(scrollYProgress, [0, 0.7], reduce ? [1, 1] : [1, 0.45]);
-  const wakeOpacity = useTransform(scrollYProgress, [0, 0.45], reduce ? [1, 1] : [1, 0]);
 
   // Centre block and chrome release on their way out.
   const centreOpacity = useTransform(scrollYProgress, [0.2, 0.55], reduce ? [1, 1] : [1, 0]);
@@ -125,8 +118,6 @@ export default function HeroCinematic() {
           <div className={styles.layers} aria-hidden>
             {/* A — the sunset settles in. */}
             <HeroLayer
-              src={heroScene.layers.background}
-              alt=""
               className={styles.layerBackground}
               style={{ y: bgY, scale: bgScale }}
               enterFrom={{ opacity: reduce ? 1 : 0, scale: reduce ? 1 : 1.055 }}
@@ -139,23 +130,28 @@ export default function HeroCinematic() {
                       scale: { delay: TIMELINE.background.delay, duration: 2.4, ease },
                     }
               }
-              priority
-            />
+            >
+              {/* Pre-encoded WebPs. A single eager request follows the matching
+                  source, including on the boot loader's remount. */}
+              <picture>
+                <source media={PHONE_QUERY} srcSet={heroScene.layers.backgroundMobile} />
+                <source media="(orientation: portrait)" srcSet={heroScene.layers.backgroundTablet} />
+                <img
+                  src={heroScene.layers.background}
+                  alt=""
+                  width={1672}
+                  height={941}
+                  loading="eager"
+                  fetchPriority="high"
+                  className={styles.layerImage}
+                />
+              </picture>
+            </HeroLayer>
 
-            <HeroSunGlow reduce={reduce} fit={skyFit} style={{ opacity: glowOpacity }} />
-
-            {/* Sits beneath the hull so it never crosses its detail, and
-                takes the hull's scale so the trails stay at its waterline. */}
-            <HeroWake
-              reduce={reduce}
-              fit={bowFit}
-              style={{ opacity: wakeOpacity, scale: bowRest }}
-            />
+            <HeroSunGlow reduce={reduce} style={{ opacity: glowOpacity }} />
 
             {/* B — the hull materialises outward from its own tip. */}
             <HeroLayer
-              src={heroScene.layers.foregroundKayak}
-              alt=""
               className={styles.layerBow}
               style={{ y: bowY, scale: bowScale }}
               enterFrom={{
@@ -166,8 +162,17 @@ export default function HeroCinematic() {
               }}
               enterTo={{ clipPath: `circle(150% at ${bowOrigin})`, scale: 1 }}
               enterTransition={reduce ? { duration: 0 } : { ...TIMELINE.kayak, ease }}
-              priority
-            />
+            >
+              <SafeImage
+                src={heroScene.layers.foregroundKayak}
+                alt=""
+                width={1616}
+                height={960}
+                unoptimized
+                preload
+                className={styles.bowImage}
+              />
+            </HeroLayer>
           </div>
 
           <motion.div className={styles.veil} style={{ opacity: veilOpacity }} aria-hidden />
