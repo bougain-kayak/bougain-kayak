@@ -4,25 +4,18 @@ import styles from "./Hero.module.css";
 
 interface HeroSunGlowProps {
   reduce: boolean;
-  /** Must mirror the background plate's object-fit — see SCENE_FIT. */
-  fit: string;
   style?: MotionStyle;
 }
 
-/**
- * Stage 01 — a soft radial lift centred on the real sun in the photograph.
- * Drawn in the photo's own coordinate space (and `slice`-scaled like the
- * plates) so the glow tracks the sun instead of drifting off it as the
- * viewport changes. Deliberately a gentle screen-blended wash, not a flare.
- */
-export default function HeroSunGlow({ reduce, fit, style }: HeroSunGlowProps) {
-  const peak = 0.42;
+/** Match the desktop crop anchor, including on wide screens. */
+export default function HeroSunGlow({ reduce, style }: HeroSunGlowProps) {
+  const peak = 0.12;
 
   return (
     <motion.svg
       className={styles.sunGlow}
       viewBox={`0 0 ${SCENE_VIEWBOX.width} ${SCENE_VIEWBOX.height}`}
-      preserveAspectRatio={fit}
+      preserveAspectRatio="none"
       aria-hidden
       focusable="false"
       style={style}

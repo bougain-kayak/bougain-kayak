@@ -1,15 +1,14 @@
+import type { ReactNode } from "react";
 import {
   motion,
   type MotionStyle,
   type TargetAndTransition,
   type Transition,
 } from "motion/react";
-import SafeImage from "@/components/ui/SafeImage";
 import styles from "./Hero.module.css";
 
 interface HeroLayerProps {
-  src: string;
-  alt: string;
+  children: ReactNode;
   className: string;
   /** Scroll-linked transforms, applied to the outer wrapper. */
   style?: MotionStyle;
@@ -18,24 +17,16 @@ interface HeroLayerProps {
   enterFrom?: TargetAndTransition;
   enterTo?: TargetAndTransition;
   enterTransition?: Transition;
-  priority?: boolean;
 }
 
-/**
- * One full-bleed photographic plate inside the cinematic stage. Each plate
- * is rendered into an identical `fill` + `cover` box, so they stay
- * pixel-registered with one another at rest — only the transforms passed in
- * by `HeroCinematic` pull them apart for depth.
- */
+/** Independent scroll and entrance transforms for either photographic layer. */
 export default function HeroLayer({
-  src,
-  alt,
+  children,
   className,
   style,
   enterFrom,
   enterTo,
   enterTransition,
-  priority,
 }: HeroLayerProps) {
   return (
     <motion.div className={`${styles.layer} ${className}`} style={style}>
@@ -45,14 +36,7 @@ export default function HeroLayer({
         animate={enterTo}
         transition={enterTransition}
       >
-        <SafeImage
-          src={src}
-          alt={alt}
-          fill
-          sizes="100vw"
-          priority={priority}
-          className={styles.layerImage}
-        />
+        {children}
       </motion.div>
     </motion.div>
   );

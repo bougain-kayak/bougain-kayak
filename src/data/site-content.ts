@@ -102,20 +102,19 @@ export const siteConfig = {
     "Houseboat cruises, quiet kayaking and traditional boat journeys through the backwaters of Alappuzha, Kerala.",
 };
 
-/**
- * Shared opening photograph: the hero scene, the video poster and the boot
- * loader all show the same plate, so the site opens on one image.
- */
+/** Original photograph retained for the experience video poster. */
 export const heroPlate = "/images/hero/sunset-kayak-master.webp";
 
 /**
- * Cinematic hero ("The Wake Signature"), shown at every width. The plates are
+ * Cinematic hero, shown at every width. The plates are
  * registered against one another, so their paths live together here.
  */
 export const heroScene = {
   layers: {
-    background: "/images/hero/background.png",
-    foregroundKayak: "/images/hero/foreground-kayak.png",
+    background: "/images/hero/hero-backwaters-desktop.webp",
+    backgroundMobile: "/images/hero/hero-backwaters-mobile.webp",
+    backgroundTablet: "/images/hero/hero-backwaters-tablet.webp",
+    foregroundKayak: "/images/hero/kayak-foreground-sunset.webp",
   },
   location: "Alappuzha · Kerala",
   primaryCta: { label: "Book Your Kayak", href: "#contact" },
